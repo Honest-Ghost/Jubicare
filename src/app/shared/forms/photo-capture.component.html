@@ -1,0 +1,58 @@
+<fieldset class="grid gap-2">
+  <legend class="mb-1 text-sm font-medium text-ink-900">
+    {{ label() }}
+    @if (required()) {
+      <span class="text-danger"> *</span>
+    }
+  </legend>
+  <div class="flex flex-wrap gap-3">
+    @for (p of previews(); track p.id) {
+      <div class="relative">
+        <app-secure-image
+          [src]="p.src"
+          [alt]="'Photo ' + ($index + 1)"
+          [width]="96"
+          [height]="96"
+          imgClass="h-24 w-24 rounded-xl object-cover border border-line"
+        />
+        <button
+          type="button"
+          class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-white shadow"
+          [attr.aria-label]="'Remove photo ' + ($index + 1)"
+          (click)="remove(p)"
+        >
+          <svg [lucideIcon]="removeIcon" [size]="14"></svg>
+        </button>
+      </div>
+    }
+    @if (control().value.length < max()) {
+      <label
+        class="grid h-24 w-24 cursor-pointer place-items-center rounded-xl border-2 border-dashed border-brand-600/40 bg-tile text-brand-600 hover:bg-brand-50"
+        [class.opacity-60]="isUploading()"
+      >
+        <span class="grid place-items-center gap-1 text-xs font-medium">
+          <svg [lucideIcon]="cameraIcon" [size]="24"></svg
+          >{{ isUploading() ? 'Uploading…' : 'Add photo' }}
+        </span>
+        <input
+          #file
+          type="file"
+          accept="image/*"
+          capture="environment"
+          class="sr-only"
+          [disabled]="isUploading()"
+          (change)="onFiles(file)"
+          multiple
+          [attr.aria-label]="label()"
+        />
+      </label>
+    }
+  </div>
+  <p class="text-xs text-ink-600">{{ control().value.length }}/{{ max() }} photos</p>
+  @if (uploadError()) {
+    <p class="text-xs text-danger" role="alert">{{ uploadError() }}</p>
+  }
+  @if (control().touched && control().errors) {
+    <p class="text-xs text-danger" role="alert">{{ control().errors | formError: 'Photo' }}</p>
+  }
+</fieldset>

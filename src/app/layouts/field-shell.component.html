@@ -1,0 +1,65 @@
+<mat-sidenav-container class="min-h-dvh bg-surface-50">
+  <mat-sidenav
+    mode="over"
+    [opened]="drawerOpen()"
+    (closedStart)="drawerOpen.set(false)"
+    class="drawer"
+    aria-label="Main menu"
+  >
+    <div class="drawer-head">
+      <span
+        class="grid h-16 w-16 place-items-center rounded-full bg-white/20 text-xl font-semibold text-white"
+        aria-hidden="true"
+        >{{ initials() }}</span
+      >
+      <p class="mt-3 font-semibold text-white">{{ auth.user()?.name }}</p>
+      <p class="text-sm text-white/80">{{ roleLabel() }}</p>
+    </div>
+    <nav class="flex-1 p-2" aria-label="Field menu">
+      @for (item of items(); track item.link) {
+        <a class="drawer-item" [routerLink]="item.link" routerLinkActive="active"
+          ><svg [lucideIcon]="item.icon" [size]="20"></svg>{{ item.label }}</a
+        >
+      }
+      <button type="button" class="drawer-item w-full" (click)="auth.logout()">
+        <svg [lucideIcon]="icons.logout" [size]="20"></svg>Logout
+      </button>
+    </nav>
+    <p class="border-t border-line px-4 py-3 text-xs text-ink-600">
+      Technology Partner: {{ auth.partner()?.techPartnerName }}
+    </p>
+  </mat-sidenav>
+  <mat-sidenav-content class="flex min-h-dvh flex-col">
+    <header class="appbar no-print">
+      @if (data().isHome) {
+        <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)">
+          <svg [lucideIcon]="icons.menu" [size]="24"></svg>
+        </button>
+      } @else {
+        <button mat-icon-button type="button" aria-label="Back" (click)="back()">
+          <svg [lucideIcon]="icons.back" [size]="24"></svg>
+        </button>
+      }
+      <h1 class="flex-1 truncate text-center text-[17px] font-semibold">{{ data().title }}</h1>
+      @if (data().isHome) {
+        <button mat-icon-button type="button" aria-label="Refresh" (click)="actions.refresh()">
+          <svg [lucideIcon]="icons.refresh" [size]="22"></svg>
+        </button>
+      } @else {
+        <span class="w-12" aria-hidden="true"></span>
+      }
+    </header>
+    @if (!online()) {
+      <div
+        class="flex items-center gap-2 bg-amber-100 px-4 py-2 text-sm font-medium text-amber-900"
+        role="status"
+      >
+        <svg [lucideIcon]="icons.offline" [size]="16"></svg>You're offline — searches use downloaded
+        data
+      </div>
+    }
+    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-4" tabindex="-1">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

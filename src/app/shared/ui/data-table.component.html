@@ -1,0 +1,106 @@
+@if (status() === 'error' && error()) {
+  <app-error-state [message]="error()?.message ?? ''" (retry)="retry.emit()" />
+} @else if (isInitialLoad()) {
+  <div class="p-4"><app-skeleton [rows]="6" [height]="22" /></div>
+} @else if (rows().length === 0) {
+  <app-empty-state [title]="emptyTitle()" [hint]="emptyHint()" />
+} @else if (isCardMode()) {
+  <ul
+    class="cards"
+    role="list"
+    [attr.aria-label]="caption()"
+    [class.is-busy]="status() === 'loading'"
+  >
+    @for (row of rows(); track trackBy()(row)) {
+      <li class="card-row">
+        <div class="card-title">
+          <ng-container *ngTemplateOutlet="cell; context: { $implicit: titleColumn(), row }" />
+        </div>
+        <dl>
+          @for (col of detailColumns(); track col.key) {
+            <div class="pair">
+              <dt>{{ col.header }}</dt>
+              <dd><ng-container *ngTemplateOutlet="cell; context: { $implicit: col, row }" /></dd>
+            </div>
+          }
+        </dl>
+        @if (visibleActions(row).length) {
+          <div class="card-actions">
+            <ng-container *ngTemplateOutlet="actionsTpl; context: { $implicit: row }" />
+          </div>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <div class="table-wrap" [class.is-busy]="status() === 'loading'">
+    <table>
+      <caption class="sr-only">
+        {{
+          caption()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @for (col of columns(); track col.key) {
+            <th scope="col" [class.text-right]="col.align === 'end'">{{ col.header }}</th>
+          }
+          @if (actions().length) {
+            <th scope="col" class="text-right">Action</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track trackBy()(row)) {
+          <tr>
+            @for (col of columns(); track col.key) {
+              <td [class.text-right]="col.align === 'end'">
+                <ng-container *ngTemplateOutlet="cell; context: { $implicit: col, row }" />
+              </td>
+            }
+            @if (actions().length) {
+              <td class="text-right whitespace-nowrap">
+                <ng-container *ngTemplateOutlet="actionsTpl; context: { $implicit: row }" />
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+<ng-template #cell let-col let-row="row">
+  @if (templateFor(col.key); as tpl) {
+    <ng-container *ngTemplateOutlet="tpl; context: { $implicit: row }" />
+  } @else if (col.badge) {
+    <app-status-badge [status]="col.badge(row)" />
+  } @else if (col.chips) {
+    <span class="chips">
+      @for (c of col.chips(row); track $index) {
+        <span class="chip">{{ c }}</span>
+      } @empty {
+        —
+      }
+    </span>
+  } @else if (col.link) {
+    <a class="link" [routerLink]="col.link(row)">{{ text(col, row) }}</a>
+  } @else {
+    {{ text(col, row) }}
+  }
+</ng-template>
+
+<ng-template #actionsTpl let-row>
+  @for (a of visibleActions(row); track a.id) {
+    <button
+      mat-icon-button
+      type="button"
+      [matTooltip]="a.label"
+      [attr.aria-label]="a.label"
+      [class.danger]="a.danger"
+      (click)="action.emit({ id: a.id, row })"
+    >
+      <svg [lucideIcon]="a.icon" [size]="18"></svg>
+    </button>
+  }
+</ng-template>

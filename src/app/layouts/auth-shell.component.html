@@ -1,0 +1,36 @@
+<div class="shell">
+  <main id="main" class="form-side" tabindex="-1">
+    <div class="w-full max-w-[420px]"><router-outlet /></div>
+  </main>
+  <aside class="brand-side" aria-label="About Jubicare">
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="relative z-10 flex h-full flex-col justify-between gap-6 p-6 lg:p-12">
+      <div class="inline-flex w-fit items-center gap-2 rounded-2xl bg-white/95 px-4 py-2 shadow">
+        <span class="text-lg font-bold"
+          ><span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span></span
+        >
+        <span class="text-xs text-ink-600">Mobile Medical Unit platform</span>
+      </div>
+      <div class="hidden lg:block">
+        <p class="max-w-md text-3xl font-semibold leading-tight text-white">
+          {{ slides[active()] }}
+        </p>
+        <div class="mt-6 flex gap-2" role="tablist" aria-label="Highlights">
+          @for (s of slides; track s; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="h-2.5 rounded-full transition-all"
+              [class]="i === active() ? 'w-8 bg-white' : 'w-2.5 bg-white/50'"
+              [attr.aria-selected]="i === active()"
+              [attr.aria-label]="'Highlight ' + (i + 1)"
+              (click)="active.set(i)"
+            ></button>
+          }
+        </div>
+      </div>
+      <p class="hidden text-xs text-white/70 lg:block">Synthetic demo data · Prototype</p>
+    </div>
+  </aside>
+</div>

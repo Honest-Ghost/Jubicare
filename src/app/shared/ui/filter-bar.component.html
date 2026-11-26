@@ -1,0 +1,50 @@
+<form class="card p-4" [formGroup]="form()" (ngSubmit)="submit()" aria-label="Filters">
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    @if (hasLocation()) {
+      <div class="sm:col-span-2 lg:col-span-4 xl:col-span-2">
+        <app-cascading-location-select
+          [group]="locationGroup()"
+          gridClass="sm:grid-cols-2 xl:grid-cols-2"
+        />
+      </div>
+    }
+    @for (f of fields(); track $index) {
+      @switch (f.kind) {
+        @case ('text') {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ f.label }}</mat-label>
+            <input matInput [formControlName]="f.key" autocomplete="off" />
+          </mat-form-field>
+        }
+        @case ('select') {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ f.label }}</mat-label>
+            <mat-select [formControlName]="f.key">
+              <mat-option [value]="null">All</mat-option>
+              @for (o of f.options; track o.value) {
+                <mat-option [value]="o.value">{{ o.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+        @case ('date') {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ f.label }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [formControlName]="f.key"
+              placeholder="DD-MM-YYYY"
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="picker" />
+            <mat-datepicker #picker />
+          </mat-form-field>
+        }
+      }
+    }
+  </div>
+  <div class="mt-3 flex flex-wrap justify-end gap-2">
+    <button mat-stroked-button type="button" (click)="reset()">Reset</button>
+    <button mat-flat-button type="submit" class="apply">Apply Filter</button>
+  </div>
+</form>

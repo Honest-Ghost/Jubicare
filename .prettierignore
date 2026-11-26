@@ -1,0 +1,6 @@
+dist
+node_modules
+docs/handoff/openapi.yaml
+docs/handoff/seed
+android
+pnpm-lock.yaml

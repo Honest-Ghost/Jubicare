@@ -1,0 +1,98 @@
+<h1 class="text-[28px] font-semibold text-ink-900">
+  Welcome to <span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span>
+</h1>
+<p class="mb-6 mt-1 text-ink-600">Sign in to continue</p>
+
+@if (expired()) {
+  <p class="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+    Your session ended. Please sign in again.
+  </p>
+}
+@if (error()) {
+  <p
+    class="mb-4 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-danger"
+    role="alert"
+    data-testid="login-error"
+  >
+    {{ error() }}
+  </p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-1">
+  <mat-form-field appearance="outline">
+    <mat-label>Username</mat-label>
+    <input
+      matInput
+      formControlName="username"
+      autocomplete="username"
+      autocapitalize="none"
+      required
+    />
+    <mat-error>{{ form.controls.username.errors | formError: 'Username' }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      formControlName="password"
+      [type]="isPasswordVisible() ? 'text' : 'password'"
+      autocomplete="current-password"
+      required
+    />
+    <button
+      matIconSuffix
+      mat-icon-button
+      type="button"
+      [attr.aria-label]="isPasswordVisible() ? 'Hide password' : 'Show password'"
+      (click)="isPasswordVisible.set(!isPasswordVisible())"
+    >
+      <svg [lucideIcon]="isPasswordVisible() ? icons.eyeOff : icons.eye" [size]="18"></svg>
+    </button>
+    <mat-error>{{ form.controls.password.errors | formError: 'Password' }}</mat-error>
+  </mat-form-field>
+
+  <div class="flex items-start gap-2">
+    <div class="flex h-14 items-center gap-1 rounded-xl border border-line bg-white px-1">
+      @if (captcha(); as c) {
+        <img
+          [src]="c.image"
+          alt="Captcha image with 4 characters"
+          width="130"
+          height="48"
+          data-testid="captcha-image"
+        />
+      } @else {
+        <span class="block h-12 w-[130px] animate-pulse rounded-lg bg-slate-100"></span>
+      }
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Get a new captcha"
+        (click)="refreshCaptcha()"
+      >
+        <svg [lucideIcon]="icons.refresh" [size]="18" [class.animate-spin]="isRotating()"></svg>
+      </button>
+    </div>
+    <mat-form-field appearance="outline" class="flex-1">
+      <mat-label>Captcha</mat-label>
+      <input
+        matInput
+        formControlName="captchaText"
+        [maxlength]="captchaLength"
+        autocomplete="off"
+        autocapitalize="characters"
+        required
+      />
+      <mat-error>{{ form.controls.captchaText.errors | formError: 'Captcha' }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <button mat-flat-button type="submit" class="mt-2 h-12 w-full text-base" [disabled]="isBusy()">
+    @if (isBusy()) {
+      <mat-spinner diameter="20" class="mr-2 inline-block" /> Signing in…
+    } @else {
+      Sign in
+    }
+  </button>
+</form>

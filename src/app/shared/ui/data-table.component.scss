@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+.table-wrap {
+  overflow-x: auto;
+  transition: opacity var(--motion-fast) var(--ease);
+}
+.is-busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9fc;
+  color: var(--text-600);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-900);
+}
+tbody tr:hover td {
+  background: #f8fbff;
+}
+.text-right {
+  text-align: right;
+}
+.link {
+  color: var(--brand-600);
+  font-weight: 600;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef4fb;
+  color: var(--brand-700);
+  font-size: 12px;
+}
+.danger {
+  color: var(--danger);
+}
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 10px;
+  transition: opacity var(--motion-fast) var(--ease);
+}
+.card-row {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(96px, 38%) 1fr;
+  gap: 8px;
+  font-size: 13px;
+}
+dt {
+  color: var(--text-600);
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}

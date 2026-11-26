@@ -1,0 +1,51 @@
+<mat-form-field appearance="outline" subscriptSizing="dynamic">
+  <mat-label>{{ label() }}</mat-label>
+  @if (multiple()) {
+    <mat-chip-grid
+      #grid
+      [attr.aria-label]="label()"
+      [errorStateMatcher]="errorMatcher"
+      [required]="required()"
+    >
+      @for (s of selected(); track s.id) {
+        <mat-chip-row (removed)="remove(s.id)" [removable]="!control().disabled">
+          {{ s.name }}
+          <button matChipRemove type="button" [attr.aria-label]="'Remove ' + s.name">×</button>
+        </mat-chip-row>
+      }
+      <input
+        [formControl]="text"
+        [matChipInputFor]="grid"
+        [matAutocomplete]="auto"
+        [placeholder]="placeholder()"
+        (blur)="onBlur()"
+      />
+    </mat-chip-grid>
+  } @else {
+    <input
+      matInput
+      [formControl]="text"
+      [matAutocomplete]="auto"
+      [placeholder]="placeholder()"
+      [errorStateMatcher]="errorMatcher"
+      [required]="required()"
+      (blur)="onBlur()"
+      autocomplete="off"
+    />
+  }
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    (optionSelected)="onSelected($event)"
+    [hideSingleSelectionIndicator]="true"
+  >
+    @for (o of results(); track o.id) {
+      <mat-option [value]="o.id" [disabled]="multiple() && isChosen(o.id)">{{ o.name }}</mat-option>
+    } @empty {
+      <mat-option disabled>No matches</mat-option>
+    }
+  </mat-autocomplete>
+  @if (hint()) {
+    <mat-hint>{{ hint() }}</mat-hint>
+  }
+  <mat-error>{{ control().errors | formError: label() }}</mat-error>
+</mat-form-field>

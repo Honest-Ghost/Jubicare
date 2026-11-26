@@ -1,0 +1,52 @@
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--appbar-height);
+  padding: 0 4px;
+  background: var(--brand-600);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 32, 74, 0.2);
+}
+.appbar button {
+  color: #fff;
+}
+.drawer {
+  width: 80%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+:host ::ng-deep .drawer .mat-drawer-inner-container {
+  display: flex;
+  flex-direction: column;
+}
+.drawer-head {
+  padding: 24px 16px 16px;
+  background: linear-gradient(135deg, var(--brand-600), var(--brand-900));
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--text-900);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.drawer-item:hover {
+  background: var(--surface-50);
+}
+.drawer-item.active {
+  background: #eaf2fb;
+  color: var(--brand-600);
+}

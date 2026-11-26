@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "bundler", "types": ["node"], "noEmit": true },
+  "include": ["scripts/**/*.ts", "src/contracts/**/*.ts", "src/mock-backend/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}
