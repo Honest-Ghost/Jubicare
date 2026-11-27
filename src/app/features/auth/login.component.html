@@ -53,8 +53,9 @@
   </mat-form-field>
 
   <div class="flex items-start gap-2">
+    <!-- mt-6 = the label row of the Captcha field, so both boxes share a baseline. -->
     <div
-      class="flex h-10 items-center gap-0.5 rounded-lg border border-[var(--border-strong)] bg-white pl-1"
+      class="mt-6 flex h-10 shrink-0 items-center gap-0.5 rounded-lg border border-[var(--border-strong)] bg-white pl-1"
     >
       @if (captcha(); as c) {
         <img

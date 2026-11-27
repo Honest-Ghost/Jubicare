@@ -239,15 +239,30 @@ $label-line: 18px;
     line-height: $label-line;
     overflow: visible;
   }
-  // Material clips the notch (clip-path inset); the label now lives above the box.
+  // One continuous outline: the 3-piece notched outline leaves hairline seams at
+  // fractional DPRs (125 %, 150 %) once the label no longer sits in the notch.
   .mdc-notched-outline__notch {
     clip-path: none !important;
   }
-  // Close the notch so the outline is a plain rounded rectangle.
-  .mdc-notched-outline--notched .mdc-notched-outline__notch {
-    border-top-style: solid;
-    border-top-width: var(--mat-form-field-outlined-outline-width, 1px);
-    padding-top: 0;
+  .mat-mdc-notch-piece {
+    border-color: transparent !important;
+  }
+  .mdc-notched-outline {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    transition: border-color var(--motion-fast) var(--ease);
+  }
+  &:hover .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline {
+    border-color: var(--text-400);
+  }
+  .mdc-text-field--focused .mdc-notched-outline {
+    border-color: var(--brand-600);
+  }
+  &.mat-form-field-invalid .mdc-notched-outline {
+    border-color: var(--danger);
+  }
+  .mdc-text-field--disabled .mdc-notched-outline {
+    border-color: var(--border);
   }
   // Select arrow (24px) otherwise makes selects 2px taller than inputs.
   .mat-mdc-select-arrow-wrapper {
