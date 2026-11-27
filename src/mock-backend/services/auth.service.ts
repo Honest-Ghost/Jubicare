@@ -106,7 +106,11 @@ export async function login(
   const key = body.username.toLowerCase();
   await assertNotThrottled(db, key);
   const captchaOk = await consumeCaptcha(db, body.captchaId, body.captchaText);
-  if (!captchaOk) throw new DomainError('CAPTCHA_INVALID', LOGIN_FAILED_MESSAGE);
+  if (!captchaOk) {
+    // Wrong captchas count towards the rate limit too (02 §7.2), without touching the account lock.
+    await db.loginAttempts.add({ key, at: new Date().toISOString(), success: false });
+    throw new DomainError('CAPTCHA_INVALID', LOGIN_FAILED_MESSAGE);
+  }
   const user = await db.users.filter((u) => u.username.toLowerCase() === key).first();
   const locked = user?.lockedUntil && user.lockedUntil > new Date().toISOString();
   const staff = user ? await db.staffProfiles.where('userId').equals(user.id).first() : undefined;

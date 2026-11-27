@@ -1,7 +1,6 @@
 /** Staff CRUD (04 §3, AD-05…AD-13): one implementation for doctors, counsellors and pharmacists. */
 import { STAFF_SLUG_TO_ROLE, type StaffRole, type StaffRoleSlug } from '@contracts/enums';
 import {
-  staffRoleIssues,
   type StaffCreate,
   type StaffDetail,
   type StaffListQuery,
@@ -11,9 +10,10 @@ import {
 import type { JubicareDb } from '../db';
 import type { StaffProfileRow } from '../db-types';
 import { hashPassword } from '../lib/crypto';
-import { conflict, must, notFound, validationError } from '../lib/errors';
+import { conflict, must, notFound } from '../lib/errors';
 import { matchesQuery, toId, toStr, toStrOrNull } from '../lib/text';
 import type { AuthContext } from './auth-context';
+import { assertProfileValid, profileColumns, writeAccess } from './staff-writes';
 import { Lookups } from './lookups';
 
 export const roleOf = (slug: StaffRoleSlug): StaffRole => STAFF_SLUG_TO_ROLE[slug];
@@ -117,71 +117,35 @@ export async function listStaff(
     .map((s) => toRow(s, lk, role === 'DOCTOR' ? (counts.get(s.id)?.size ?? 0) : undefined));
 }
 
-async function assertProfileValid(
-  db: JubicareDb,
+function newStaffRow(
   auth: AuthContext,
   role: StaffRole,
-  body: Partial<StaffCreate>,
-  exceptId?: number,
-): Promise<void> {
-  const issues = staffRoleIssues(role, body);
-  if (issues.length) throw validationError(issues);
-  if (body.districtId) {
-    const d = must(await db.districts.get(toId(body.districtId)), 'District');
-    if (body.stateId && d.stateId !== toId(body.stateId))
-      throw validationError([
-        { field: 'districtId', message: 'District does not belong to the state' },
-      ]);
-  }
-  if (body.registrationNo) {
-    const clash = await db.staffProfiles
-      .filter(
-        (s) =>
-          s.partnerId === auth.partner.id &&
-          s.id !== exceptId &&
-          s.registrationNo === body.registrationNo,
-      )
-      .first();
-    if (clash) throw conflict('This registration number is already used', 'registrationNo');
-  }
-}
-
-function profileColumns(body: StaffUpdate): Partial<StaffProfileRow> {
-  const cols: Partial<StaffProfileRow> = {};
-  const set = <K extends keyof StaffProfileRow>(k: K, v: StaffProfileRow[K] | undefined) =>
-    v !== undefined && (cols[k] = v);
-  const id = (v: string | null | undefined) =>
-    v === undefined ? undefined : v === null ? null : toId(v);
-  set('fullName', body.fullName);
-  set('contactNo', body.contactNo);
-  set('registrationNo', body.registrationNo ?? undefined);
-  set('applicable', body.applicable);
-  set('stateId', id(body.stateId) ?? undefined);
-  set('districtId', id(body.districtId) ?? undefined);
-  set('blockId', id(body.blockId));
-  set('villageId', id(body.villageId));
-  set('degree', body.degree);
-  set('address', body.address);
-  set('description', body.description);
-  set('status', body.status);
-  set('profileImageId', id(body.profileImageId));
-  set('signatureImageId', id(body.signatureImageId));
-  return cols;
-}
-
-async function writeAccess(db: JubicareDb, staffId: number, body: StaffUpdate): Promise<void> {
-  if (body.blockAccessIds) {
-    await db.staffBlockAccess.where('staffId').equals(staffId).delete();
-    await db.staffBlockAccess.bulkAdd(
-      body.blockAccessIds.map((b) => ({ staffId, blockId: toId(b) })),
-    );
-  }
-  if (body.villageAccessIds) {
-    await db.staffVillageAccess.where('staffId').equals(staffId).delete();
-    await db.staffVillageAccess.bulkAdd(
-      body.villageAccessIds.map((v) => ({ staffId, villageId: toId(v) })),
-    );
-  }
+  userId: number,
+  body: StaffCreate,
+  now: string,
+): Omit<StaffProfileRow, 'id'> {
+  return {
+    userId,
+    partnerId: auth.partner.id,
+    role,
+    fullName: body.fullName,
+    registrationNo: null,
+    contactNo: body.contactNo,
+    applicable: 'BOTH',
+    stateId: toId(body.stateId),
+    districtId: toId(body.districtId),
+    blockId: null,
+    villageId: null,
+    degree: null,
+    address: null,
+    description: null,
+    status: 'ACTIVE',
+    profileImageId: null,
+    signatureImageId: null,
+    createdAt: now,
+    updatedAt: now,
+    ...profileColumns(body),
+  };
 }
 
 /** RULE: Creating staff creates the login user (unique username per partner) and profile together. */
@@ -194,6 +158,7 @@ export async function createStaff(
   const role = roleOf(slug);
   await assertProfileValid(db, auth, role, body);
   const now = new Date().toISOString();
+  const passwordHash = await hashPassword(body.password, body.username);
   const staffId = await db.transaction(
     'rw',
     [db.users, db.staffProfiles, db.staffBlockAccess, db.staffVillageAccess],
@@ -209,7 +174,7 @@ export async function createStaff(
         partnerId: auth.partner.id,
         role,
         username: body.username,
-        passwordHash: await hashPassword(body.password, body.username),
+        passwordHash,
         isActive: true,
         failedLoginCount: 0,
         lockedUntil: null,
@@ -217,28 +182,7 @@ export async function createStaff(
         createdAt: now,
         updatedAt: now,
       });
-      const id = await db.staffProfiles.add({
-        userId,
-        partnerId: auth.partner.id,
-        role,
-        fullName: body.fullName,
-        registrationNo: null,
-        contactNo: body.contactNo,
-        applicable: 'BOTH',
-        stateId: toId(body.stateId),
-        districtId: toId(body.districtId),
-        blockId: null,
-        villageId: null,
-        degree: null,
-        address: null,
-        description: null,
-        status: 'ACTIVE',
-        profileImageId: null,
-        signatureImageId: null,
-        createdAt: now,
-        updatedAt: now,
-        ...profileColumns(body),
-      });
+      const id = await db.staffProfiles.add(newStaffRow(auth, role, userId, body, now));
       await writeAccess(db, id, body);
       return id;
     },

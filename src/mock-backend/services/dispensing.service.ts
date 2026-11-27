@@ -74,6 +74,35 @@ export async function listDispensing(
     .filter((r) => matchesQuery(q.q, r.patientName));
 }
 
+/** Decrements the pharmacist's own stock for each prescription line; returns shortfall warnings. */
+async function decrementStock(
+  db: JubicareDb,
+  pharmacistId: number,
+  caseId: number,
+  lk: Lookups,
+  now: string,
+): Promise<StockWarning[]> {
+  const warnings: StockWarning[] = [];
+  for (const line of await db.prescriptionItems.where('appointmentId').equals(caseId).toArray()) {
+    const stock = await db.medicineStock
+      .where('[pharmacistId+medicineId]')
+      .equals([pharmacistId, line.medicineId])
+      .first();
+    if (!stock) continue;
+    const move = applyDelivery(stock.quantity, line.quantity);
+    if (move.shortfall > 0) {
+      warnings.push({
+        medicineId: toStr(line.medicineId),
+        medicineName: lk.medicineName(line.medicineId),
+        requested: line.quantity,
+        available: stock.quantity,
+      });
+    }
+    await db.medicineStock.update(stock.id, { quantity: move.newQuantity, updatedAt: now });
+  }
+  return warnings;
+}
+
 /**
  * RULE: Delivery (pharmacist, case in village access, delivery PENDING) sets DELIVERED,
  * pharmacistId and deliveredAt, and decrements own stock per line (floor 0, warn on shortfall)
@@ -87,35 +116,26 @@ export async function deliver(
   const pharmacist = requireStaff(auth);
   const lk = await Lookups.load(db);
   const now = new Date().toISOString();
-  const warnings: StockWarning[] = [];
-  await db.transaction('rw', db.appointments, db.prescriptionItems, db.medicineStock, async () => {
-    const appt = await db.appointments.get(caseId);
-    if (!appt || appt.partnerId !== auth.partner.id || !inScope(auth, appt.villageId))
-      throw notFound('Case');
-    assertDeliverable(appt);
-    for (const line of await db.prescriptionItems.where('appointmentId').equals(caseId).toArray()) {
-      const stock = await db.medicineStock
-        .where('[pharmacistId+medicineId]')
-        .equals([pharmacist.id, line.medicineId])
-        .first();
-      if (!stock) continue;
-      const move = applyDelivery(stock.quantity, line.quantity);
-      if (move.shortfall > 0)
-        warnings.push({
-          medicineId: toStr(line.medicineId),
-          medicineName: lk.medicineName(line.medicineId),
-          requested: line.quantity,
-          available: stock.quantity,
-        });
-      await db.medicineStock.update(stock.id, { quantity: move.newQuantity, updatedAt: now });
-    }
-    await db.appointments.update(caseId, {
-      deliveryStatus: 'DELIVERED',
-      deliveredAt: now,
-      pharmacistId: pharmacist.id,
-      updatedAt: now,
-    });
-  });
+  const warnings = await db.transaction(
+    'rw',
+    db.appointments,
+    db.prescriptionItems,
+    db.medicineStock,
+    async () => {
+      const appt = await db.appointments.get(caseId);
+      if (!appt || appt.partnerId !== auth.partner.id || !inScope(auth, appt.villageId))
+        throw notFound('Case');
+      assertDeliverable(appt);
+      const found = await decrementStock(db, pharmacist.id, caseId, lk, now);
+      await db.appointments.update(caseId, {
+        deliveryStatus: 'DELIVERED',
+        deliveredAt: now,
+        pharmacistId: pharmacist.id,
+        updatedAt: now,
+      });
+      return found;
+    },
+  );
   return {
     caseId: toStr(caseId),
     deliveryStatus: 'DELIVERED',

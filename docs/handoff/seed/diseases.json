@@ -1,0 +1,262 @@
+[
+ {
+  "id": 1,
+  "name": "Musculoskeletal"
+ },
+ {
+  "id": 2,
+  "name": "Ortho"
+ },
+ {
+  "id": 3,
+  "name": "Cold And Cough"
+ },
+ {
+  "id": 4,
+  "name": "Fever"
+ },
+ {
+  "id": 5,
+  "name": "Routine Test"
+ },
+ {
+  "id": 6,
+  "name": "Diabetes"
+ },
+ {
+  "id": 7,
+  "name": "Hypertension"
+ },
+ {
+  "id": 8,
+  "name": "Fungal Infection"
+ },
+ {
+  "id": 9,
+  "name": "Acute abdomen"
+ },
+ {
+  "id": 10,
+  "name": "Acidity / Gastritis"
+ },
+ {
+  "id": 11,
+  "name": "Anaemia"
+ },
+ {
+  "id": 12,
+  "name": "Asthma"
+ },
+ {
+  "id": 13,
+  "name": "Allergic Rhinitis"
+ },
+ {
+  "id": 14,
+  "name": "Arthritis"
+ },
+ {
+  "id": 15,
+  "name": "Back Pain"
+ },
+ {
+  "id": 16,
+  "name": "Bronchitis"
+ },
+ {
+  "id": 17,
+  "name": "Conjunctivitis"
+ },
+ {
+  "id": 18,
+  "name": "Constipation"
+ },
+ {
+  "id": 19,
+  "name": "Dental Caries"
+ },
+ {
+  "id": 20,
+  "name": "Dermatitis"
+ },
+ {
+  "id": 21,
+  "name": "Diarrhoea"
+ },
+ {
+  "id": 22,
+  "name": "Dysentery"
+ },
+ {
+  "id": 23,
+  "name": "Ear Infection"
+ },
+ {
+  "id": 24,
+  "name": "Eczema"
+ },
+ {
+  "id": 25,
+  "name": "Gastroenteritis"
+ },
+ {
+  "id": 26,
+  "name": "Headache / Migraine"
+ },
+ {
+  "id": 27,
+  "name": "Hyperacidity"
+ },
+ {
+  "id": 28,
+  "name": "Hypothyroidism"
+ },
+ {
+  "id": 29,
+  "name": "Indigestion"
+ },
+ {
+  "id": 30,
+  "name": "Influenza"
+ },
+ {
+  "id": 31,
+  "name": "Insomnia"
+ },
+ {
+  "id": 32,
+  "name": "Joint Pain"
+ },
+ {
+  "id": 33,
+  "name": "Kidney Stone"
+ },
+ {
+  "id": 34,
+  "name": "Leg Cramps"
+ },
+ {
+  "id": 35,
+  "name": "Malaria"
+ },
+ {
+  "id": 36,
+  "name": "Malnutrition"
+ },
+ {
+  "id": 37,
+  "name": "Menstrual Disorder"
+ },
+ {
+  "id": 38,
+  "name": "Neuralgia"
+ },
+ {
+  "id": 39,
+  "name": "Obesity"
+ },
+ {
+  "id": 40,
+  "name": "Osteoporosis"
+ },
+ {
+  "id": 41,
+  "name": "Pharyngitis"
+ },
+ {
+  "id": 42,
+  "name": "Piles"
+ },
+ {
+  "id": 43,
+  "name": "Pneumonia"
+ },
+ {
+  "id": 44,
+  "name": "Psoriasis"
+ },
+ {
+  "id": 45,
+  "name": "Scabies"
+ },
+ {
+  "id": 46,
+  "name": "Sciatica"
+ },
+ {
+  "id": 47,
+  "name": "Sinusitis"
+ },
+ {
+  "id": 48,
+  "name": "Skin Allergy"
+ },
+ {
+  "id": 49,
+  "name": "Sore Throat"
+ },
+ {
+  "id": 50,
+  "name": "Sprain"
+ },
+ {
+  "id": 51,
+  "name": "Tonsillitis"
+ },
+ {
+  "id": 52,
+  "name": "Toothache"
+ },
+ {
+  "id": 53,
+  "name": "Typhoid"
+ },
+ {
+  "id": 54,
+  "name": "Upper Respiratory Infection"
+ },
+ {
+  "id": 55,
+  "name": "Urinary Tract Infection"
+ },
+ {
+  "id": 56,
+  "name": "Vertigo"
+ },
+ {
+  "id": 57,
+  "name": "Viral Fever"
+ },
+ {
+  "id": 58,
+  "name": "Vitamin Deficiency"
+ },
+ {
+  "id": 59,
+  "name": "Worm Infestation"
+ },
+ {
+  "id": 60,
+  "name": "Wound / Injury"
+ },
+ {
+  "id": 61,
+  "name": "Cervical Spondylosis"
+ },
+ {
+  "id": 62,
+  "name": "Gout"
+ },
+ {
+  "id": 63,
+  "name": "Leucorrhoea"
+ },
+ {
+  "id": 64,
+  "name": "Mouth Ulcer"
+ },
+ {
+  "id": 65,
+  "name": "Dehydration"
+ }
+]

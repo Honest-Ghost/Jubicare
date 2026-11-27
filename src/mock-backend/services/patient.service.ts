@@ -72,19 +72,31 @@ export async function listPatients(
   return (await filteredRows(db, auth, query)).rows;
 }
 
-/** RULE: National id is decrypted only here, for ADMIN, and never logged (A-07). */
-export async function patientReport(
+export interface PatientReportSource {
+  readonly rows: PatientRowDto[];
+  /** Encrypted national id per patient id; decrypted only for rows actually returned. */
+  readonly encrypted: ReadonlyMap<string, string | null>;
+}
+
+export async function patientReportSource(
   db: JubicareDb,
   auth: AuthContext,
   query: PatientFilters,
-): Promise<PatientReportRow[]> {
+): Promise<PatientReportSource> {
   const { rows, patients } = await filteredRows(db, auth, query);
-  const enc = new Map(patients.map((p) => [toStr(p.id), p.nationalIdEnc]));
+  return { rows, encrypted: new Map(patients.map((p) => [toStr(p.id), p.nationalIdEnc])) };
+}
+
+/** RULE: National id is decrypted only for AD-24 rows being returned, for ADMIN, and never logged (A-07). */
+export function withNationalIds(
+  rows: readonly PatientRowDto[],
+  encrypted: ReadonlyMap<string, string | null>,
+): Promise<PatientReportRow[]> {
   return Promise.all(
-    rows.map(async (r) => ({
-      ...r,
-      nationalId: enc.get(r.id) ? await decryptNationalId(enc.get(r.id) as string) : null,
-    })),
+    rows.map(async (r) => {
+      const enc = encrypted.get(r.id);
+      return { ...r, nationalId: enc ? await decryptNationalId(enc) : null };
+    }),
   );
 }
 

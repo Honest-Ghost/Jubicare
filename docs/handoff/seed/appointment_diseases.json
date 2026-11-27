@@ -1,0 +1,5570 @@
+[
+ {
+  "appointment_id": 1,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 1,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 1,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 2,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 2,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 2,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 3,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 3,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 4,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 4,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 5,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 6,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 7,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 8,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 9,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 9,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 10,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 10,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 10,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 11,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 11,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 11,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 12,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 13,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 13,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 14,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 14,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 14,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 15,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 16,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 17,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 17,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 18,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 18,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 18,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 19,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 19,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 19,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 20,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 21,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 21,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 22,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 22,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 22,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 23,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 23,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 23,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 24,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 24,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 25,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 25,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 25,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 26,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 26,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 27,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 27,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 28,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 28,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 28,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 29,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 29,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 30,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 30,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 31,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 31,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 32,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 32,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 33,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 33,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 34,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 34,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 35,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 35,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 36,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 36,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 37,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 37,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 37,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 38,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 38,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 39,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 39,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 40,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 41,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 41,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 42,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 42,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 43,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 43,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 44,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 44,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 44,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 45,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 45,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 46,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 47,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 48,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 48,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 49,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 49,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 50,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 50,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 51,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 52,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 53,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 54,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 54,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 55,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 55,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 56,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 56,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 57,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 57,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 58,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 59,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 59,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 59,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 60,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 60,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 61,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 61,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 62,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 62,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 63,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 64,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 64,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 64,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 65,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 65,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 66,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 66,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 67,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 68,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 68,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 69,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 70,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 70,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 70,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 71,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 71,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 72,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 73,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 73,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 74,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 74,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 74,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 75,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 75,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 75,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 76,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 76,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 76,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 77,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 77,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 78,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 78,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 79,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 79,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 79,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 80,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 80,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 81,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 81,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 81,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 82,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 82,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 82,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 83,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 84,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 85,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 85,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 85,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 86,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 86,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 87,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 87,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 88,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 88,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 89,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 89,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 90,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 90,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 91,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 91,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 92,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 92,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 93,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 93,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 94,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 94,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 95,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 95,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 95,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 96,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 96,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 96,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 97,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 98,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 98,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 99,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 99,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 100,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 100,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 101,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 101,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 102,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 103,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 104,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 104,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 105,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 106,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 107,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 107,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 107,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 108,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 108,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 109,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 109,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 109,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 110,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 110,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 110,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 111,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 111,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 112,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 113,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 114,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 115,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 115,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 116,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 117,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 117,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 117,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 118,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 119,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 120,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 120,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 121,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 175,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 175,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 176,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 176,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 176,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 177,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 178,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 178,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 179,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 179,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 180,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 180,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 181,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 181,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 182,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 182,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 182,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 183,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 183,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 184,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 184,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 185,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 185,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 185,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 186,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 186,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 187,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 187,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 187,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 188,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 188,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 188,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 189,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 189,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 190,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 190,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 190,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 191,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 191,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 191,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 192,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 193,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 193,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 194,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 194,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 195,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 195,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 195,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 196,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 196,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 196,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 197,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 197,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 198,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 198,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 198,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 199,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 199,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 199,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 200,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 201,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 201,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 202,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 202,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 203,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 203,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 203,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 204,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 204,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 205,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 205,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 205,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 206,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 207,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 207,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 207,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 208,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 208,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 208,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 209,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 226,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 226,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 227,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 227,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 227,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 228,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 229,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 229,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 230,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 230,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 230,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 231,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 231,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 231,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 232,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 233,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 234,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 234,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 235,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 235,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 235,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 236,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 236,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 237,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 237,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 238,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 238,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 238,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 239,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 240,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 240,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 240,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 241,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 241,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 242,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 242,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 242,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 243,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 243,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 243,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 244,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 245,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 246,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 247,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 248,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 248,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 249,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 249,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 249,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 250,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 251,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 251,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 252,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 253,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 253,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 254,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 255,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 256,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 256,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 257,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 257,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 257,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 258,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 259,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 259,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 260,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 261,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 261,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 261,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 262,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 262,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 262,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 263,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 263,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 263,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 264,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 264,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 264,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 265,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 265,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 266,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 267,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 267,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 268,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 268,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 269,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 269,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 269,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 270,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 270,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 270,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 271,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 271,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 271,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 272,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 272,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 272,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 273,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 273,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 273,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 274,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 275,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 276,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 276,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 277,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 278,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 278,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 278,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 279,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 280,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 280,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 294,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 295,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 296,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 297,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 297,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 297,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 298,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 298,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 299,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 299,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 300,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 300,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 301,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 302,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 302,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 302,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 303,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 304,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 304,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 305,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 306,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 307,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 307,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 307,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 308,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 309,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 309,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 310,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 310,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 311,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 311,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 312,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 312,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 312,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 313,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 313,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 314,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 315,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 315,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 315,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 316,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 316,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 317,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 317,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 317,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 318,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 318,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 318,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 319,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 319,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 320,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 320,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 320,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 321,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 322,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 322,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 323,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 323,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 324,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 324,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 324,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 325,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 326,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 326,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 326,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 327,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 328,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 328,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 329,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 329,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 330,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 330,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 330,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 331,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 331,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 332,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 333,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 333,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 334,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 334,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 334,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 335,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 335,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 336,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 336,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 337,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 337,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 337,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 338,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 339,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 339,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 339,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 340,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 341,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 341,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 341,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 342,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 343,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 343,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 344,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 345,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 345,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 346,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 346,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 347,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 347,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 347,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 348,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 348,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 362,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 363,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 364,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 365,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 365,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 365,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 366,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 366,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 367,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 367,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 368,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 368,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 368,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 369,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 370,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 370,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 371,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 372,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 372,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 372,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 373,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 373,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 374,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 374,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 375,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 375,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 375,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 376,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 377,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 378,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 378,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 379,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 380,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 380,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 380,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 381,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 381,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 381,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 382,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 382,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 382,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 383,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 383,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 383,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 384,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 384,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 385,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 385,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 385,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 386,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 386,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 387,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 387,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 388,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 388,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 389,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 389,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 390,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 391,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 391,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 391,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 392,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 392,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 392,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 393,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 394,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 394,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 395,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 395,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 396,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 396,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 396,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 397,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 398,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 399,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 399,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 399,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 400,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 401,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 402,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 402,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 402,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 403,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 404,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 404,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 404,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 405,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 405,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 405,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 406,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 406,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 406,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 407,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 408,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 408,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 408,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 409,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 410,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 410,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 411,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 411,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 411,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 412,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 413,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 414,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 415,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 415,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 416,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 416,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 430,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 431,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 431,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 431,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 432,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 432,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 433,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 433,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 433,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 434,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 434,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 434,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 435,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 436,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 436,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 436,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 437,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 437,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 437,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 438,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 438,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 438,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 439,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 439,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 439,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 440,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 440,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 440,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 441,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 441,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 441,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 442,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 443,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 444,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 444,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 445,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 445,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 445,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 446,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 447,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 447,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 448,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 449,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 449,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 450,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 450,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 451,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 451,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 451,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 452,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 453,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 453,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 454,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 454,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 454,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 455,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 456,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 456,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 457,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 457,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 458,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 458,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 458,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 459,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 459,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 459,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 460,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 460,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 461,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 462,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 462,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 462,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 463,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 464,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 465,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 466,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 467,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 467,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 468,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 468,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 468,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 469,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 469,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 470,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 470,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 471,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 471,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 471,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 472,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 473,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 473,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 473,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 474,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 475,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 475,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 475,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 476,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 476,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 476,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 477,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 477,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 478,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 478,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 478,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 479,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 479,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 479,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 480,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 480,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 480,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 481,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 482,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 482,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 482,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 483,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 484,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 498,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 498,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 498,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 499,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 499,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 500,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 501,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 502,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 502,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 502,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 503,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 504,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 505,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 506,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 506,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 506,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 507,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 508,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 508,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 509,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 509,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 509,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 510,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 510,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 511,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 511,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 512,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 513,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 514,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 514,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 514,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 515,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 515,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 516,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 516,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 517,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 517,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 518,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 518,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 519,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 519,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 519,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 520,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 521,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 521,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 522,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 522,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 523,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 524,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 524,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 524,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 525,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 526,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 527,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 527,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 528,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 528,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 528,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 529,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 529,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 529,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 530,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 530,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 531,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 531,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 532,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 532,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 533,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 534,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 534,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 534,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 535,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 535,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 535,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 536,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 536,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 536,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 537,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 537,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 537,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 538,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 539,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 539,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 539,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 540,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 541,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 541,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 542,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 542,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 543,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 544,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 544,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 544,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 545,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 545,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 545,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 546,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 547,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 547,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 548,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 548,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 548,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 549,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 550,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 551,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 551,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 551,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 552,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 566,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 566,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 567,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 568,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 569,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 570,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 570,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 571,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 571,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 572,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 572,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 573,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 573,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 574,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 574,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 574,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 575,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 575,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 576,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 576,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 577,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 577,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 578,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 578,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 579,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 579,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 579,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 580,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 581,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 582,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 582,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 583,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 584,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 584,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 584,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 585,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 585,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 585,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 586,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 587,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 587,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 588,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 588,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 588,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 589,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 590,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 590,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 590,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 591,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 592,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 593,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 594,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 594,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 594,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 595,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 596,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 597,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 598,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 598,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 598,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 599,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 599,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 600,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 601,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 601,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 601,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 602,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 602,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 603,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 604,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 604,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 605,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 606,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 607,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 607,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 608,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 608,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 609,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 610,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 610,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 611,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 611,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 612,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 612,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 613,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 613,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 613,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 614,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 614,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 614,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 615,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 615,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 615,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 616,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 616,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 616,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 617,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 617,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 618,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 618,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 618,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 619,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 619,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 620,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 620,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 634,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 634,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 634,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 635,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 636,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 636,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 637,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 637,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 637,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 638,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 638,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 639,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 639,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 640,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 640,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 640,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 641,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 642,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 643,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 643,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 644,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 645,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 645,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 645,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 646,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 646,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 646,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 647,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 647,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 648,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 648,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 649,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 649,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 649,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 650,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 650,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 651,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 651,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 651,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 652,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 652,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 652,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 653,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 653,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 653,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 654,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 655,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 656,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 656,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 657,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 657,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 657,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 658,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 658,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 659,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 660,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 661,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 662,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 663,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 663,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 663,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 664,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 664,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 665,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 665,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 665,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 666,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 667,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 668,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 669,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 670,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 670,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 670,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 671,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 672,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 673,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 674,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 675,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 675,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 676,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 676,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 677,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 677,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 677,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 678,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 678,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 678,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 679,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 680,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 680,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 681,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 682,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 682,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 682,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 683,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 684,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 685,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 686,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 686,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 687,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 688,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 688,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 702,
+  "disease_id": 4
+ },
+ {
+  "appointment_id": 703,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 704,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 704,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 704,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 705,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 706,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 706,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 707,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 707,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 708,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 708,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 709,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 709,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 710,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 710,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 710,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 711,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 711,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 712,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 712,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 713,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 713,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 713,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 714,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 714,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 715,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 715,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 716,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 716,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 717,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 717,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 717,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 718,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 718,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 718,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 719,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 719,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 720,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 720,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 721,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 722,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 722,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 723,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 723,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 723,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 724,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 725,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 726,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 727,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 728,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 729,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 729,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 729,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 730,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 730,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 731,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 731,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 731,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 732,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 733,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 733,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 733,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 734,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 734,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 734,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 735,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 735,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 736,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 736,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 736,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 737,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 737,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 737,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 738,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 739,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 739,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 739,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 740,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 740,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 741,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 741,
+  "disease_id": 48
+ },
+ {
+  "appointment_id": 742,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 743,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 743,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 743,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 744,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 744,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 744,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 745,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 746,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 746,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 747,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 747,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 747,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 748,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 748,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 749,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 750,
+  "disease_id": 59
+ },
+ {
+  "appointment_id": 751,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 751,
+  "disease_id": 26
+ },
+ {
+  "appointment_id": 751,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 752,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 752,
+  "disease_id": 10
+ },
+ {
+  "appointment_id": 753,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 753,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 753,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 754,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 755,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 756,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 770,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 771,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 771,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 771,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 772,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 772,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 772,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 773,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 773,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 773,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 774,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 775,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 776,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 777,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 778,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 779,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 779,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 779,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 780,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 780,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 780,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 781,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 781,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 782,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 783,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 784,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 784,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 784,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 785,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 785,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 786,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 786,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 787,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 787,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 787,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 788,
+  "disease_id": 23
+ },
+ {
+  "appointment_id": 788,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 789,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 789,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 790,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 790,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 790,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 791,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 791,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 792,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 793,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 794,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 794,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 795,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 795,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 796,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 797,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 798,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 798,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 799,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 799,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 800,
+  "disease_id": 7
+ },
+ {
+  "appointment_id": 800,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 800,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 801,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 802,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 802,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 803,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 804,
+  "disease_id": 53
+ },
+ {
+  "appointment_id": 804,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 804,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 805,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 805,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 806,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 806,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 806,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 807,
+  "disease_id": 61
+ },
+ {
+  "appointment_id": 808,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 808,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 809,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 810,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 811,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 811,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 812,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 812,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 813,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 813,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 814,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 814,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 814,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 815,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 815,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 816,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 817,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 818,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 818,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 819,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 819,
+  "disease_id": 50
+ },
+ {
+  "appointment_id": 819,
+  "disease_id": 62
+ },
+ {
+  "appointment_id": 820,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 820,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 821,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 821,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 822,
+  "disease_id": 45
+ },
+ {
+  "appointment_id": 823,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 823,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 824,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 838,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 838,
+  "disease_id": 40
+ },
+ {
+  "appointment_id": 838,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 839,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 839,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 839,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 840,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 840,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 840,
+  "disease_id": 49
+ },
+ {
+  "appointment_id": 841,
+  "disease_id": 8
+ },
+ {
+  "appointment_id": 841,
+  "disease_id": 27
+ },
+ {
+  "appointment_id": 842,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 842,
+  "disease_id": 51
+ },
+ {
+  "appointment_id": 842,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 843,
+  "disease_id": 41
+ },
+ {
+  "appointment_id": 844,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 844,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 845,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 845,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 846,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 846,
+  "disease_id": 12
+ },
+ {
+  "appointment_id": 846,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 847,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 848,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 849,
+  "disease_id": 2
+ },
+ {
+  "appointment_id": 849,
+  "disease_id": 20
+ },
+ {
+  "appointment_id": 850,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 851,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 852,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 853,
+  "disease_id": 39
+ },
+ {
+  "appointment_id": 853,
+  "disease_id": 57
+ },
+ {
+  "appointment_id": 853,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 854,
+  "disease_id": 65
+ },
+ {
+  "appointment_id": 854,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 855,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 856,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 856,
+  "disease_id": 58
+ },
+ {
+  "appointment_id": 857,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 857,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 857,
+  "disease_id": 43
+ },
+ {
+  "appointment_id": 858,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 859,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 859,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 859,
+  "disease_id": 18
+ },
+ {
+  "appointment_id": 860,
+  "disease_id": 9
+ },
+ {
+  "appointment_id": 860,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 860,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 861,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 862,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 863,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 863,
+  "disease_id": 21
+ },
+ {
+  "appointment_id": 864,
+  "disease_id": 28
+ },
+ {
+  "appointment_id": 864,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 864,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 865,
+  "disease_id": 46
+ },
+ {
+  "appointment_id": 865,
+  "disease_id": 55
+ },
+ {
+  "appointment_id": 865,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 866,
+  "disease_id": 16
+ },
+ {
+  "appointment_id": 867,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 867,
+  "disease_id": 38
+ },
+ {
+  "appointment_id": 867,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 868,
+  "disease_id": 30
+ },
+ {
+  "appointment_id": 869,
+  "disease_id": 37
+ },
+ {
+  "appointment_id": 869,
+  "disease_id": 42
+ },
+ {
+  "appointment_id": 869,
+  "disease_id": 14
+ },
+ {
+  "appointment_id": 870,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 871,
+  "disease_id": 6
+ },
+ {
+  "appointment_id": 871,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 872,
+  "disease_id": 47
+ },
+ {
+  "appointment_id": 872,
+  "disease_id": 15
+ },
+ {
+  "appointment_id": 873,
+  "disease_id": 34
+ },
+ {
+  "appointment_id": 874,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 875,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 876,
+  "disease_id": 56
+ },
+ {
+  "appointment_id": 876,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 877,
+  "disease_id": 1
+ },
+ {
+  "appointment_id": 878,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 879,
+  "disease_id": 5
+ },
+ {
+  "appointment_id": 879,
+  "disease_id": 24
+ },
+ {
+  "appointment_id": 879,
+  "disease_id": 11
+ },
+ {
+  "appointment_id": 880,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 880,
+  "disease_id": 29
+ },
+ {
+  "appointment_id": 881,
+  "disease_id": 54
+ },
+ {
+  "appointment_id": 881,
+  "disease_id": 44
+ },
+ {
+  "appointment_id": 882,
+  "disease_id": 52
+ },
+ {
+  "appointment_id": 883,
+  "disease_id": 3
+ },
+ {
+  "appointment_id": 883,
+  "disease_id": 22
+ },
+ {
+  "appointment_id": 884,
+  "disease_id": 32
+ },
+ {
+  "appointment_id": 885,
+  "disease_id": 33
+ },
+ {
+  "appointment_id": 886,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 886,
+  "disease_id": 31
+ },
+ {
+  "appointment_id": 887,
+  "disease_id": 13
+ },
+ {
+  "appointment_id": 887,
+  "disease_id": 36
+ },
+ {
+  "appointment_id": 888,
+  "disease_id": 64
+ },
+ {
+  "appointment_id": 889,
+  "disease_id": 35
+ },
+ {
+  "appointment_id": 889,
+  "disease_id": 63
+ },
+ {
+  "appointment_id": 889,
+  "disease_id": 19
+ },
+ {
+  "appointment_id": 890,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 891,
+  "disease_id": 25
+ },
+ {
+  "appointment_id": 891,
+  "disease_id": 17
+ },
+ {
+  "appointment_id": 891,
+  "disease_id": 60
+ },
+ {
+  "appointment_id": 892,
+  "disease_id": 43
+ }
+]

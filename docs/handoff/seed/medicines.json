@@ -1,0 +1,514 @@
+[
+ {
+  "id": 1,
+  "name": "Oint betadine"
+ },
+ {
+  "id": 2,
+  "name": "Cap pantop dsr"
+ },
+ {
+  "id": 3,
+  "name": "Cap candiforce 200"
+ },
+ {
+  "id": 4,
+  "name": "Tab telma am 40"
+ },
+ {
+  "id": 5,
+  "name": "Tab metformin 1000 mg"
+ },
+ {
+  "id": 6,
+  "name": "Tab metformin+sitagliptin"
+ },
+ {
+  "id": 7,
+  "name": "Syrup sandryl"
+ },
+ {
+  "id": 8,
+  "name": "Tab mecofol od"
+ },
+ {
+  "id": 9,
+  "name": "Oint candid-v"
+ },
+ {
+  "id": 10,
+  "name": "Tab paracetamol 500 mg"
+ },
+ {
+  "id": 11,
+  "name": "Tab paracetamol 650 mg"
+ },
+ {
+  "id": 12,
+  "name": "Syrup paracetamol"
+ },
+ {
+  "id": 13,
+  "name": "Tab ibuprofen 400 mg"
+ },
+ {
+  "id": 14,
+  "name": "Tab aceclofenac 100 mg"
+ },
+ {
+  "id": 15,
+  "name": "Tab aceclofenac+paracetamol"
+ },
+ {
+  "id": 16,
+  "name": "Tab diclofenac 50 mg"
+ },
+ {
+  "id": 17,
+  "name": "Gel diclofenac"
+ },
+ {
+  "id": 18,
+  "name": "Tab cetirizine 10 mg"
+ },
+ {
+  "id": 19,
+  "name": "Tab levocetirizine 5 mg"
+ },
+ {
+  "id": 20,
+  "name": "Tab montelukast+levocetirizine"
+ },
+ {
+  "id": 21,
+  "name": "Syrup ambroxol"
+ },
+ {
+  "id": 22,
+  "name": "Syrup dextromethorphan"
+ },
+ {
+  "id": 23,
+  "name": "Tab azithromycin 500 mg"
+ },
+ {
+  "id": 24,
+  "name": "Cap amoxicillin 500 mg"
+ },
+ {
+  "id": 25,
+  "name": "Tab amoxicillin+clavulanate 625"
+ },
+ {
+  "id": 26,
+  "name": "Tab ciprofloxacin 500 mg"
+ },
+ {
+  "id": 27,
+  "name": "Tab ofloxacin 200 mg"
+ },
+ {
+  "id": 28,
+  "name": "Tab ofloxacin+ornidazole"
+ },
+ {
+  "id": 29,
+  "name": "Tab metronidazole 400 mg"
+ },
+ {
+  "id": 30,
+  "name": "Tab norfloxacin+tinidazole"
+ },
+ {
+  "id": 31,
+  "name": "Tab doxycycline 100 mg"
+ },
+ {
+  "id": 32,
+  "name": "Tab cefixime 200 mg"
+ },
+ {
+  "id": 33,
+  "name": "Cap cephalexin 500 mg"
+ },
+ {
+  "id": 34,
+  "name": "Tab pantoprazole 40 mg"
+ },
+ {
+  "id": 35,
+  "name": "Cap omeprazole 20 mg"
+ },
+ {
+  "id": 36,
+  "name": "Tab rabeprazole 20 mg"
+ },
+ {
+  "id": 37,
+  "name": "Tab ranitidine 150 mg"
+ },
+ {
+  "id": 38,
+  "name": "Syrup antacid"
+ },
+ {
+  "id": 39,
+  "name": "Tab domperidone 10 mg"
+ },
+ {
+  "id": 40,
+  "name": "Tab ondansetron 4 mg"
+ },
+ {
+  "id": 41,
+  "name": "Sachet ORS"
+ },
+ {
+  "id": 42,
+  "name": "Tab zinc 20 mg"
+ },
+ {
+  "id": 43,
+  "name": "Cap racecadotril"
+ },
+ {
+  "id": 44,
+  "name": "Tab loperamide 2 mg"
+ },
+ {
+  "id": 45,
+  "name": "Syrup lactulose"
+ },
+ {
+  "id": 46,
+  "name": "Tab bisacodyl 5 mg"
+ },
+ {
+  "id": 47,
+  "name": "Tab albendazole 400 mg"
+ },
+ {
+  "id": 48,
+  "name": "Syrup albendazole"
+ },
+ {
+  "id": 49,
+  "name": "Tab ferrous sulphate+folic acid"
+ },
+ {
+  "id": 50,
+  "name": "Tab folic acid 5 mg"
+ },
+ {
+  "id": 51,
+  "name": "Tab calcium+vitamin d3"
+ },
+ {
+  "id": 52,
+  "name": "Cap vitamin b complex"
+ },
+ {
+  "id": 53,
+  "name": "Tab vitamin c 500 mg"
+ },
+ {
+  "id": 54,
+  "name": "Cap vitamin e 400"
+ },
+ {
+  "id": 55,
+  "name": "Syrup multivitamin"
+ },
+ {
+  "id": 56,
+  "name": "Tab methylcobalamin 1500"
+ },
+ {
+  "id": 57,
+  "name": "Tab amlodipine 5 mg"
+ },
+ {
+  "id": 58,
+  "name": "Tab amlodipine 10 mg"
+ },
+ {
+  "id": 59,
+  "name": "Tab telmisartan 40 mg"
+ },
+ {
+  "id": 60,
+  "name": "Tab losartan 50 mg"
+ },
+ {
+  "id": 61,
+  "name": "Tab atenolol 50 mg"
+ },
+ {
+  "id": 62,
+  "name": "Tab metoprolol 25 mg"
+ },
+ {
+  "id": 63,
+  "name": "Tab enalapril 5 mg"
+ },
+ {
+  "id": 64,
+  "name": "Tab hydrochlorothiazide 12.5 mg"
+ },
+ {
+  "id": 65,
+  "name": "Tab glimepiride 1 mg"
+ },
+ {
+  "id": 66,
+  "name": "Tab glimepiride 2 mg"
+ },
+ {
+  "id": 67,
+  "name": "Tab gliclazide 80 mg"
+ },
+ {
+  "id": 68,
+  "name": "Tab metformin 500 mg"
+ },
+ {
+  "id": 69,
+  "name": "Tab voglibose 0.3 mg"
+ },
+ {
+  "id": 70,
+  "name": "Tab teneligliptin 20 mg"
+ },
+ {
+  "id": 71,
+  "name": "Tab atorvastatin 10 mg"
+ },
+ {
+  "id": 72,
+  "name": "Tab atorvastatin 20 mg"
+ },
+ {
+  "id": 73,
+  "name": "Tab rosuvastatin 10 mg"
+ },
+ {
+  "id": 74,
+  "name": "Tab aspirin 75 mg"
+ },
+ {
+  "id": 75,
+  "name": "Tab clopidogrel 75 mg"
+ },
+ {
+  "id": 76,
+  "name": "Tab levothyroxine 50 mcg"
+ },
+ {
+  "id": 77,
+  "name": "Tab levothyroxine 25 mcg"
+ },
+ {
+  "id": 78,
+  "name": "Tab prednisolone 10 mg"
+ },
+ {
+  "id": 79,
+  "name": "Tab dexamethasone 0.5 mg"
+ },
+ {
+  "id": 80,
+  "name": "Inhaler salbutamol"
+ },
+ {
+  "id": 81,
+  "name": "Tab salbutamol 4 mg"
+ },
+ {
+  "id": 82,
+  "name": "Tab theophylline 200 mg"
+ },
+ {
+  "id": 83,
+  "name": "Cream clotrimazole"
+ },
+ {
+  "id": 84,
+  "name": "Cream miconazole"
+ },
+ {
+  "id": 85,
+  "name": "Cream ketoconazole"
+ },
+ {
+  "id": 86,
+  "name": "Tab fluconazole 150 mg"
+ },
+ {
+  "id": 87,
+  "name": "Lotion calamine"
+ },
+ {
+  "id": 88,
+  "name": "Lotion permethrin 5%"
+ },
+ {
+  "id": 89,
+  "name": "Cream silver sulfadiazine"
+ },
+ {
+  "id": 90,
+  "name": "Oint mupirocin"
+ },
+ {
+  "id": 91,
+  "name": "Oint fusidic acid"
+ },
+ {
+  "id": 92,
+  "name": "Powder clotrimazole"
+ },
+ {
+  "id": 93,
+  "name": "Drops ciprofloxacin eye"
+ },
+ {
+  "id": 94,
+  "name": "Drops moxifloxacin eye"
+ },
+ {
+  "id": 95,
+  "name": "Drops carboxymethylcellulose"
+ },
+ {
+  "id": 96,
+  "name": "Drops ear wax"
+ },
+ {
+  "id": 97,
+  "name": "Drops ofloxacin ear"
+ },
+ {
+  "id": 98,
+  "name": "Gargle povidone iodine"
+ },
+ {
+  "id": 99,
+  "name": "Gel lignocaine"
+ },
+ {
+  "id": 100,
+  "name": "Gel chlorhexidine oral"
+ },
+ {
+  "id": 101,
+  "name": "Tab tranexamic acid 500 mg"
+ },
+ {
+  "id": 102,
+  "name": "Tab mefenamic acid 250 mg"
+ },
+ {
+  "id": 103,
+  "name": "Tab drotaverine 80 mg"
+ },
+ {
+  "id": 104,
+  "name": "Tab dicyclomine 10 mg"
+ },
+ {
+  "id": 105,
+  "name": "Tab tamsulosin 0.4 mg"
+ },
+ {
+  "id": 106,
+  "name": "Syrup potassium citrate"
+ },
+ {
+  "id": 107,
+  "name": "Tab nitrofurantoin 100 mg"
+ },
+ {
+  "id": 108,
+  "name": "Tab betahistine 16 mg"
+ },
+ {
+  "id": 109,
+  "name": "Tab cinnarizine 25 mg"
+ },
+ {
+  "id": 110,
+  "name": "Tab pregabalin 75 mg"
+ },
+ {
+  "id": 111,
+  "name": "Tab amitriptyline 10 mg"
+ },
+ {
+  "id": 112,
+  "name": "Tab alprazolam 0.25 mg"
+ },
+ {
+  "id": 113,
+  "name": "Tab hydroxychloroquine 200 mg"
+ },
+ {
+  "id": 114,
+  "name": "Tab chloroquine 250 mg"
+ },
+ {
+  "id": 115,
+  "name": "Tab artesunate combo"
+ },
+ {
+  "id": 116,
+  "name": "Tab primaquine 7.5 mg"
+ },
+ {
+  "id": 117,
+  "name": "Tab thiocolchicoside 4 mg"
+ },
+ {
+  "id": 118,
+  "name": "Spray diclofenac"
+ },
+ {
+  "id": 119,
+  "name": "Tab etoricoxib 90 mg"
+ },
+ {
+  "id": 120,
+  "name": "Tab serratiopeptidase"
+ },
+ {
+  "id": 121,
+  "name": "Tab trypsin chymotrypsin"
+ },
+ {
+  "id": 122,
+  "name": "Crepe bandage"
+ },
+ {
+  "id": 123,
+  "name": "Cotton roll"
+ },
+ {
+  "id": 124,
+  "name": "Syrup iron tonic"
+ },
+ {
+  "id": 125,
+  "name": "Tab misoprostol 200 mcg"
+ },
+ {
+  "id": 126,
+  "name": "Cap itraconazole 100 mg"
+ },
+ {
+  "id": 127,
+  "name": "Tab terbinafine 250 mg"
+ },
+ {
+  "id": 128,
+  "name": "Shampoo ketoconazole"
+ }
+]

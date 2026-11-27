@@ -6,7 +6,8 @@ import type {
 } from '@contracts/schemas/patients';
 import type { ListQuery } from '@contracts/schemas/common';
 import type { JubicareDb } from '../db';
-import type { FamilyRow } from '../db-types';
+import type { FamilyRow, PatientRow } from '../db-types';
+import { geoOf, type Geo } from './geo';
 import { encryptNationalId } from '../lib/crypto';
 import { conflict, forbidden, must } from '../lib/errors';
 import { matchesQuery, toId, toStr } from '../lib/text';
@@ -46,6 +47,64 @@ export async function listFamilies(
     .map((f) => toDto(f, lk));
 }
 
+function newFamilyRow(
+  partnerId: number,
+  body: FamilyCreate,
+  codeRoot: string,
+  geo: Geo,
+  registeredBy: number,
+  now: string,
+): Omit<FamilyRow, 'id'> {
+  return {
+    partnerId,
+    codeRoot,
+    headName: body.headName,
+    totalMembers: body.totalMembers,
+    employment: body.employment,
+    income: body.income,
+    contactNo: body.contactNo,
+    ...geo,
+    registeredBy,
+    createdAt: now,
+  };
+}
+
+function newHeadPatientRow(
+  partnerId: number,
+  body: FamilyCreate,
+  link: { familyId: number; codeRoot: string },
+  nationalIdEnc: string | null,
+  geo: Geo,
+  registeredBy: number,
+  now: string,
+): Omit<PatientRow, 'id'> {
+  return {
+    partnerId,
+    familyId: link.familyId,
+    memberNo: 1,
+    uniqueCode: memberUniqueCode(link.codeRoot, 1),
+    name: body.headName,
+    gender: body.gender,
+    ageYears: body.dob ? null : (body.ageYears ?? null),
+    ageMonths: body.dob ? null : (body.ageMonths ?? null),
+    dob: body.dob ?? null,
+    contactNo: body.contactNo,
+    bloodGroup: body.bloodGroup ?? null,
+    heightCm: body.heightCm ?? null,
+    weightKg: body.weightKg ?? null,
+    category: body.category ?? null,
+    isPwd: body.isPwd ?? null,
+    pinCode: body.pinCode ?? null,
+    address: body.address ?? null,
+    nationalIdEnc,
+    nationalIdLast4: body.nationalId ? body.nationalId.slice(-4) : null,
+    ...geo,
+    registeredBy,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
 /**
  * RULE: Family registration creates the family and the head of household as patient member #1
  * in one transaction. The unique code root must be unique per partner (409 CONFLICT).
@@ -54,7 +113,7 @@ export async function listFamilies(
 export async function registerFamily(
   db: JubicareDb,
   auth: AuthContext,
-  body: FamilyCreate & { memberNo: 1 },
+  body: FamilyCreate,
 ): Promise<FamilyCreated> {
   const staff = requireStaff(auth);
   const village = must(await db.villages.get(toId(body.villageId)), 'Village');
@@ -62,55 +121,27 @@ export async function registerFamily(
   const codeRoot = familyCodeRoot(body.codePart1, body.codePart2);
   const now = new Date().toISOString();
   const nationalIdEnc = body.nationalId ? await encryptNationalId(body.nationalId) : null;
-  const geo = {
-    villageId: village.id,
-    blockId: village.blockId,
-    districtId: village.districtId,
-    stateId: village.stateId,
-  };
+  const geo = geoOf(village, true);
   const ids = await db.transaction('rw', db.families, db.patients, async () => {
     if (
       await db.families.where('[partnerId+codeRoot]').equals([auth.partner.id, codeRoot]).first()
     ) {
       throw conflict('A family with this unique code already exists', 'codePart2');
     }
-    const familyId = await db.families.add({
-      partnerId: auth.partner.id,
-      codeRoot,
-      headName: body.headName,
-      totalMembers: body.totalMembers,
-      employment: body.employment,
-      income: body.income,
-      contactNo: body.contactNo,
-      ...geo,
-      registeredBy: staff.id,
-      createdAt: now,
-    });
-    const patientId = await db.patients.add({
-      partnerId: auth.partner.id,
-      familyId,
-      memberNo: 1,
-      uniqueCode: memberUniqueCode(codeRoot, 1),
-      name: body.headName,
-      gender: body.gender,
-      ageYears: body.dob ? null : (body.ageYears ?? null),
-      ageMonths: body.dob ? null : (body.ageMonths ?? null),
-      dob: body.dob ?? null,
-      contactNo: body.contactNo,
-      bloodGroup: body.bloodGroup ?? null,
-      heightCm: body.heightCm ?? null,
-      weightKg: body.weightKg ?? null,
-      category: body.category ?? null,
-      isPwd: body.isPwd ?? null,
-      pinCode: body.pinCode ?? null,
-      address: body.address ?? null,
-      nationalIdEnc,
-      nationalIdLast4: body.nationalId ? body.nationalId.slice(-4) : null,
-      ...geo,
-      registeredBy: staff.id,
-      createdAt: now,
-      updatedAt: now,
-    });
+    const familyId = await db.families.add(
+      newFamilyRow(auth.partner.id, body, codeRoot, geo, staff.id, now),
+    );
+    const patientId = await db.patients.add(
+      newHeadPatientRow(
+        auth.partner.id,
+        body,
+        { familyId, codeRoot },
+        nationalIdEnc,
+        geo,
+        staff.id,
+        now,
+      ),
+    );
     return { familyId, patientId };
   });
   const family = must(await db.families.get(ids.familyId));

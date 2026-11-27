@@ -1,0 +1,74 @@
+[
+ {
+  "id": 1,
+  "name": "Assam"
+ },
+ {
+  "id": 2,
+  "name": "Bihar"
+ },
+ {
+  "id": 3,
+  "name": "Daman & Diu"
+ },
+ {
+  "id": 4,
+  "name": "Goa"
+ },
+ {
+  "id": 5,
+  "name": "Gujarat"
+ },
+ {
+  "id": 6,
+  "name": "Haryana"
+ },
+ {
+  "id": 7,
+  "name": "Jharkhand"
+ },
+ {
+  "id": 8,
+  "name": "Karnataka"
+ },
+ {
+  "id": 9,
+  "name": "Madhya Pradesh"
+ },
+ {
+  "id": 10,
+  "name": "Maharashtra"
+ },
+ {
+  "id": 11,
+  "name": "Telangana"
+ },
+ {
+  "id": 12,
+  "name": "Tamil Nadu"
+ },
+ {
+  "id": 13,
+  "name": "Uttar Pradesh"
+ },
+ {
+  "id": 14,
+  "name": "West Bengal"
+ },
+ {
+  "id": 15,
+  "name": "Rajasthan"
+ },
+ {
+  "id": 16,
+  "name": "Odisha"
+ },
+ {
+  "id": 17,
+  "name": "Punjab"
+ },
+ {
+  "id": 18,
+  "name": "Uttarakhand"
+ }
+]

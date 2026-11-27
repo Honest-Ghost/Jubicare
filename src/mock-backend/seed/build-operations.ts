@@ -1,18 +1,10 @@
-/** Seed: pregnant records, activities, attendance, device reports, stock and medicine requests (07 §1). */
-import {
-  CALL_OUTCOMES,
-  DEVICE_STATUSES,
-  TRIMESTERS,
-  type AttachmentKind,
-  type MedicineRequestStatus,
-} from '@contracts/enums';
+/** Seed: pregnant records, activities, attendance and device reports (07 §1). */
+import { CALL_OUTCOMES, DEVICE_STATUSES, TRIMESTERS, type AttachmentKind } from '@contracts/enums';
 import { ACTIVITY_TYPE_VALUES } from '@contracts/options';
 import type { StaffProfileRow } from '../db-types';
 import { placeholderPhotoSvg } from '../lib/placeholder-image';
 import { addDays } from '../lib/dates';
-import { medicineRequestCode } from '../services/rules/codes';
 import { SEED_PARTNER_ID } from './build-masters';
-import { COMMON_MEDICINE_COUNT } from './build-appointments';
 import type { SeedContext } from './context';
 
 function addPhoto(
@@ -174,69 +166,4 @@ export function buildDeviceReports(ctx: SeedContext): void {
       });
     }
   }
-}
-
-export function buildStockAndRequests(ctx: SeedContext): void {
-  const pharmacist = ctx.tables.staffProfiles.find((s) => s.role === 'PHARMACIST');
-  const admin = ctx.tables.users.find((u) => u.role === 'ADMIN');
-  if (!pharmacist || !admin) return;
-  const common = ctx.tables.medicines.slice(0, COMMON_MEDICINE_COUNT);
-  for (const m of ctx.rng.sample(common, 30)) {
-    ctx.tables.medicineStock.push({
-      id: ctx.nextId('medicineStock'),
-      pharmacistId: pharmacist.id,
-      medicineId: m.id,
-      quantity: ctx.rng.chance(0.1) ? ctx.rng.int(0, 4) : ctx.rng.int(20, 400),
-      updatedAt: `${ctx.daysAgo(2)}T06:00:00.000Z`,
-    });
-  }
-  const district = ctx.tables.districts.find((d) => d.id === pharmacist.districtId);
-  const statuses: MedicineRequestStatus[] = [
-    ...Array(6).fill('REQUESTED'),
-    ...Array(3).fill('DISPATCHED'),
-    ...Array(2).fill('DELIVERED'),
-  ];
-  statuses.forEach((status, i) => {
-    const id = ctx.nextId('medicineRequests');
-    const requestedAt = ctx.timestampOn(ctx.daysAgo(30 - i * 2));
-    const dispatchedAt = status !== 'REQUESTED' ? ctx.timestampOn(ctx.daysAgo(29 - i * 2)) : null;
-    const deliveredAt = status === 'DELIVERED' ? ctx.timestampOn(ctx.daysAgo(28 - i * 2)) : null;
-    ctx.tables.medicineRequests.push({
-      id,
-      partnerId: SEED_PARTNER_ID,
-      code: medicineRequestCode(district?.name ?? 'XXX', id),
-      requestedBy: pharmacist.userId,
-      stateId: pharmacist.stateId,
-      districtId: pharmacist.districtId,
-      status,
-      requestedAt,
-      dispatchedAt,
-      deliveredAt,
-    });
-    for (const m of ctx.rng.sample(common, ctx.rng.int(2, 4))) {
-      ctx.tables.medicineRequestItems.push({
-        id: ctx.nextId('medicineRequestItems'),
-        requestId: id,
-        medicineId: m.id,
-        quantity: ctx.rng.pick([50, 100, 200]),
-      });
-    }
-    const history = (
-      from: MedicineRequestStatus | null,
-      to: MedicineRequestStatus,
-      by: number,
-      at: string,
-    ) =>
-      ctx.tables.medicineRequestHistory.push({
-        id: ctx.nextId('medicineRequestHistory'),
-        requestId: id,
-        fromStatus: from,
-        toStatus: to,
-        changedBy: by,
-        changedAt: at,
-      });
-    history(null, 'REQUESTED', pharmacist.userId, requestedAt);
-    if (dispatchedAt) history('REQUESTED', 'DISPATCHED', admin.id, dispatchedAt);
-    if (deliveredAt) history('DISPATCHED', 'DELIVERED', pharmacist.userId, deliveredAt);
-  });
 }

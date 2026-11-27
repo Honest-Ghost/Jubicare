@@ -6,7 +6,7 @@ import type { AppointmentRow, PatientRow, StaffProfileRow } from '../db-types';
 import { matchesQuery, toId, toStr } from '../lib/text';
 import { staffVillageIds, type AuthContext } from './auth-context';
 import { Lookups } from './lookups';
-import { latestByPatient, loadClinicalJoins } from './queries';
+import { latestByPatient, loadClinicalJoins, type ClinicalJoins } from './queries';
 import { staffOfRole, toStaffDetail } from './staff.service';
 
 /** RULE: A staff member's appointments — doctor: assigned to them; counsellor: booked by them; pharmacist: in their village access. */
@@ -20,6 +20,12 @@ async function appointmentsOf(db: JubicareDb, staff: StaffProfileRow): Promise<A
     .toArray();
 }
 
+/** RULE: Pending = assigned cases not yet attended (pharmacist: deliveries pending). */
+const isPendingFor = (staff: StaffProfileRow) => (a: AppointmentRow) =>
+  staff.role === 'PHARMACIST'
+    ? a.deliveryStatus === 'PENDING'
+    : a.doctorId !== null && a.caseStatus === 'PENDING';
+
 /** RULE: Pending = cases not yet attended (pharmacist: deliveries pending); Today = appointments dated today. */
 export async function staffSummary(
   db: JubicareDb,
@@ -29,10 +35,7 @@ export async function staffSummary(
 ): Promise<StaffSummary> {
   const staff = await staffOfRole(db, auth, slug, id);
   const appts = await appointmentsOf(db, staff);
-  const isPending = (a: AppointmentRow) =>
-    staff.role === 'PHARMACIST'
-      ? a.deliveryStatus === 'PENDING'
-      : a.doctorId !== null && a.caseStatus === 'PENDING';
+  const isPending = isPendingFor(staff);
   const profile = await toStaffDetail(db, auth, staff);
   return {
     profile,
@@ -50,6 +53,52 @@ interface StaffPatientsFilter {
   pending?: boolean;
 }
 
+type PatientPair = [PatientRow, AppointmentRow | undefined];
+
+/** Pending view: one row per pending case. Otherwise one row per patient (counsellor: patients they registered). */
+async function patientPairs(
+  db: JubicareDb,
+  staff: StaffProfileRow,
+  appts: AppointmentRow[],
+  pending: boolean,
+): Promise<PatientPair[]> {
+  const latest = latestByPatient(appts);
+  const registered =
+    staff.role === 'COUNSELLOR' && !pending
+      ? await db.patients.where('registeredBy').equals(staff.id).toArray()
+      : null;
+  const ids = registered
+    ? registered.map((p) => p.id)
+    : pending
+      ? appts.map((a) => a.patientId)
+      : [...latest.keys()];
+  const rows = await db.patients.bulkGet([...new Set(ids)]);
+  const patients = new Map(rows.filter((p): p is PatientRow => !!p).map((p) => [p.id, p]));
+  if (pending) return appts.map((a) => [patients.get(a.patientId) as PatientRow, a]);
+  return [...patients.values()].map((p) => [p, latest.get(p.id)]);
+}
+
+function toStaffPatientRow(
+  [p, a]: PatientPair,
+  lk: Lookups,
+  joins: ClinicalJoins,
+): StaffPatientRow {
+  return {
+    patientId: toStr(p.id),
+    appointmentId: a ? toStr(a.id) : null,
+    name: p.name,
+    uniqueCode: p.uniqueCode,
+    contactNo: p.contactNo,
+    location: `${lk.villageName(p.villageId)}, ${lk.blockName(p.blockId)}`,
+    stateName: lk.stateName(p.stateId),
+    districtName: lk.districtName(p.districtId),
+    registrationDate: p.createdAt.slice(0, 10),
+    symptoms: (a ? (joins.symptomIds.get(a.id) ?? []) : []).map(lk.symptomName),
+    diseases: (a ? (joins.diseaseIds.get(a.id) ?? []) : []).map(lk.diseaseName),
+    bp: a?.bpHigh && a.bpLow ? `${a.bpHigh}/${a.bpLow}` : null,
+  };
+}
+
 export async function staffPatients(
   db: JubicareDb,
   auth: AuthContext,
@@ -58,61 +107,25 @@ export async function staffPatients(
   f: StaffPatientsFilter,
 ): Promise<StaffPatientRow[]> {
   const staff = await staffOfRole(db, auth, slug, id);
-  const lk = await Lookups.load(db);
-  let appts = await appointmentsOf(db, staff);
-  if (f.pending)
-    appts = appts.filter((a) =>
-      staff.role === 'PHARMACIST'
-        ? a.deliveryStatus === 'PENDING'
-        : a.doctorId !== null && a.caseStatus === 'PENDING',
-    );
-  const counsellorPatients =
-    staff.role === 'COUNSELLOR' && !f.pending
-      ? await db.patients.where('registeredBy').equals(staff.id).toArray()
-      : null;
-  const rowsSource = f.pending ? appts : null;
-  const latest = latestByPatient(appts);
-  const patientIds = counsellorPatients
-    ? counsellorPatients.map((p) => p.id)
-    : rowsSource
-      ? rowsSource.map((a) => a.patientId)
-      : [...latest.keys()];
-  const patients = new Map(
-    (await db.patients.bulkGet([...new Set(patientIds)]))
-      .filter((p): p is PatientRow => !!p)
-      .map((p) => [p.id, p]),
-  );
-  const pairs: [PatientRow, AppointmentRow | undefined][] = rowsSource
-    ? rowsSource.map((a) => [patients.get(a.patientId) as PatientRow, a])
-    : [...patients.values()].map((p) => [p, latest.get(p.id)]);
-  const joins = await loadClinicalJoins(
-    db,
-    pairs.flatMap(([, a]) => (a ? [a.id] : [])),
-  );
+  const all = await appointmentsOf(db, staff);
+  const appts = f.pending ? all.filter(isPendingFor(staff)) : all;
+  const pairs = await patientPairs(db, staff, appts, f.pending === true);
+  const [lk, joins] = await Promise.all([
+    Lookups.load(db),
+    loadClinicalJoins(
+      db,
+      pairs.flatMap(([, a]) => (a ? [a.id] : [])),
+    ),
+  ]);
+  const matches = ([p]: PatientPair) =>
+    (!f.stateId || p.stateId === toId(f.stateId)) &&
+    (!f.districtId || p.districtId === toId(f.districtId)) &&
+    matchesQuery(f.q, p.name, p.contactNo, p.uniqueCode);
+  const dateOf = ([p, a]: PatientPair) => a?.appointmentDate ?? p.createdAt;
   return pairs
-    .filter(
-      ([p]) =>
-        (!f.stateId || p.stateId === toId(f.stateId)) &&
-        (!f.districtId || p.districtId === toId(f.districtId)) &&
-        matchesQuery(f.q, p.name, p.contactNo, p.uniqueCode),
-    )
-    .sort(([pa, aa], [pb, ab]) =>
-      (ab?.appointmentDate ?? pb.createdAt).localeCompare(aa?.appointmentDate ?? pa.createdAt),
-    )
-    .map(([p, a]) => ({
-      patientId: toStr(p.id),
-      appointmentId: a ? toStr(a.id) : null,
-      name: p.name,
-      uniqueCode: p.uniqueCode,
-      contactNo: p.contactNo,
-      location: `${lk.villageName(p.villageId)}, ${lk.blockName(p.blockId)}`,
-      stateName: lk.stateName(p.stateId),
-      districtName: lk.districtName(p.districtId),
-      registrationDate: p.createdAt.slice(0, 10),
-      symptoms: (a ? (joins.symptomIds.get(a.id) ?? []) : []).map(lk.symptomName),
-      diseases: (a ? (joins.diseaseIds.get(a.id) ?? []) : []).map(lk.diseaseName),
-      bp: a?.bpHigh && a.bpLow ? `${a.bpHigh}/${a.bpLow}` : null,
-    }));
+    .filter(matches)
+    .sort((x, y) => dateOf(y).localeCompare(dateOf(x)))
+    .map((pair) => toStaffPatientRow(pair, lk, joins));
 }
 
 /** RULE: The assignment dropdown lists ACTIVE doctors whose scope overlaps the caller's villages. */

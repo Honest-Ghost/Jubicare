@@ -10,12 +10,12 @@ import type {
 import type { JubicareDb } from '../db';
 import type { AppointmentRow, PatientRow } from '../db-types';
 import { forbidden, must, notFound } from '../lib/errors';
-import { matchesQuery, toId, toStr, toStrOrNull } from '../lib/text';
+import { matchesQuery, toId, toStr } from '../lib/text';
 import { inScope, requireStaff, type AuthContext } from './auth-context';
 import { Lookups } from './lookups';
-import { appointmentsInScope, loadClinicalJoins, vitalsOf, vitalsPatch } from './queries';
+import { appointmentsInScope, loadClinicalJoins, vitalsPatch } from './queries';
+import { toCaseDetail, toCaseRow } from './case-mappers';
 import { assertSubmittable, deliveryStatusOnSubmit } from './rules/case-rules';
-import { effectiveAge } from './rules/age-rules';
 
 /** Cases = assigned appointments (a NOT_ASSIGNED appointment is not yet a case). */
 async function casesInScope(db: JubicareDb, auth: AuthContext): Promise<AppointmentRow[]> {
@@ -74,25 +74,7 @@ export async function listCases(
     ),
   ]);
   return rows
-    .map((a, i): CaseRow => {
-      const p = patients[i] as PatientRow;
-      return {
-        id: toStr(a.id),
-        patientId: toStr(p.id),
-        patientName: p.name,
-        gender: p.gender,
-        ageYears: effectiveAge(p, auth.today),
-        villageName: lk.villageName(a.villageId),
-        districtName: lk.districtName(a.districtId),
-        appointmentDate: a.appointmentDate,
-        doctorName: lk.staffName(a.doctorId),
-        caseStatus: a.caseStatus,
-        deliveryStatus: a.deliveryStatus,
-        bpLow: a.bpLow,
-        bpHigh: a.bpHigh,
-        prescriptionCount: joins.prescription.get(a.id)?.length ?? 0,
-      };
-    })
+    .map((a, i) => toCaseRow(a, patients[i] as PatientRow, lk, joins, auth.today))
     .filter((r) => matchesQuery(q.q, r.patientName));
 }
 
@@ -119,52 +101,7 @@ export async function caseDetail(
     db.patients.get(a.patientId),
     loadClinicalJoins(db, [a.id]),
   ]);
-  const patient = must(p, 'Patient');
-  const opt = (ids: number[] | undefined, name: (n: number) => string) =>
-    (ids ?? []).map((n) => ({ id: toStr(n), name: name(n) }));
-  return {
-    id: toStr(a.id),
-    appointmentDate: a.appointmentDate,
-    caseStatus: a.caseStatus,
-    attendedAt: a.attendedAt,
-    deliveryStatus: a.deliveryStatus,
-    deliveredAt: a.deliveredAt,
-    patient: {
-      id: toStr(patient.id),
-      name: patient.name,
-      uniqueCode: patient.uniqueCode,
-      gender: patient.gender,
-      ageYears: effectiveAge(patient, auth.today),
-      contactNo: patient.contactNo,
-      heightCm: patient.heightCm,
-      weightKg: patient.weightKg,
-      bloodGroup: patient.bloodGroup,
-      pinCode: patient.pinCode,
-      address: patient.address,
-      stateName: lk.stateName(patient.stateId),
-      districtName: lk.districtName(patient.districtId),
-      blockName: lk.blockName(patient.blockId),
-      villageName: lk.villageName(patient.villageId),
-    },
-    counsellorName: lk.staffName(a.counsellorId) ?? '',
-    doctorId: toStrOrNull(a.doctorId),
-    doctorName: lk.staffName(a.doctorId),
-    pharmacistName: lk.staffName(a.pharmacistId),
-    vitals: vitalsOf(a),
-    symptoms: opt(joins.symptomIds.get(a.id), lk.symptomName),
-    diseases: opt(joins.diseaseIds.get(a.id), lk.diseaseName),
-    prescription: (joins.prescription.get(a.id) ?? []).map((rx) => ({
-      medicineId: toStr(rx.medicineId),
-      medicineName: lk.medicineName(rx.medicineId),
-      quantity: rx.quantity,
-    })),
-    doctorRemarks: a.doctorRemarks,
-    patientRemarks: a.patientRemarks,
-    feeType: a.feeType,
-    paidAmount: a.paidAmount,
-    takingMedication: a.takingMedication,
-    sendPrescription: a.sendPrescription,
-  };
+  return toCaseDetail(a, must(p, 'Patient'), lk, joins, auth.today);
 }
 
 /**

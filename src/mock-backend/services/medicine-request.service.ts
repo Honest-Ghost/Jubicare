@@ -118,41 +118,36 @@ export async function createRequest(
   const staff = requireStaff(auth);
   const district = must(await db.districts.get(staff.districtId), 'District');
   const now = new Date().toISOString();
-  const id = await db.transaction(
-    'rw',
-    db.medicineRequests,
-    db.medicineRequestItems,
-    db.medicineRequestHistory,
-    async () => {
-      const newId = await db.medicineRequests.add({
-        partnerId: auth.partner.id,
-        code: `TMP-${now}`,
-        requestedBy: auth.user.id,
-        stateId: staff.stateId,
-        districtId: staff.districtId,
-        status: 'REQUESTED',
-        requestedAt: now,
-        dispatchedAt: null,
-        deliveredAt: null,
-      });
-      await db.medicineRequests.update(newId, { code: medicineRequestCode(district.name, newId) });
-      await db.medicineRequestItems.bulkAdd(
-        body.items.map((i) => ({
-          requestId: newId,
-          medicineId: toId(i.medicineId),
-          quantity: i.quantity,
-        })),
-      );
-      await db.medicineRequestHistory.add({
+  const tables = [db.medicineRequests, db.medicineRequestItems, db.medicineRequestHistory];
+  const id = await db.transaction('rw', tables, async () => {
+    const newId = await db.medicineRequests.add({
+      partnerId: auth.partner.id,
+      code: `TMP-${now}`,
+      requestedBy: auth.user.id,
+      stateId: staff.stateId,
+      districtId: staff.districtId,
+      status: 'REQUESTED',
+      requestedAt: now,
+      dispatchedAt: null,
+      deliveredAt: null,
+    });
+    await db.medicineRequests.update(newId, { code: medicineRequestCode(district.name, newId) });
+    await db.medicineRequestItems.bulkAdd(
+      body.items.map((i) => ({
         requestId: newId,
-        fromStatus: null,
-        toStatus: 'REQUESTED',
-        changedBy: auth.user.id,
-        changedAt: now,
-      });
-      return newId;
-    },
-  );
+        medicineId: toId(i.medicineId),
+        quantity: i.quantity,
+      })),
+    );
+    await db.medicineRequestHistory.add({
+      requestId: newId,
+      fromStatus: null,
+      toStatus: 'REQUESTED',
+      changedBy: auth.user.id,
+      changedAt: now,
+    });
+    return newId;
+  });
   return requestDetail(db, auth, id);
 }
 

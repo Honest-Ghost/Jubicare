@@ -1,0 +1,212 @@
+[
+ {
+  "id": 1,
+  "pharmacist_id": 6,
+  "medicine_id": 24,
+  "quantity": 235,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 2,
+  "pharmacist_id": 6,
+  "medicine_id": 15,
+  "quantity": 291,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 3,
+  "pharmacist_id": 6,
+  "medicine_id": 57,
+  "quantity": 190,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 4,
+  "pharmacist_id": 6,
+  "medicine_id": 29,
+  "quantity": 2,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 5,
+  "pharmacist_id": 6,
+  "medicine_id": 60,
+  "quantity": 169,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 6,
+  "pharmacist_id": 6,
+  "medicine_id": 40,
+  "quantity": 342,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 7,
+  "pharmacist_id": 6,
+  "medicine_id": 55,
+  "quantity": 56,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 8,
+  "pharmacist_id": 6,
+  "medicine_id": 18,
+  "quantity": 196,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 9,
+  "pharmacist_id": 6,
+  "medicine_id": 8,
+  "quantity": 21,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 10,
+  "pharmacist_id": 6,
+  "medicine_id": 3,
+  "quantity": 280,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 11,
+  "pharmacist_id": 6,
+  "medicine_id": 13,
+  "quantity": 53,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 12,
+  "pharmacist_id": 6,
+  "medicine_id": 23,
+  "quantity": 305,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 13,
+  "pharmacist_id": 6,
+  "medicine_id": 42,
+  "quantity": 2,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 14,
+  "pharmacist_id": 6,
+  "medicine_id": 43,
+  "quantity": 301,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 15,
+  "pharmacist_id": 6,
+  "medicine_id": 49,
+  "quantity": 1,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 16,
+  "pharmacist_id": 6,
+  "medicine_id": 35,
+  "quantity": 275,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 17,
+  "pharmacist_id": 6,
+  "medicine_id": 48,
+  "quantity": 210,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 18,
+  "pharmacist_id": 6,
+  "medicine_id": 33,
+  "quantity": 239,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 19,
+  "pharmacist_id": 6,
+  "medicine_id": 21,
+  "quantity": 310,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 20,
+  "pharmacist_id": 6,
+  "medicine_id": 16,
+  "quantity": 380,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 21,
+  "pharmacist_id": 6,
+  "medicine_id": 31,
+  "quantity": 22,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 22,
+  "pharmacist_id": 6,
+  "medicine_id": 27,
+  "quantity": 205,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 23,
+  "pharmacist_id": 6,
+  "medicine_id": 41,
+  "quantity": 287,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 24,
+  "pharmacist_id": 6,
+  "medicine_id": 53,
+  "quantity": 128,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 25,
+  "pharmacist_id": 6,
+  "medicine_id": 59,
+  "quantity": 3,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 26,
+  "pharmacist_id": 6,
+  "medicine_id": 54,
+  "quantity": 291,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 27,
+  "pharmacist_id": 6,
+  "medicine_id": 28,
+  "quantity": 131,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 28,
+  "pharmacist_id": 6,
+  "medicine_id": 5,
+  "quantity": 3,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 29,
+  "pharmacist_id": 6,
+  "medicine_id": 20,
+  "quantity": 300,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ },
+ {
+  "id": 30,
+  "pharmacist_id": 6,
+  "medicine_id": 12,
+  "quantity": 87,
+  "updated_at": "2026-11-25T06:00:00.000Z"
+ }
+]

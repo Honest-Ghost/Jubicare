@@ -14,7 +14,8 @@ import { conflict, forbidden, must, notFound, validationError } from '../lib/err
 import { matchesQuery, toId, toStr, toStrOrNull } from '../lib/text';
 import { inScope, requireStaff, staffVillageIds, type AuthContext } from './auth-context';
 import { Lookups } from './lookups';
-import { appointmentsInScope, loadClinicalJoins, vitalsPatch } from './queries';
+import { appointmentsInScope, loadClinicalJoins } from './queries';
+import { newAppointmentRow, newPatientRow } from './appointment-builders';
 import { visiblePatient } from './patient.service';
 import { assertAssignable, assignmentOf } from './rules/case-rules';
 import { familyCodeRoot, memberUniqueCode } from './rules/codes';
@@ -103,35 +104,9 @@ async function resolvePatient(
         .equals([auth.partner.id, code.replace(/-\d+$/, '')])
         .first()
     : undefined;
-  const now = new Date().toISOString();
-  const id = await db.patients.add({
-    partnerId: auth.partner.id,
-    familyId: family?.id ?? null,
-    memberNo: code ? (p.memberNo ?? null) : null,
-    uniqueCode: code,
-    name: p.name,
-    gender: p.gender,
-    ageYears: p.dob ? null : (p.ageYears ?? null),
-    ageMonths: p.dob ? null : (p.ageMonths ?? null),
-    dob: p.dob ?? null,
-    contactNo: p.contactNo ?? null,
-    bloodGroup: null,
-    heightCm: null,
-    weightKg: null,
-    category: null,
-    isPwd: null,
-    pinCode: null,
-    address: null,
-    nationalIdEnc: null,
-    nationalIdLast4: null,
-    villageId: village.id,
-    blockId: village.blockId,
-    districtId: village.districtId,
-    stateId: village.stateId,
-    registeredBy: requireStaff(auth).id,
-    createdAt: now,
-    updatedAt: now,
-  });
+  const id = await db.patients.add(
+    newPatientRow(auth.partner.id, p, village, code, family?.id ?? null, requireStaff(auth).id),
+  );
   return must(await db.patients.get(id));
 }
 
@@ -147,44 +122,11 @@ export async function createAppointment(
   const counsellor = requireStaff(auth);
   const patient = await resolvePatient(db, auth, body.patient);
   if (body.doctorId) await assertAssignableDoctor(db, auth, toId(body.doctorId), patient.villageId);
-  const now = new Date().toISOString();
   const symptomIds = [...new Set((body.symptomIds ?? []).map(toId))];
   const id = await db.transaction('rw', db.appointments, db.appointmentSymptoms, async () => {
-    const appointmentId = await db.appointments.add({
-      partnerId: auth.partner.id,
-      patientId: patient.id,
-      villageId: patient.villageId,
-      blockId: patient.blockId,
-      districtId: patient.districtId,
-      stateId: patient.stateId,
-      appointmentDate: body.appointmentDate,
-      counsellorId: counsellor.id,
-      doctorId: body.doctorId ? toId(body.doctorId) : null,
-      pharmacistId: null,
-      bpLow: null,
-      bpHigh: null,
-      sugarMgdl: null,
-      temperatureF: null,
-      spo2: null,
-      pulseBpm: null,
-      hemoglobin: null,
-      ...vitalsPatch(body.vitals),
-      sendPrescription: body.sendPrescription ?? false,
-      takingMedication: body.takingMedication ?? null,
-      feeType: body.feeType,
-      paidAmount: body.feeType === 'PAID' ? (body.paidAmount ?? null) : null,
-      previousPrescriptionId: body.previousPrescriptionId
-        ? toId(body.previousPrescriptionId)
-        : null,
-      patientRemarks: body.patientRemarks ?? null,
-      caseStatus: 'PENDING',
-      attendedAt: null,
-      doctorRemarks: null,
-      deliveryStatus: 'NONE',
-      deliveredAt: null,
-      createdAt: now,
-      updatedAt: now,
-    });
+    const appointmentId = await db.appointments.add(
+      newAppointmentRow(auth.partner.id, body, patient, counsellor.id),
+    );
     await db.appointmentSymptoms.bulkAdd(
       symptomIds.map((symptomId) => ({ appointmentId, symptomId })),
     );

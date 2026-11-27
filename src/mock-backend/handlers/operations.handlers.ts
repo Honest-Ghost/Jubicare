@@ -2,7 +2,8 @@
 import { toId } from '../lib/text';
 import * as activities from '../services/activity.service';
 import * as attendance from '../services/attendance.service';
-import * as dashboard from '../services/dashboard.service';
+import { dashboardChart } from '../services/dashboard-charts.service';
+import { dashboardSummary } from '../services/dashboard.service';
 import { homeSummary } from '../services/home.service';
 import { listPregnant } from '../services/pregnant.service';
 import { readFile, saveUpload } from '../services/upload.service';
@@ -37,10 +38,9 @@ export const operationsHandlers: HandlerMap = {
       entity: 'pregnant-women',
       columns: PREGNANT_COLUMNS,
     }),
-  dashboardSummary: async ({ db, auth, query }) =>
-    json(await dashboard.dashboardSummary(db, auth, query)),
+  dashboardSummary: async ({ db, auth, query }) => json(await dashboardSummary(db, auth, query)),
   dashboardChart: async ({ db, auth, params, query }) =>
-    json(await dashboard.dashboardChart(db, auth, params.key, query)),
+    json(await dashboardChart(db, auth, params.key, query)),
   homeSummary: async ({ db, auth }) => json(await homeSummary(db, auth)),
   uploadCreate: async ({ db, auth, body, rawBody }) =>
     json(

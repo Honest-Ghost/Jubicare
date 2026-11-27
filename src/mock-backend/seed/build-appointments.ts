@@ -4,6 +4,7 @@
  */
 import type { CaseStatus, DeliveryStatus } from '@contracts/enums';
 import type { AppointmentRow, PatientRow } from '../db-types';
+import { geoOf } from '../services/geo';
 import { SEED_PARTNER_ID } from './build-masters';
 import type { SeedArea, SeedContext } from './context';
 
@@ -52,38 +53,41 @@ function statusesFor(kind: Kind): { caseStatus: CaseStatus; deliveryStatus: Deli
   }
 }
 
-function makeAppointment(
+/** Optional intake fields of a seeded booking (fees, remarks, flags). */
+function intakeFields(
   ctx: SeedContext,
-  area: SeedArea,
-  patient: PatientRow,
-  kind: Kind,
-): AppointmentRow {
-  const date = dateFor(ctx, kind);
-  const createdAt = ctx.timestampOn(date);
-  const isAttended = kind === 'delivered' || kind === 'notRequired' || kind === 'deliveryPending';
-  const attendedAt = isAttended ? ctx.timestampOn(date, 1) : null;
-  const v = vitals(ctx);
+): Pick<
+  AppointmentRow,
+  | 'sendPrescription'
+  | 'takingMedication'
+  | 'feeType'
+  | 'paidAmount'
+  | 'previousPrescriptionId'
+  | 'patientRemarks'
+> {
   const paid = ctx.rng.chance(0.3);
   return {
-    id: ctx.nextId('appointments'),
-    partnerId: SEED_PARTNER_ID,
-    patientId: patient.id,
-    villageId: patient.villageId,
-    blockId: patient.blockId,
-    districtId: patient.districtId,
-    stateId: patient.stateId,
-    appointmentDate: date,
-    counsellorId: area.counsellor.id,
-    doctorId: kind === 'notAssigned' ? null : area.doctor.id,
-    pharmacistId: kind === 'delivered' ? area.pharmacist.id : null,
-    ...v,
-    bpHigh: v.bpLow === null ? null : v.bpLow + ctx.rng.int(30, 60),
     sendPrescription: ctx.rng.chance(0.4),
     takingMedication: ctx.rng.chance(0.3),
     feeType: paid ? 'PAID' : 'FREE',
     paidAmount: paid ? ctx.rng.pick([20, 50, 100]) : null,
     previousPrescriptionId: null,
     patientRemarks: ctx.rng.chance(0.2) ? 'Follow-up visit' : null,
+  };
+}
+
+/** Case outcome timestamps and remarks for the appointment kind. */
+function outcomeFields(
+  ctx: SeedContext,
+  kind: Kind,
+  date: string,
+): Pick<
+  AppointmentRow,
+  'caseStatus' | 'deliveryStatus' | 'attendedAt' | 'doctorRemarks' | 'deliveredAt'
+> {
+  const isAttended = kind === 'delivered' || kind === 'notRequired' || kind === 'deliveryPending';
+  const attendedAt = isAttended ? ctx.timestampOn(date, 1) : null;
+  return {
     ...statusesFor(kind),
     attendedAt,
     doctorRemarks: isAttended
@@ -93,8 +97,34 @@ function makeAppointment(
       kind === 'delivered' && attendedAt
         ? new Date(Date.parse(attendedAt) + 3_600_000).toISOString()
         : null,
+  };
+}
+
+function makeAppointment(
+  ctx: SeedContext,
+  area: SeedArea,
+  patient: PatientRow,
+  kind: Kind,
+): AppointmentRow {
+  const date = dateFor(ctx, kind);
+  const createdAt = ctx.timestampOn(date);
+  const v = vitals(ctx);
+  const outcome = outcomeFields(ctx, kind, date);
+  return {
+    id: ctx.nextId('appointments'),
+    partnerId: SEED_PARTNER_ID,
+    patientId: patient.id,
+    ...geoOf(patient),
+    appointmentDate: date,
+    counsellorId: area.counsellor.id,
+    doctorId: kind === 'notAssigned' ? null : area.doctor.id,
+    pharmacistId: kind === 'delivered' ? area.pharmacist.id : null,
+    ...v,
+    bpHigh: v.bpLow === null ? null : v.bpLow + ctx.rng.int(30, 60),
+    ...intakeFields(ctx),
+    ...outcome,
     createdAt,
-    updatedAt: attendedAt ?? createdAt,
+    updatedAt: outcome.attendedAt ?? createdAt,
   };
 }
 

@@ -4,6 +4,7 @@ import { BLOOD_GROUPS, EMPLOYMENT_VALUES, INCOME_VALUES } from '@contracts/optio
 import { PATIENT_ID_START } from '@contracts/constants';
 import type { PatientRow, VillageRow } from '../db-types';
 import { addDays } from '../lib/dates';
+import { geoOf } from '../services/geo';
 import { SEED_PARTNER_ID } from './build-masters';
 import type { SeedArea, SeedContext } from './context';
 import { FEMALE_FIRST_NAMES, MALE_FIRST_NAMES, SURNAMES } from './data/people';
@@ -75,6 +76,41 @@ function makePatient(ctx: SeedContext, input: PatientSeedInput): PatientRow {
   };
 }
 
+/** Members of one family: head (member #1) + relatives sharing the phone and code root. */
+function buildMembers(
+  ctx: SeedContext,
+  area: SeedArea,
+  village: VillageRow,
+  family: { id: number; codeRoot: string },
+  count: number,
+): PatientRow[] {
+  const surname = ctx.rng.pick(SURNAMES);
+  const contactNo = ctx.rng.mobile();
+  const members: PatientRow[] = [];
+  for (let memberNo = 1; memberNo <= count; memberNo++) {
+    const isHead = memberNo === 1;
+    const gender = isHead ? (ctx.rng.chance(0.7) ? 'MALE' : 'FEMALE') : randomGender(ctx);
+    const age = isHead
+      ? ctx.rng.int(28, 66)
+      : memberNo === 2
+        ? ctx.rng.int(24, 60)
+        : ctx.rng.int(1, 22);
+    const p = makePatient(ctx, {
+      area,
+      village,
+      gender,
+      age,
+      surname,
+      contactNo,
+      family: { ...family, memberNo, withAdvance: true },
+    });
+    if (isHead || ctx.rng.chance(0.4))
+      ctx.pendingNationalIds.set(p.id, `9999${String(ctx.rng.int(0, 99999999)).padStart(8, '0')}`);
+    members.push(p);
+  }
+  return members;
+}
+
 /** One family = head of household (member #1) + up to 3 members sharing a phone and code root. */
 function buildFamily(ctx: SeedContext, area: SeedArea, familyId: number): PatientRow[] {
   const village = ctx.rng.pick(area.villages);
@@ -83,31 +119,8 @@ function buildFamily(ctx: SeedContext, area: SeedArea, familyId: number): Patien
     .slice(0, 3)
     .toUpperCase();
   const codeRoot = `${part1}-${String(familyId).padStart(4, '0')}`;
-  const surname = ctx.rng.pick(SURNAMES);
-  const contactNo = ctx.rng.mobile();
   const memberCount = ctx.rng.int(1, 4);
-  const members: PatientRow[] = [];
-  for (let memberNo = 1; memberNo <= memberCount; memberNo++) {
-    const gender = memberNo === 1 ? (ctx.rng.chance(0.7) ? 'MALE' : 'FEMALE') : randomGender(ctx);
-    const age =
-      memberNo === 1
-        ? ctx.rng.int(28, 66)
-        : memberNo === 2
-          ? ctx.rng.int(24, 60)
-          : ctx.rng.int(1, 22);
-    const p = makePatient(ctx, {
-      area,
-      village,
-      gender,
-      age,
-      surname,
-      contactNo,
-      family: { id: familyId, codeRoot, memberNo, withAdvance: true },
-    });
-    if (memberNo === 1 || ctx.rng.chance(0.4))
-      ctx.pendingNationalIds.set(p.id, `9999${String(ctx.rng.int(0, 99999999)).padStart(8, '0')}`);
-    members.push(p);
-  }
+  const members = buildMembers(ctx, area, village, { id: familyId, codeRoot }, memberCount);
   const head = members[0] as PatientRow;
   ctx.tables.families.push({
     id: familyId,
@@ -117,11 +130,8 @@ function buildFamily(ctx: SeedContext, area: SeedArea, familyId: number): Patien
     totalMembers: memberCount + ctx.rng.int(0, 3),
     employment: ctx.rng.pick(EMPLOYMENT_VALUES),
     income: ctx.rng.pick(INCOME_VALUES),
-    contactNo,
-    villageId: village.id,
-    blockId: village.blockId,
-    districtId: village.districtId,
-    stateId: village.stateId,
+    contactNo: head.contactNo ?? '',
+    ...geoOf(village, true),
     registeredBy: area.counsellor.id,
     createdAt: head.createdAt,
   });

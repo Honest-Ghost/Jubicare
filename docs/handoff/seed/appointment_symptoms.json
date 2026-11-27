@@ -1,0 +1,7226 @@
+[
+ {
+  "appointment_id": 1,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 2,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 2,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 3,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 3,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 3,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 4,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 4,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 5,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 5,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 6,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 6,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 6,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 7,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 7,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 8,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 8,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 8,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 9,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 9,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 10,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 10,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 10,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 11,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 12,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 13,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 14,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 14,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 15,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 15,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 16,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 16,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 17,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 17,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 17,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 18,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 18,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 18,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 19,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 19,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 20,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 20,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 20,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 21,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 21,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 21,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 22,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 22,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 23,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 23,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 23,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 24,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 25,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 26,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 26,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 26,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 27,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 28,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 29,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 30,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 31,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 31,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 32,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 32,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 33,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 33,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 34,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 34,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 35,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 35,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 35,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 36,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 36,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 37,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 37,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 37,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 38,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 38,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 39,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 39,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 40,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 41,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 42,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 42,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 43,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 44,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 44,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 45,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 45,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 45,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 46,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 47,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 47,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 48,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 49,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 50,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 51,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 51,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 51,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 52,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 53,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 53,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 54,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 54,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 54,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 55,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 56,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 56,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 57,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 58,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 58,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 58,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 59,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 59,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 60,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 60,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 60,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 61,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 62,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 62,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 63,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 64,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 64,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 64,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 65,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 66,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 66,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 66,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 67,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 67,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 68,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 69,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 69,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 70,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 71,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 71,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 72,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 72,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 73,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 73,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 74,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 74,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 75,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 75,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 76,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 76,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 76,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 77,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 77,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 78,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 78,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 78,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 79,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 80,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 80,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 81,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 81,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 81,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 82,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 82,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 83,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 83,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 84,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 85,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 85,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 86,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 86,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 86,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 87,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 88,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 88,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 88,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 89,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 89,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 89,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 90,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 90,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 90,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 91,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 91,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 91,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 92,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 93,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 93,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 93,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 94,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 94,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 95,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 95,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 96,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 97,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 97,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 97,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 98,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 98,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 99,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 99,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 100,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 100,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 100,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 101,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 102,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 103,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 103,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 104,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 105,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 105,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 106,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 106,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 107,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 108,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 108,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 108,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 109,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 109,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 110,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 110,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 111,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 111,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 112,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 113,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 114,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 114,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 114,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 115,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 116,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 116,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 117,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 117,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 117,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 118,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 118,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 118,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 119,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 120,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 120,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 120,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 121,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 121,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 122,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 122,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 122,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 123,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 123,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 124,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 125,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 125,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 126,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 127,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 128,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 129,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 129,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 130,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 130,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 131,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 131,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 131,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 132,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 133,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 133,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 134,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 135,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 135,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 136,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 136,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 136,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 137,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 138,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 138,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 138,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 139,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 140,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 140,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 140,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 141,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 141,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 142,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 142,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 143,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 143,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 144,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 145,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 146,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 146,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 147,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 148,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 148,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 148,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 149,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 150,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 150,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 150,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 151,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 151,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 151,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 152,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 153,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 153,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 154,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 154,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 154,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 155,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 156,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 157,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 158,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 158,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 159,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 159,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 160,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 161,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 161,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 161,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 162,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 163,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 163,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 164,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 164,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 164,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 165,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 165,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 166,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 166,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 166,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 167,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 167,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 167,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 168,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 169,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 170,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 171,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 172,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 172,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 172,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 173,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 173,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 173,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 174,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 174,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 175,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 176,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 176,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 177,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 177,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 178,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 178,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 179,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 179,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 180,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 180,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 181,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 181,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 182,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 183,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 184,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 185,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 186,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 186,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 186,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 187,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 187,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 187,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 188,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 189,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 189,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 189,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 190,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 190,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 191,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 191,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 191,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 192,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 193,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 193,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 193,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 194,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 195,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 195,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 196,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 196,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 197,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 198,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 198,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 198,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 199,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 199,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 199,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 200,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 200,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 201,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 202,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 202,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 202,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 203,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 204,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 204,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 204,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 205,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 205,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 206,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 206,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 207,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 207,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 207,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 208,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 208,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 209,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 210,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 210,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 211,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 211,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 211,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 212,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 213,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 213,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 213,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 214,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 214,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 214,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 215,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 215,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 216,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 216,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 217,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 217,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 218,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 218,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 219,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 220,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 221,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 221,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 222,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 223,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 223,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 224,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 224,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 224,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 225,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 225,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 225,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 226,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 226,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 226,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 227,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 227,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 228,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 228,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 229,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 230,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 231,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 231,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 231,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 232,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 232,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 232,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 233,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 233,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 234,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 235,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 235,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 236,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 236,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 236,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 237,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 237,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 238,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 239,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 239,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 240,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 240,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 240,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 241,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 242,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 243,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 244,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 245,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 245,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 245,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 246,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 246,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 247,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 247,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 247,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 248,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 248,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 248,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 249,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 249,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 249,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 250,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 251,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 252,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 252,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 252,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 253,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 253,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 253,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 254,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 254,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 255,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 256,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 256,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 257,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 258,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 258,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 258,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 259,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 259,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 259,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 260,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 260,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 261,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 261,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 262,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 262,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 262,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 263,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 264,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 264,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 264,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 265,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 265,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 265,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 266,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 266,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 266,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 267,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 267,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 268,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 269,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 269,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 270,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 270,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 270,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 271,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 271,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 271,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 272,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 272,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 273,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 273,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 274,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 274,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 275,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 275,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 275,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 276,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 276,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 277,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 277,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 278,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 278,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 278,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 279,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 279,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 280,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 280,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 280,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 281,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 281,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 281,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 282,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 283,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 283,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 283,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 284,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 284,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 285,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 285,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 285,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 286,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 286,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 287,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 288,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 288,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 288,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 289,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 289,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 289,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 290,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 291,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 292,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 292,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 292,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 293,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 293,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 294,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 294,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 295,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 295,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 296,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 296,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 296,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 297,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 297,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 298,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 298,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 299,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 300,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 300,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 300,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 301,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 302,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 303,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 304,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 304,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 305,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 306,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 306,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 306,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 307,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 307,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 308,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 308,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 309,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 309,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 309,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 310,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 310,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 310,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 311,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 311,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 311,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 312,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 312,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 313,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 313,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 313,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 314,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 315,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 315,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 316,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 316,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 316,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 317,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 317,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 317,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 318,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 319,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 320,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 321,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 321,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 322,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 323,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 323,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 324,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 325,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 325,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 325,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 326,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 326,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 327,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 328,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 328,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 328,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 329,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 329,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 330,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 330,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 330,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 331,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 331,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 332,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 332,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 332,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 333,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 334,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 334,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 334,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 335,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 335,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 336,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 336,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 336,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 337,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 338,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 338,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 339,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 339,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 339,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 340,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 340,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 340,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 341,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 341,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 341,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 342,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 342,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 342,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 343,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 344,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 345,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 345,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 346,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 346,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 347,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 348,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 348,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 348,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 349,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 349,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 349,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 350,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 350,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 351,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 351,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 352,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 352,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 353,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 353,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 354,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 354,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 355,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 355,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 356,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 357,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 358,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 358,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 359,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 360,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 360,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 360,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 361,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 362,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 363,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 363,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 363,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 364,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 365,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 365,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 365,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 366,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 366,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 367,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 367,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 368,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 368,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 369,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 370,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 371,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 371,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 371,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 372,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 373,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 374,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 375,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 376,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 376,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 377,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 378,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 379,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 379,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 379,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 380,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 380,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 381,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 381,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 382,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 382,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 382,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 383,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 383,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 383,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 384,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 384,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 384,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 385,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 385,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 386,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 386,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 387,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 387,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 388,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 388,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 389,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 390,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 390,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 390,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 391,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 391,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 392,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 392,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 392,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 393,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 393,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 394,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 395,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 396,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 396,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 396,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 397,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 397,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 397,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 398,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 398,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 399,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 399,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 400,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 400,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 401,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 402,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 402,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 402,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 403,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 404,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 405,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 406,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 406,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 406,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 407,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 407,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 408,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 409,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 410,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 410,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 410,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 411,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 412,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 412,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 413,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 413,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 414,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 415,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 416,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 416,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 416,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 417,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 418,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 418,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 418,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 419,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 419,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 419,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 420,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 420,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 421,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 422,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 423,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 423,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 423,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 424,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 424,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 425,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 425,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 426,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 426,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 427,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 428,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 429,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 429,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 430,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 431,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 431,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 432,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 432,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 432,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 433,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 434,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 434,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 435,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 435,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 435,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 436,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 436,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 437,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 437,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 438,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 438,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 438,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 439,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 439,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 440,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 440,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 441,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 441,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 442,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 443,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 443,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 443,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 444,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 444,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 444,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 445,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 445,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 445,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 446,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 447,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 448,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 448,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 449,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 450,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 450,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 451,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 452,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 453,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 453,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 454,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 454,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 454,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 455,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 455,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 455,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 456,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 457,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 457,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 458,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 458,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 458,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 459,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 459,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 460,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 460,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 460,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 461,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 461,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 461,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 462,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 463,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 463,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 463,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 464,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 465,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 465,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 465,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 466,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 466,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 467,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 468,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 468,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 469,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 469,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 470,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 471,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 472,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 472,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 473,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 473,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 474,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 474,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 474,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 475,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 475,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 476,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 476,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 477,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 477,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 478,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 478,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 479,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 479,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 479,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 480,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 480,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 481,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 482,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 482,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 483,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 484,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 484,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 484,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 485,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 485,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 485,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 486,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 487,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 487,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 487,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 488,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 488,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 488,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 489,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 489,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 489,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 490,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 490,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 490,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 491,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 491,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 491,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 492,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 492,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 493,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 493,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 493,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 494,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 495,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 496,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 496,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 496,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 497,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 498,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 498,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 498,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 499,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 500,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 500,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 501,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 501,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 502,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 502,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 503,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 503,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 504,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 504,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 505,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 505,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 505,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 506,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 506,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 507,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 507,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 507,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 508,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 508,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 508,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 509,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 509,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 510,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 510,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 511,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 512,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 512,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 512,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 513,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 513,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 514,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 514,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 515,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 515,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 515,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 516,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 517,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 518,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 519,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 519,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 519,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 520,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 520,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 521,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 521,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 522,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 522,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 522,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 523,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 524,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 524,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 525,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 525,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 525,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 526,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 526,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 526,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 527,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 527,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 527,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 528,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 528,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 528,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 529,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 529,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 529,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 530,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 531,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 532,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 533,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 534,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 535,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 536,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 536,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 536,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 537,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 538,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 539,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 539,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 540,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 540,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 541,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 541,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 541,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 542,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 542,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 542,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 543,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 544,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 544,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 545,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 545,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 545,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 546,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 546,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 547,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 548,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 549,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 549,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 550,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 550,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 550,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 551,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 551,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 552,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 552,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 552,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 553,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 553,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 553,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 554,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 554,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 555,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 555,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 555,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 556,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 556,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 556,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 557,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 557,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 557,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 558,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 558,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 559,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 559,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 559,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 560,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 561,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 561,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 561,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 562,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 563,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 563,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 563,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 564,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 564,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 565,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 565,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 565,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 566,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 566,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 567,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 567,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 568,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 568,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 568,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 569,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 569,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 570,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 570,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 570,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 571,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 571,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 572,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 572,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 573,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 573,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 574,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 574,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 574,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 575,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 575,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 575,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 576,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 576,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 577,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 577,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 578,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 579,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 580,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 580,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 580,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 581,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 581,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 581,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 582,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 582,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 583,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 583,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 583,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 584,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 584,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 585,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 585,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 585,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 586,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 586,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 587,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 588,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 589,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 589,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 590,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 590,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 590,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 591,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 591,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 591,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 592,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 593,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 593,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 594,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 595,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 595,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 595,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 596,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 597,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 598,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 599,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 599,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 599,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 600,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 600,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 601,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 601,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 602,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 602,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 603,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 603,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 604,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 605,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 605,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 606,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 606,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 606,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 607,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 607,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 608,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 608,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 608,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 609,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 609,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 609,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 610,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 610,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 610,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 611,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 611,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 611,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 612,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 613,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 613,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 613,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 614,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 614,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 614,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 615,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 616,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 616,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 616,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 617,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 618,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 618,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 618,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 619,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 619,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 620,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 620,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 621,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 622,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 622,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 622,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 623,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 623,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 624,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 624,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 624,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 625,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 625,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 626,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 626,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 627,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 627,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 627,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 628,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 629,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 629,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 630,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 630,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 630,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 631,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 631,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 631,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 632,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 632,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 633,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 633,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 634,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 635,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 635,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 635,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 636,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 637,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 637,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 638,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 638,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 639,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 640,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 640,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 641,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 641,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 641,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 642,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 643,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 643,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 644,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 645,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 646,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 647,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 648,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 648,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 649,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 649,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 649,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 650,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 650,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 651,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 651,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 652,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 652,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 653,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 653,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 653,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 654,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 655,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 655,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 656,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 657,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 657,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 658,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 658,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 659,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 659,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 660,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 660,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 660,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 661,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 662,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 663,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 664,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 664,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 665,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 665,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 665,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 666,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 666,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 666,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 667,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 667,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 667,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 668,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 668,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 668,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 669,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 669,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 669,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 670,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 671,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 672,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 673,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 674,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 674,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 675,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 676,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 677,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 677,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 678,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 679,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 679,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 680,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 681,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 681,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 682,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 683,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 684,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 684,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 684,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 685,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 685,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 686,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 687,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 688,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 688,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 689,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 690,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 690,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 691,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 691,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 691,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 692,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 692,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 692,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 693,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 693,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 693,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 694,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 695,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 695,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 696,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 696,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 697,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 697,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 697,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 698,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 698,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 699,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 699,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 699,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 700,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 700,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 700,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 701,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 701,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 701,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 702,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 702,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 702,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 703,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 703,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 703,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 704,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 704,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 705,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 705,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 705,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 706,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 706,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 706,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 707,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 707,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 707,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 708,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 709,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 710,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 710,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 710,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 711,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 712,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 712,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 713,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 713,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 714,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 715,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 715,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 716,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 716,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 717,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 717,
+  "symptom_id": 10
+ },
+ {
+  "appointment_id": 718,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 718,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 718,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 719,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 720,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 721,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 722,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 722,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 722,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 723,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 723,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 724,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 724,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 724,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 725,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 725,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 726,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 726,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 727,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 728,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 729,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 729,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 729,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 730,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 730,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 731,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 732,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 732,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 732,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 733,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 733,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 734,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 734,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 735,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 735,
+  "symptom_id": 15
+ },
+ {
+  "appointment_id": 736,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 737,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 738,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 739,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 739,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 740,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 741,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 741,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 741,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 742,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 742,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 742,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 743,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 743,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 744,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 744,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 744,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 745,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 745,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 746,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 747,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 748,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 748,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 748,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 749,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 749,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 749,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 750,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 750,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 750,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 751,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 752,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 752,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 753,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 754,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 754,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 755,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 756,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 757,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 758,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 758,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 759,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 759,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 759,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 760,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 761,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 761,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 762,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 763,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 763,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 764,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 764,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 765,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 766,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 767,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 767,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 767,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 768,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 769,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 770,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 770,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 771,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 771,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 771,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 772,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 772,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 773,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 774,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 775,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 775,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 776,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 776,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 776,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 777,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 777,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 777,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 778,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 779,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 780,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 780,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 780,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 781,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 781,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 782,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 782,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 783,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 784,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 784,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 785,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 785,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 786,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 786,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 787,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 787,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 788,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 788,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 789,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 789,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 790,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 790,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 790,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 791,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 792,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 793,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 793,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 794,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 794,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 795,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 796,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 796,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 797,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 797,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 797,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 798,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 798,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 799,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 799,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 799,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 800,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 801,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 801,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 801,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 802,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 803,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 803,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 804,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 804,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 804,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 805,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 805,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 806,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 807,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 807,
+  "symptom_id": 21
+ },
+ {
+  "appointment_id": 808,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 808,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 809,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 809,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 810,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 811,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 811,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 811,
+  "symptom_id": 1
+ },
+ {
+  "appointment_id": 812,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 812,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 812,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 813,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 813,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 814,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 814,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 814,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 815,
+  "symptom_id": 6
+ },
+ {
+  "appointment_id": 815,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 816,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 816,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 817,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 818,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 819,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 819,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 820,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 820,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 821,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 821,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 821,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 822,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 822,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 823,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 823,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 824,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 824,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 825,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 825,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 826,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 826,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 826,
+  "symptom_id": 20
+ },
+ {
+  "appointment_id": 827,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 827,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 827,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 828,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 828,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 828,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 829,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 829,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 829,
+  "symptom_id": 45
+ },
+ {
+  "appointment_id": 830,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 830,
+  "symptom_id": 16
+ },
+ {
+  "appointment_id": 831,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 832,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 833,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 834,
+  "symptom_id": 40
+ },
+ {
+  "appointment_id": 834,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 835,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 836,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 836,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 837,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 837,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 838,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 838,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 839,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 840,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 840,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 841,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 841,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 841,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 842,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 843,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 844,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 844,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 844,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 845,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 845,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 846,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 847,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 848,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 848,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 848,
+  "symptom_id": 2
+ },
+ {
+  "appointment_id": 849,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 849,
+  "symptom_id": 38
+ },
+ {
+  "appointment_id": 850,
+  "symptom_id": 35
+ },
+ {
+  "appointment_id": 850,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 850,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 851,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 851,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 852,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 853,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 854,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 854,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 854,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 855,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 855,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 855,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 856,
+  "symptom_id": 36
+ },
+ {
+  "appointment_id": 856,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 857,
+  "symptom_id": 3
+ },
+ {
+  "appointment_id": 857,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 858,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 859,
+  "symptom_id": 63
+ },
+ {
+  "appointment_id": 859,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 859,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 860,
+  "symptom_id": 4
+ },
+ {
+  "appointment_id": 860,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 860,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 861,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 861,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 862,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 862,
+  "symptom_id": 57
+ },
+ {
+  "appointment_id": 863,
+  "symptom_id": 30
+ },
+ {
+  "appointment_id": 864,
+  "symptom_id": 60
+ },
+ {
+  "appointment_id": 865,
+  "symptom_id": 52
+ },
+ {
+  "appointment_id": 865,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 865,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 866,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 867,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 867,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 867,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 868,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 869,
+  "symptom_id": 31
+ },
+ {
+  "appointment_id": 869,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 869,
+  "symptom_id": 46
+ },
+ {
+  "appointment_id": 870,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 870,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 870,
+  "symptom_id": 51
+ },
+ {
+  "appointment_id": 871,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 871,
+  "symptom_id": 26
+ },
+ {
+  "appointment_id": 872,
+  "symptom_id": 37
+ },
+ {
+  "appointment_id": 872,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 872,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 873,
+  "symptom_id": 50
+ },
+ {
+  "appointment_id": 873,
+  "symptom_id": 5
+ },
+ {
+  "appointment_id": 873,
+  "symptom_id": 49
+ },
+ {
+  "appointment_id": 874,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 875,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 876,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 876,
+  "symptom_id": 42
+ },
+ {
+  "appointment_id": 877,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 877,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 878,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 879,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 879,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 879,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 880,
+  "symptom_id": 32
+ },
+ {
+  "appointment_id": 880,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 880,
+  "symptom_id": 55
+ },
+ {
+  "appointment_id": 881,
+  "symptom_id": 19
+ },
+ {
+  "appointment_id": 881,
+  "symptom_id": 59
+ },
+ {
+  "appointment_id": 882,
+  "symptom_id": 34
+ },
+ {
+  "appointment_id": 882,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 883,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 883,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 883,
+  "symptom_id": 61
+ },
+ {
+  "appointment_id": 884,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 884,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 885,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 885,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 886,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 886,
+  "symptom_id": 62
+ },
+ {
+  "appointment_id": 886,
+  "symptom_id": 12
+ },
+ {
+  "appointment_id": 887,
+  "symptom_id": 17
+ },
+ {
+  "appointment_id": 887,
+  "symptom_id": 25
+ },
+ {
+  "appointment_id": 888,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 888,
+  "symptom_id": 8
+ },
+ {
+  "appointment_id": 888,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 889,
+  "symptom_id": 53
+ },
+ {
+  "appointment_id": 890,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 890,
+  "symptom_id": 58
+ },
+ {
+  "appointment_id": 891,
+  "symptom_id": 24
+ },
+ {
+  "appointment_id": 891,
+  "symptom_id": 18
+ },
+ {
+  "appointment_id": 892,
+  "symptom_id": 41
+ },
+ {
+  "appointment_id": 893,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 894,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 894,
+  "symptom_id": 43
+ },
+ {
+  "appointment_id": 895,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 896,
+  "symptom_id": 7
+ },
+ {
+  "appointment_id": 896,
+  "symptom_id": 33
+ },
+ {
+  "appointment_id": 897,
+  "symptom_id": 28
+ },
+ {
+  "appointment_id": 898,
+  "symptom_id": 54
+ },
+ {
+  "appointment_id": 898,
+  "symptom_id": 11
+ },
+ {
+  "appointment_id": 899,
+  "symptom_id": 13
+ },
+ {
+  "appointment_id": 899,
+  "symptom_id": 27
+ },
+ {
+  "appointment_id": 899,
+  "symptom_id": 44
+ },
+ {
+  "appointment_id": 900,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 901,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 902,
+  "symptom_id": 29
+ },
+ {
+  "appointment_id": 902,
+  "symptom_id": 14
+ },
+ {
+  "appointment_id": 902,
+  "symptom_id": 56
+ },
+ {
+  "appointment_id": 903,
+  "symptom_id": 48
+ },
+ {
+  "appointment_id": 903,
+  "symptom_id": 39
+ },
+ {
+  "appointment_id": 903,
+  "symptom_id": 47
+ },
+ {
+  "appointment_id": 904,
+  "symptom_id": 9
+ },
+ {
+  "appointment_id": 904,
+  "symptom_id": 22
+ },
+ {
+  "appointment_id": 905,
+  "symptom_id": 23
+ },
+ {
+  "appointment_id": 905,
+  "symptom_id": 50
+ }
+]

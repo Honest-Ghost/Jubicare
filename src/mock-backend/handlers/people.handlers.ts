@@ -1,4 +1,5 @@
 /** Staff, families, patients and report handlers (04 §3–4). */
+import { paginate } from '../lib/pagination';
 import { toId } from '../lib/text';
 import * as families from '../services/family.service';
 import * as patients from '../services/patient.service';
@@ -51,9 +52,13 @@ export const peopleHandlers: HandlerMap = {
     json(await patients.patientHistory(db, auth, toId(params.id))),
   patientOpdCard: async ({ db, auth, params }) =>
     json(await patients.opdCard(db, auth, toId(params.id))),
-  patientReport: async ({ db, auth, query }) =>
-    listResult(await patients.patientReport(db, auth, query), query, {
-      entity: 'patient-report',
-      columns: PATIENT_REPORT_COLUMNS,
-    }),
+  patientReport: async ({ db, auth, query }) => {
+    const { rows, encrypted } = await patients.patientReportSource(db, auth, query);
+    if (query.format === 'csv') {
+      const all = await patients.withNationalIds(rows, encrypted);
+      return listResult(all, query, { entity: 'patient-report', columns: PATIENT_REPORT_COLUMNS });
+    }
+    const page = paginate(rows, query);
+    return json(await patients.withNationalIds(page.data, encrypted), page.meta);
+  },
 };

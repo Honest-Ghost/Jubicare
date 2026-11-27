@@ -10,8 +10,8 @@ import {
   buildAttendance,
   buildDeviceReports,
   buildPregnantRecords,
-  buildStockAndRequests,
 } from './build-operations';
+import { buildStockAndRequests } from './build-supply';
 import { buildPatients } from './build-patients';
 import { buildStaff } from './build-staff';
 import { SeedContext, type SeedTables } from './context';
