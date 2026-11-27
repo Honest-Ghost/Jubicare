@@ -6,7 +6,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
-import { LucideDynamicIcon, LucideEye, LucideEyeOff, LucideRefreshCw } from '@lucide/angular';
+import {
+  LucideDynamicIcon,
+  LucideEye,
+  LucideEyeOff,
+  LucideLockKeyhole,
+  LucideRefreshCw,
+  LucideShieldCheck,
+  LucideUserRound,
+} from '@lucide/angular';
 import { finalize } from 'rxjs';
 import { LOGIN_FAILED_MESSAGE, SESSION, type CaptchaResponse } from '@contracts';
 import { toApiError } from '@core/api/api-error';
@@ -26,6 +34,36 @@ import { FormErrorPipe } from '@shared/forms/form-error.pipe';
     FormErrorPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e7f6ec;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .field-ico {
+      margin: 0 2px 0 12px;
+      color: var(--text-400);
+    }
+    .signin {
+      --mat-button-filled-container-height: 48px;
+      --mat-button-filled-label-text-size: 15px;
+      --mat-button-filled-label-text-weight: 600;
+    }
+    .help {
+      display: grid;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-400);
+    }
+  `,
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
@@ -34,7 +72,14 @@ export class LoginComponent {
   private readonly router = inject(Router);
   readonly returnUrl = input<string>();
   readonly expired = input<string>();
-  protected readonly icons = { eye: LucideEye, eyeOff: LucideEyeOff, refresh: LucideRefreshCw };
+  protected readonly icons = {
+    eye: LucideEye,
+    eyeOff: LucideEyeOff,
+    refresh: LucideRefreshCw,
+    user: LucideUserRound,
+    lock: LucideLockKeyhole,
+    shield: LucideShieldCheck,
+  };
   protected readonly captcha = signal<CaptchaResponse | null>(null);
   protected readonly isPasswordVisible = signal(false);
   protected readonly isBusy = signal(false);

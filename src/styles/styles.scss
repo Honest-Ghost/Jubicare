@@ -486,3 +486,14 @@ $label-line: 18px;
 app-list-page .mat-mdc-paginator-range-label {
   display: none;
 }
+
+// Section heading inside field homes / pages.
+.section-title {
+  margin-bottom: 10px; // top margin left to utilities (mt-6) so sections can space themselves
+  margin-inline: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-400);
+}

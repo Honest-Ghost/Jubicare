@@ -9,7 +9,7 @@
   height: calc(var(--appbar-height) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(4px, env(safe-area-inset-right)) 0
     max(4px, env(safe-area-inset-left));
-  background: var(--brand-600);
+  background: #0b3a75; // navy, continuous with the home hero
   color: #fff;
   box-shadow: 0 2px 8px rgba(0, 32, 74, 0.2);
 }
@@ -28,7 +28,7 @@
 }
 .drawer-head {
   padding: 24px 16px 16px;
-  background: linear-gradient(135deg, var(--brand-600), var(--brand-900));
+  background: linear-gradient(160deg, #0b3a75 0%, #072a55 100%);
 }
 .drawer-item {
   display: flex;
@@ -51,4 +51,67 @@
 .drawer-item.active {
   background: #eaf2fb;
   color: var(--brand-600);
+}
+
+// Bottom tab bar (phones/tablets). Desktop keeps the drawer.
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+.tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 96px;
+  padding: 2px 1px;
+  color: var(--text-600);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  &:focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}
+.tab-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+.tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+.tab.active {
+  color: var(--brand-700);
+  .tab-ico {
+    background: var(--brand-50);
+  }
+  .tab-label {
+    font-weight: 700;
+  }
 }

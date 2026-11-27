@@ -37,7 +37,13 @@ export class StatTileComponent {
   imports: [RouterLink, LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a [routerLink]="link()" [queryParams]="queryParams()" class="tile" [class.tall]="tall()">
+    <a
+      [routerLink]="link()"
+      [queryParams]="queryParams()"
+      class="tile"
+      [class.tall]="tall()"
+      [class.compact]="compact()"
+    >
       <span class="well"><svg [lucideIcon]="icon()" [size]="24"></svg></span>
       <span class="min-w-0 flex-1">
         @let v = value();
@@ -48,7 +54,7 @@ export class StatTileComponent {
         }
         <span class="lbl">{{ label() }}</span>
       </span>
-      <svg [lucideIcon]="chevron" [size]="20" class="text-ink-400"></svg>
+      <svg [lucideIcon]="chevron" [size]="20" class="chev text-ink-400"></svg>
     </a>
   `,
   styles: `
@@ -60,8 +66,9 @@ export class StatTileComponent {
       min-height: 76px;
       padding: 12px 14px;
       border-radius: var(--radius-card);
-      background: var(--tile-bg);
-      border: 1px solid #dbeefa;
+      background: var(--surface-0);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgb(15 27 45 / 0.04);
       color: var(--text-900);
       text-decoration: none;
       transition:
@@ -69,8 +76,28 @@ export class StatTileComponent {
         box-shadow var(--motion-fast) var(--ease);
     }
     .tile:hover {
-      box-shadow: var(--elevation-card);
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 16px rgb(15 27 45 / 0.07);
       transform: translateY(-1px);
+    }
+    .tile:focus-visible {
+      outline: 2px solid var(--brand-600);
+      outline-offset: 2px;
+    }
+    /* Compact: icon above label, for secondary tools in a 2-column grid. */
+    .tile.compact {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 0;
+      padding: 14px;
+    }
+    .tile.compact .well {
+      width: 40px;
+      height: 40px;
+    }
+    .tile.compact .chev {
+      display: none;
     }
     .tile.tall {
       min-height: 140px;
@@ -85,9 +112,8 @@ export class StatTileComponent {
       height: 48px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: #fff;
+      background: var(--brand-50);
       color: var(--brand-600);
-      border: 1px solid #dbeefa;
     }
     .num {
       display: block;
@@ -128,4 +154,5 @@ export class HomeTileComponent {
   /** Number, text ("Pending"/"Done"), null while loading, or undefined to hide. */
   readonly value = input<number | string | null | undefined>(undefined);
   readonly tall = input(false);
+  readonly compact = input(false);
 }

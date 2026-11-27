@@ -14,14 +14,11 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
   imports: [HomeHeroComponent, HomeTileComponent, ErrorStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-home-hero
-      [name]="auth.user()?.name ?? ''"
-      [greeting]="'Hello, ' + (auth.user()?.name ?? '')"
-      [online]="online()"
-    />
+    <app-home-hero [name]="auth.user()?.name ?? ''" role="Pharmacist" [online]="online()" />
     @if (summary.error(); as err) {
       <app-error-state [message]="err.message" (retry)="summary.load()" />
     }
+    <h2 class="section-title">Deliveries</h2>
     <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
       <app-home-tile
         label="Pending Delivery"
@@ -35,8 +32,16 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
         [link]="P.deliveryStatus"
         [value]="summary.data()?.delivered ?? null"
       />
-      <app-home-tile label="Medicine Stock" [icon]="i.stock" [link]="P.stock" />
-      <app-home-tile label="Medicine Requests" [icon]="i.requests" [link]="P.requests" />
+    </div>
+    <h2 class="section-title mt-6">Inventory</h2>
+    <div class="grid grid-cols-2 gap-3">
+      <app-home-tile label="Medicine Stock" [icon]="i.stock" [link]="P.stock" [compact]="true" />
+      <app-home-tile
+        label="Medicine Requests"
+        [icon]="i.requests"
+        [link]="P.requests"
+        [compact]="true"
+      />
     </div>
   `,
 })

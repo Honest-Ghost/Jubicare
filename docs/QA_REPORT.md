@@ -70,3 +70,9 @@ Tests: 28 unit (adds dashboard period/delta rules), J1–J4 on phone + desktop.
 - Real New Holland and Medihelp logos on login (all sizes), admin top bar (≥ 1360 px), footer, account menu, field drawer and OPD card.
 - Report centre (`/admin/reports`) + 7 analytics reports: filters, summary, chart, ranked breakdown with share bars, CSV export, print.
 - Capacitor/responsive: drawers pinned to the viewport (`fixedInViewport`), app bars honour `safe-area-inset-*`, login starts below the brand strip on phones.
+
+## Login + field app (27-11-2026, round 4)
+
+- Login: healthcare-NGO portal design (story panel with programme pillars and village/MMU illustration, supporter logos, secure sign-in card, phone header layout).
+- Field app: bottom tab bar per role on top-level pages, redesigned home hero (greeting, role, date, status), sectioned tiles, navy app bar.
+- Gates: lint, typecheck, 32 unit tests, build + mock-free check, J1–J4 on phone + desktop.

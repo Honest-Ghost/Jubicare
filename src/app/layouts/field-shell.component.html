@@ -41,7 +41,7 @@
   </mat-sidenav>
   <mat-sidenav-content class="flex min-h-dvh flex-col">
     <header class="appbar no-print">
-      @if (data().isHome) {
+      @if (data().isHome || showTabs()) {
         <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)">
           <svg [lucideIcon]="icons.menu" [size]="24"></svg>
         </button>
@@ -71,5 +71,22 @@
     <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-4" tabindex="-1">
       <router-outlet />
     </main>
+    @if (showTabs()) {
+      <nav class="tabbar no-print" aria-label="Primary">
+        @for (t of tabs(); track t.link) {
+          <a
+            class="tab"
+            [routerLink]="t.link"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            #rla="routerLinkActive"
+            [attr.aria-current]="rla.isActive ? 'page' : null"
+          >
+            <span class="tab-ico"><svg [lucideIcon]="t.icon" [size]="20"></svg></span>
+            <span class="tab-label">{{ t.label }}</span>
+          </a>
+        }
+      </nav>
+    }
   </mat-sidenav-content>
 </mat-sidenav-container>

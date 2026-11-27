@@ -28,7 +28,7 @@ import { filter, map, startWith } from 'rxjs';
 import { ROLE_LABELS, type StaffRole } from '@contracts';
 import { AuthStore } from '@core/auth/auth.store';
 import { OnlineStatusService } from '@core/util/online-status.service';
-import { FIELD_NAV } from './field-nav';
+import { FIELD_NAV, FIELD_TABS } from './field-nav';
 import { ShellActions } from './shell-actions.service';
 import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
 import { BrandLogoComponent } from './brand-logos.component';
@@ -89,6 +89,18 @@ export class FieldShellComponent {
   protected readonly items = computed(
     () => FIELD_NAV[(this.auth.role() ?? 'COUNSELLOR') as StaffRole] ?? [],
   );
+  protected readonly tabs = computed(
+    () => FIELD_TABS[(this.auth.role() ?? 'COUNSELLOR') as StaffRole] ?? [],
+  );
+  private readonly path = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.router.url.split(/[?#]/)[0]),
+    ),
+    { initialValue: this.router.url.split(/[?#]/)[0] },
+  );
+  /** Tabs show only on top-level pages, so they never cover a form's sticky action bar. */
+  protected readonly showTabs = computed(() => this.tabs().some((t) => t.link === this.path()));
   protected readonly roleLabel = computed(() => ROLE_LABELS[this.auth.role() ?? 'COUNSELLOR']);
   protected readonly initials = computed(() =>
     (this.auth.user()?.name ?? '')

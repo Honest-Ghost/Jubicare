@@ -24,14 +24,11 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
   imports: [HomeHeroComponent, HomeTileComponent, ErrorStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-home-hero
-      [name]="auth.user()?.name ?? ''"
-      [greeting]="'Hello, Counsellor ' + (auth.user()?.name ?? '')"
-      [online]="online()"
-    />
+    <app-home-hero [name]="auth.user()?.name ?? ''" role="Counsellor" [online]="online()" />
     @if (summary.error(); as err) {
       <app-error-state [message]="err.message" (retry)="summary.load()" />
     }
+    <h2 class="section-title">Today's work</h2>
     <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
       <app-home-tile
         label="Appointments"
@@ -57,11 +54,29 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
         [link]="P.attendance"
         [value]="attendance()"
       />
-      <app-home-tile label="Nutrition Growth" [icon]="i.nutrition" [link]="P.nutrition" />
-      <app-home-tile label="Smart Clinic" [icon]="i.clinic" [link]="P.smartClinic" />
-      <app-home-tile label="Patient List" [icon]="i.patients" [link]="P.patients" />
-      <app-home-tile label="Family List" [icon]="i.families" [link]="P.families" />
-      <app-home-tile label="Camp List" [icon]="i.camps" [link]="P.camps" />
+    </div>
+    <h2 class="section-title mt-6">Programmes & records</h2>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <app-home-tile
+        label="Nutrition Growth"
+        [icon]="i.nutrition"
+        [link]="P.nutrition"
+        [compact]="true"
+      />
+      <app-home-tile
+        label="Smart Clinic"
+        [icon]="i.clinic"
+        [link]="P.smartClinic"
+        [compact]="true"
+      />
+      <app-home-tile
+        label="Patient List"
+        [icon]="i.patients"
+        [link]="P.patients"
+        [compact]="true"
+      />
+      <app-home-tile label="Family List" [icon]="i.families" [link]="P.families" [compact]="true" />
+      <app-home-tile label="Camp List" [icon]="i.camps" [link]="P.camps" [compact]="true" />
     </div>
   `,
 })

@@ -1,62 +1,161 @@
+// SH-01 redesign: story panel (left, ≥ 1024 px) + sign-in (right). Phone: brand header + card.
 .shell {
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: 120px 1fr;
-  background: #fff;
-}
-.form-side {
-  order: 2;
-  display: flex;
-  align-items: flex-start; // phones: start under the brand strip (no dead gap)
-  justify-content: center;
-  padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
-}
-.brand-side {
-  order: 1;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--brand-600), var(--brand-900));
-}
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.35;
-}
-.b1 {
-  width: 320px;
-  height: 320px;
-  background: var(--accent-400);
-  right: -80px;
-  top: -60px;
-}
-.b2 {
-  width: 260px;
-  height: 260px;
-  background: #6aa7ec;
-  left: -60px;
-  bottom: -80px;
-}
-@media (min-width: 1024px) {
-  .shell {
-    grid-template-rows: none;
-    grid-template-columns: 1fr 1fr;
-  }
-  .form-side {
-    order: 1;
-    align-items: center;
-  }
-  .brand-side {
-    order: 2;
+  background: var(--surface-50);
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(460px, 1fr);
   }
 }
 
+// ---------- Story panel ----------
+.story {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 70% at 85% 0%, rgb(63 193 242 / 0.18), transparent 60%),
+    linear-gradient(160deg, #0b3a75 0%, #082b57 55%, #061f40 100%);
+  @media (min-width: 1024px) {
+    display: block;
+  }
+  // Fine dot texture for depth (no imagery needed).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+  }
+}
+.story-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 40px 56px 32px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--brand-600);
+  font-size: 18px;
+  font-weight: 800;
+}
+.mark-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  border-radius: 9px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.7);
+}
+.headline {
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin-top: 28px;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.9);
+  }
+}
+.pillar-ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: #9dd8f7;
+}
+.scene {
+  margin: 28px -56px 0;
+}
+.supporters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
+// ---------- Form side ----------
+.form-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+  @media (min-width: 1024px) {
+    justify-content: center;
+    padding: 48px 32px;
+    background: var(--surface-0);
+  }
+}
+.form-card {
+  position: relative;
+  width: min(100% - 32px, 440px);
+  margin-top: -24px;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-0);
+  box-shadow: 0 12px 32px rgb(15 27 45 / 0.08);
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
+.phone-hero {
+  width: 100%;
+  padding: calc(24px + env(safe-area-inset-top)) 24px 44px;
+  color: #fff;
+  background: linear-gradient(160deg, #0b3a75 0%, #072a55 100%);
+  overflow: hidden;
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+.phone-scene {
+  // Keep the van visible above the overlapping form card.
+  margin: 4px -24px -20px;
+}
 .partners {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
+  @media (min-width: 1024px) {
+    display: none; // the story panel shows the supporters on desktop
+  }
 }

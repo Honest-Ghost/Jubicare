@@ -14,14 +14,11 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
   imports: [HomeHeroComponent, HomeTileComponent, ErrorStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-home-hero
-      [name]="auth.user()?.name ?? ''"
-      [greeting]="'Hello, ' + (auth.user()?.name ?? '')"
-      [online]="online()"
-    />
+    <app-home-hero [name]="auth.user()?.name ?? ''" role="Doctor" [online]="online()" />
     @if (summary.error(); as err) {
       <app-error-state [message]="err.message" (retry)="summary.load()" />
     }
+    <h2 class="section-title">Your caseload</h2>
     <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
       <app-home-tile
         label="Pending Patient"

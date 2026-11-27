@@ -1,7 +1,10 @@
-<h1 class="text-[28px] font-semibold text-ink-900">
-  Welcome to <span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span>
-</h1>
-<p class="mb-6 mt-1 text-ink-600">Sign in to continue</p>
+<span class="secure-badge">
+  <svg [lucideIcon]="icons.shield" [size]="14" aria-hidden="true"></svg>Secure staff sign-in
+</span>
+<h1 class="mt-4 text-[28px] font-semibold tracking-tight text-ink-900">Welcome back</h1>
+<p class="mb-6 mt-1 text-[15px] text-ink-400">
+  Sign in to the Jubicare programme portal — for admins, counsellors, doctors and pharmacists.
+</p>
 
 @if (expired()) {
   <p class="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
@@ -21,6 +24,7 @@
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-1">
   <mat-form-field appearance="outline">
     <mat-label>Username</mat-label>
+    <svg matPrefix class="field-ico" [lucideIcon]="icons.user" [size]="18" aria-hidden="true"></svg>
     <input
       matInput
       formControlName="username"
@@ -33,6 +37,7 @@
 
   <mat-form-field appearance="outline">
     <mat-label>Password</mat-label>
+    <svg matPrefix class="field-ico" [lucideIcon]="icons.lock" [size]="18" aria-hidden="true"></svg>
     <input
       matInput
       formControlName="password"
@@ -92,7 +97,7 @@
     </mat-form-field>
   </div>
 
-  <button mat-flat-button type="submit" class="mt-1 h-11 w-full text-base" [disabled]="isBusy()">
+  <button mat-flat-button type="submit" class="signin mt-2 w-full" [disabled]="isBusy()">
     @if (isBusy()) {
       <mat-spinner diameter="20" class="mr-2 inline-block" /> Signing in…
     } @else {
@@ -100,3 +105,14 @@
     }
   </button>
 </form>
+
+<div class="help">
+  <p>
+    <strong class="font-medium text-ink-600">Forgot your password?</strong>
+    Ask your programme administrator to reset it.
+  </p>
+  <p class="flex items-start gap-2">
+    <svg [lucideIcon]="icons.lock" [size]="14" class="mt-0.5 shrink-0" aria-hidden="true"></svg>
+    For authorised programme staff only. Patient identifiers are stored encrypted.
+  </p>
+</div>
