@@ -95,11 +95,9 @@ const CredentialsShape = {
     .string()
     .trim()
     .regex(PATTERNS.USERNAME, { error: 'Username: 3–100 letters, digits, . _ -' }),
-  password: z
-    .string()
-    .min(LIMITS.PASSWORD_MIN_LENGTH, {
-      error: `Password must be at least ${LIMITS.PASSWORD_MIN_LENGTH} characters`,
-    }),
+  password: z.string().min(LIMITS.PASSWORD_MIN_LENGTH, {
+    error: `Password must be at least ${LIMITS.PASSWORD_MIN_LENGTH} characters`,
+  }),
 };
 
 export const StaffCreateSchema = z.strictObject({ ...StaffProfileShape, ...CredentialsShape });

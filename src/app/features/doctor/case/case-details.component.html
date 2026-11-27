@@ -1,0 +1,95 @@
+@switch (detail.status()) {
+  @case ('error') {
+    <app-error-state [message]="detail.error()?.message ?? ''" (retry)="detail.load()" />
+  }
+  @case ('success') {
+    @if (detail.data(); as c) {
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
+        <button type="button" class="history-pill" (click)="openHistory(c)">
+          <svg [lucideIcon]="icons.history" [size]="18"></svg>
+          <span class="flex-1 text-left">Click Here for View Patient Previous History</span>
+          <svg [lucideIcon]="icons.chevron" [size]="18"></svg>
+        </button>
+        <app-case-patient-info [c]="c" />
+
+        @if (form(); as f) {
+          <form
+            class="grid grid-cols-[minmax(0,1fr)] gap-3"
+            [formGroup]="f"
+            (ngSubmit)="submit(f)"
+            novalidate
+          >
+            <app-section-panel title="For Test Click Here" [collapsible]="true" [open]="true">
+              <app-vitals-fields [group]="f.controls.vitals" />
+            </app-section-panel>
+
+            <app-section-panel title="To be Filled by Doctor" [dot]="true">
+              <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
+                <app-searchable-select
+                  [control]="f.controls.diseaseIds"
+                  label="Select Disease"
+                  [multiple]="true"
+                  [search]="searchDiseases"
+                  [required]="true"
+                />
+                <div>
+                  <p class="mb-2 text-sm font-medium text-ink-900">
+                    Prescription <span class="text-danger">*</span>
+                  </p>
+                  <app-prescription-lines [lines]="f.controls.prescription" />
+                  @if (f.controls.prescription.length === 0) {
+                    <mat-checkbox class="mt-2" formControlName="noMedicineConfirmed"
+                      >No medicine required</mat-checkbox
+                    >
+                  }
+                  @if (
+                    f.errors?.['prescriptionRequired'] &&
+                    (f.touched || f.controls.prescription.touched)
+                  ) {
+                    <p class="mt-1 text-xs text-danger" role="alert">
+                      {{ f.errors?.['prescriptionRequired'] }}
+                    </p>
+                  }
+                </div>
+                <mat-form-field appearance="outline">
+                  <mat-label>Remarks by Doctor</mat-label>
+                  <textarea matInput rows="3" formControlName="doctorRemarks"></textarea>
+                  <mat-error>{{
+                    f.controls.doctorRemarks.errors | formError: 'Remarks'
+                  }}</mat-error>
+                </mat-form-field>
+              </div>
+            </app-section-panel>
+
+            <div class="sticky-action">
+              <button
+                mat-flat-button
+                type="submit"
+                class="h-12 w-full text-base"
+                [disabled]="isSubmitting()"
+              >
+                {{ isSubmitting() ? 'Submitting…' : 'Submit' }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <section class="card p-4" aria-label="Case recap">
+            <h2 class="mb-3 text-[15px] font-semibold text-brand-700">Case recap</h2>
+            <app-case-recap [detail]="c" />
+            <button
+              mat-stroked-button
+              type="button"
+              class="mt-4 h-11 w-full"
+              (click)="backToList()"
+            >
+              Close
+            </button>
+          </section>
+        }
+      </div>
+    }
+  }
+  @default {
+    <div class="card p-4"><app-skeleton [rows]="8" [height]="28" /></div>
+  }
+}

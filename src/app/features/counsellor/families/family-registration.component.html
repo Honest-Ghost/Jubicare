@@ -1,0 +1,103 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-4">
+  <div class="flex flex-col items-center gap-2 pt-1">
+    <span
+      class="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-brand-600"
+      aria-hidden="true"
+      ><svg [lucideIcon]="avatarIcon" [size]="40"></svg
+    ></span>
+    <p class="text-center text-sm text-ink-600">
+      All fields are mandatory with star (*) in this screen.
+    </p>
+  </div>
+
+  <app-section-panel title="Basic Details">
+    <div class="grid gap-x-3 sm:grid-cols-2">
+      <mat-form-field appearance="outline" class="sm:col-span-2">
+        <mat-label>Head of Household</mat-label>
+        <input matInput formControlName="headName" autocomplete="name" required />
+        <mat-error>{{ form.controls.headName.errors | formError: 'Head of household' }}</mat-error>
+      </mat-form-field>
+      <fieldset class="mb-4 sm:col-span-2">
+        <legend class="mb-1 text-sm font-medium">Gender <span class="text-danger">*</span></legend>
+        <mat-radio-group formControlName="gender" class="flex flex-wrap gap-4" aria-label="Gender">
+          @for (g of genders; track g.value) {
+            <mat-radio-button [value]="g.value">{{ g.label }}</mat-radio-button>
+          }
+        </mat-radio-group>
+        @if (form.controls.gender.touched && form.controls.gender.errors) {
+          <p class="text-xs text-danger" role="alert">Gender is required</p>
+        }
+      </fieldset>
+      <div class="sm:col-span-2"><app-age-or-dob [group]="form.controls.age" /></div>
+      <mat-form-field appearance="outline">
+        <mat-label>Employment</mat-label>
+        <mat-select formControlName="employment" required>
+          @for (o of options.employment; track o.value) {
+            <mat-option [value]="o.value">{{ o.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ form.controls.employment.errors | formError: 'Employment' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Income</mat-label>
+        <mat-select formControlName="income" required>
+          @for (o of options.income; track o.value) {
+            <mat-option [value]="o.value">{{ o.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ form.controls.income.errors | formError: 'Income' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Contact Number</mat-label>
+        <input
+          matInput
+          formControlName="contactNo"
+          type="tel"
+          inputmode="tel"
+          maxlength="10"
+          autocomplete="tel"
+          required
+        />
+        <mat-error>{{ form.controls.contactNo.errors | formError: 'Contact number' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Total Family Members</mat-label>
+        <input
+          matInput
+          formControlName="totalMembers"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          required
+        />
+        <mat-error>{{
+          form.controls.totalMembers.errors | formError: 'Total family members'
+        }}</mat-error>
+      </mat-form-field>
+      <div class="sm:col-span-2">
+        <app-unique-code-input [group]="form.controls.code" [required]="true" [lockMember]="true" />
+      </div>
+      <div class="sm:col-span-2">
+        <app-cascading-location-select
+          [group]="form.controls.location"
+          [required]="['blockId', 'villageId']"
+        />
+      </div>
+    </div>
+  </app-section-panel>
+
+  <app-section-panel
+    title="Advance Details"
+    [collapsible]="true"
+    [open]="advanceOpen()"
+    (openChange)="advanceOpen.set($event)"
+  >
+    <app-family-advance-fields [form]="form" />
+  </app-section-panel>
+
+  <app-form-actions>
+    <button mat-flat-button type="submit" [disabled]="isBusy()">
+      {{ isBusy() ? 'Submitting…' : 'Submit' }}
+    </button>
+  </app-form-actions>
+</form>

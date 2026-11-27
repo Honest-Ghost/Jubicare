@@ -50,7 +50,7 @@ const TONES: Readonly<Record<string, BadgeTone>> = {
 @Component({
   selector: 'app-status-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span class="badge" [attr.data-tone]="tone()">{{ text() }}</span>`,
+  template: `<span class="badge" [attr.data-tone]="resolvedTone()">{{ text() }}</span>`,
   styles: `
     .badge {
       display: inline-flex;
@@ -100,9 +100,9 @@ export class StatusBadgeComponent {
   /** A status enum value (e.g. `PENDING`) or free text with an explicit tone. */
   readonly status = input.required<string>();
   readonly label = input<string>();
-  readonly toneOverride = input<BadgeTone>(undefined, { alias: 'tone' });
+  readonly tone = input<BadgeTone>();
   protected readonly text = computed(() => this.label() ?? LABELS[this.status()] ?? this.status());
-  protected readonly tone = computed(
-    () => this.toneOverride() ?? TONES[this.status()] ?? 'neutral',
+  protected readonly resolvedTone = computed(
+    () => this.tone() ?? TONES[this.status()] ?? 'neutral',
   );
 }

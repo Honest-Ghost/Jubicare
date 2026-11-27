@@ -1,0 +1,64 @@
+<app-page-header title="Dashboard" />
+<app-dashboard-filters class="mb-4 block" (changed)="filters.set($event)" />
+
+@if (summary.error(); as err) {
+  <p class="mb-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-danger" role="alert">
+    {{ err.message }}
+    <button type="button" class="underline" (click)="summary.load()">Retry</button>
+  </p>
+}
+<section
+  aria-label="Key figures"
+  class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-7"
+>
+  @let s = summary.data();
+  <app-stat-tile label="States" [icon]="i.states" [value]="s?.states ?? null" />
+  <app-stat-tile label="Districts" [icon]="i.districts" [value]="s?.districts ?? null" />
+  <app-stat-tile label="MMU" [icon]="i.mmu" [value]="s?.mmu ?? null" />
+  <app-stat-tile label="Doctors" [icon]="i.doctors" [value]="s?.doctors ?? null" />
+  <app-stat-tile label="Appointments" [icon]="i.appointments" [value]="s?.appointments ?? null" />
+  <app-stat-tile label="Camp Activity" [icon]="i.activity" [value]="s?.campActivities ?? null" />
+  <app-stat-tile label="Pregnant Women" [icon]="i.pregnant" [value]="s?.pregnantWomen ?? null" />
+</section>
+
+<section class="card mb-4 p-4" aria-labelledby="snapshot-title">
+  <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="snapshot-title" class="text-base font-semibold">Today's Snapshot</h2>
+    <span class="text-xs text-ink-600"
+      >Last Updated:
+      {{ summary.data() ? fmtTime(summary.data()?.snapshot?.lastUpdated) : '…' }}</span
+    >
+  </div>
+  @if (summary.data(); as d) {
+    <div class="grid grid-cols-3 divide-x divide-line text-center">
+      <div>
+        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.locations }}</p>
+        <p class="text-xs text-ink-600">Location</p>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.doctors }}</p>
+        <p class="text-xs text-ink-600">Doctor</p>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.patients }}</p>
+        <p class="text-xs text-ink-600">Patient</p>
+      </div>
+    </div>
+  } @else {
+    <app-skeleton [rows]="1" [height]="44" />
+  }
+</section>
+
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+  @for (c of charts; track c.key) {
+    <div [class]="c.span">
+      @defer (on viewport) {
+        <app-chart-panel [key]="c.key" [title]="c.title" [kind]="c.kind" [filters]="filters()" />
+      } @placeholder {
+        <div class="card h-[320px] p-4" aria-hidden="true">
+          <app-skeleton [rows]="6" [height]="28" />
+        </div>
+      }
+    </div>
+  }
+</div>

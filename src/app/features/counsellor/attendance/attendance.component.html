@@ -1,0 +1,114 @@
+@switch (status()) {
+  @case ('loading') {
+    <div class="card p-4"><app-skeleton [rows]="6" [height]="40" /></div>
+  }
+  @case ('error') {
+    <app-error-state [message]="loadError()" (retry)="load()" />
+  }
+  @default {
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate class="card grid gap-3 p-4">
+      @if (isEditing()) {
+        <p class="rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-700" role="status">
+          Today's attendance is saved — you can edit it.
+        </p>
+      }
+      <fieldset>
+        <legend class="mb-1 text-sm font-medium">
+          Attendance <span class="text-danger">*</span>
+        </legend>
+        <div class="flex flex-wrap gap-4">
+          <mat-checkbox formControlName="doctorPresent">Doctor</mat-checkbox>
+          <mat-checkbox formControlName="pharmacistPresent">Pharmacist</mat-checkbox>
+          <mat-checkbox formControlName="driverPresent">Driver</mat-checkbox>
+        </div>
+        @if (form.errors?.['anyTrue'] && form.touched) {
+          <p class="text-xs text-danger" role="alert">{{ form.errors?.['anyTrue'] }}</p>
+        }
+      </fieldset>
+      <div>
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="showLocation.set(!showLocation())"
+          [attr.aria-expanded]="showLocation()"
+        >
+          Edit Location
+        </button>
+      </div>
+      <div [hidden]="!showLocation()">
+        <app-cascading-location-select
+          [group]="form.controls.location"
+          [required]="['districtId', 'villageId']"
+          [labels]="{ villageId: 'Villages' }"
+        />
+      </div>
+      <mat-form-field appearance="outline"
+        ><mat-label>Total Collection (₹)</mat-label>
+        <input
+          matInput
+          type="number"
+          inputmode="decimal"
+          min="0"
+          formControlName="totalCollection"
+          required
+        />
+        <mat-error>{{
+          form.controls.totalCollection.errors | formError: 'Total collection'
+        }}</mat-error></mat-form-field
+      >
+      <div class="grid grid-cols-2 gap-3">
+        <mat-form-field appearance="outline"
+          ><mat-label>MMU Starting (in Km)</mat-label>
+          <input
+            matInput
+            type="number"
+            inputmode="decimal"
+            min="0"
+            formControlName="mmuStartKm"
+            required
+          />
+          <mat-error>{{
+            form.controls.mmuStartKm.errors | formError: 'MMU starting km'
+          }}</mat-error></mat-form-field
+        >
+        <mat-form-field appearance="outline"
+          ><mat-label>MMU Ending (in Km)</mat-label>
+          <input
+            matInput
+            type="number"
+            inputmode="decimal"
+            min="0"
+            formControlName="mmuEndKm"
+            required
+          />
+          <mat-error>{{
+            form.controls.mmuEndKm.errors | formError: 'MMU ending km'
+          }}</mat-error></mat-form-field
+        >
+      </div>
+      @if (form.errors?.['mmuEndKmOrder']; as msg) {
+        <p class="-mt-3 text-xs text-danger" role="alert" data-testid="km-error">{{ msg }}</p>
+      }
+      <mat-form-field appearance="outline"
+        ><mat-label>Total Run (in Km)</mat-label>
+        <input
+          matInput
+          [value]="run() ?? ''"
+          readonly
+          aria-readonly="true"
+          tabindex="-1"
+        /><mat-hint>Calculated automatically</mat-hint></mat-form-field
+      >
+      <app-photo-capture
+        [control]="form.controls.photoIds"
+        kind="ATTENDANCE_PHOTO"
+        label="Take Photo"
+      />
+      <app-form-actions
+        ><button mat-flat-button type="submit" [disabled]="isBusy()">
+          {{ isBusy() ? 'Saving…' : 'Save' }}
+        </button></app-form-actions
+      >
+    </form>
+  }
+}

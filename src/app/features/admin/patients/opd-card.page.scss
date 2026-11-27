@@ -1,0 +1,48 @@
+.sheet {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 14mm 12mm;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #0f1b2d;
+  font-size: 13px;
+}
+h2 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-700);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kv th,
+.kv td,
+.grid-t th,
+.grid-t td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.kv th,
+.grid-t th {
+  background: #f1f5f9;
+  font-weight: 600;
+  width: 22%;
+}
+p {
+  margin: 0;
+}
+@media print {
+  .sheet {
+    border: 0;
+    padding: 0;
+    max-width: none;
+    border-radius: 0;
+  }
+}

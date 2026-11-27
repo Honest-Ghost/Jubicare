@@ -1,0 +1,36 @@
+/** J4 — admin oversight (07 §4): dashboard, filtered patient list + CSV, OPD card, medicine log dispatch, RBAC. */
+import { expect, test } from '@playwright/test';
+import { login, resetDemoData } from './fixtures';
+
+test('J4: admin reviews the programme', async ({ page }) => {
+  await resetDemoData(page);
+  await login(page, 'admin');
+  await expect(page).toHaveURL(/\/admin\/dashboard/);
+  await expect(page.getByText('APPOINTMENTS')).toBeVisible();
+  await expect(page.getByText("Today's Snapshot")).toBeVisible();
+
+  await page.goto('/admin/patients');
+  await expect(page.getByRole('heading', { name: /Patient List/ })).toContainText('Total');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export' }).click();
+  expect((await download).suggestedFilename()).toMatch(/^patients-\d{8}\.csv$/);
+
+  await page.locator('app-data-table').getByRole('button', { name: /view/i }).first().click();
+  await expect(page).toHaveURL(/\/admin\/patients\/\d+/);
+  await expect(page.getByText(/Latest Case/i).first()).toBeVisible();
+
+  await page.goto('/admin/medicine-log');
+  await page
+    .locator('app-data-table')
+    .getByRole('button', { name: /dispatch/i })
+    .first()
+    .click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /dispatch|confirm/i })
+    .click();
+  await expect(page.locator('mat-snack-bar-container')).toBeVisible();
+
+  await page.goto('/home');
+  await expect(page.getByText('No access')).toBeVisible();
+});

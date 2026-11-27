@@ -4,6 +4,7 @@
  * holding ids (`string | null` or `string[]`).
  */
 import {
+  untracked,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -70,12 +71,18 @@ export class SearchableSelectComponent {
   protected readonly selected = computed(() =>
     this.value().map((id) => ({ id, name: this.known().get(id) ?? id })),
   );
+  /** Input text: a picked id shows its name; typed or programmatic labels pass through; multi shows nothing (chips). */
+  protected readonly displayFn = (value: string | null): string =>
+    this.multiple() || !value ? '' : (this.known().get(value) ?? value);
   protected readonly errorMatcher: ErrorStateMatcher = {
     isErrorState: () => this.control().invalid && this.control().touched,
   };
 
   constructor() {
-    effect(() => this.remember(this.options()));
+    effect(() => {
+      const options = this.options();
+      untracked(() => this.remember(options));
+    });
     toObservable(this.control)
       .pipe(
         switchMap((c) =>

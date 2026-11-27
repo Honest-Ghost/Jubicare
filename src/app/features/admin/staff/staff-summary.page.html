@@ -1,0 +1,54 @@
+<app-page-header [title]="cfg.title + ' Details'" [crumbs]="crumbs">
+  <a mat-stroked-button [routerLink]="[cfg.basePath, id, 'edit']">Edit</a>
+</app-page-header>
+@if (summary.error(); as err) {
+  <div class="card"><app-error-state [message]="err.message" (retry)="summary.load()" /></div>
+} @else {
+  <div class="grid gap-4 lg:grid-cols-[340px_1fr]">
+    @if (summary.data(); as s) {
+      <app-profile-card
+        [name]="s.profile.fullName"
+        [subtitle]="s.profile.status === 'ACTIVE' ? 'Active' : 'Inactive'"
+        [imageUrl]="s.profile.profileImageUrl"
+        [lines]="lines()"
+        [lastSyncedAt]="s.lastSyncedAt"
+      />
+    } @else {
+      <div class="card p-5"><app-skeleton [rows]="6" /></div>
+    }
+    <div class="grid content-start gap-4">
+      @if (cfg.summaryKind === 'cases') {
+        <div class="grid gap-3 sm:grid-cols-3">
+          <app-stat-tile
+            label="Total Appointment"
+            [icon]="icons.total"
+            [value]="summary.data()?.totalAppointments ?? null"
+          />
+          <app-stat-tile
+            label="Pending Cases"
+            [icon]="icons.pending"
+            [value]="summary.data()?.pendingCases ?? null"
+          />
+          <app-stat-tile
+            label="Today Cases"
+            [icon]="icons.today"
+            [value]="summary.data()?.todayCases ?? null"
+          />
+        </div>
+        <app-table-section
+          title="Pending Case"
+          [list]="pending"
+          [columns]="pendingColumns"
+          [trackBy]="trackBy"
+        />
+      }
+      <app-table-section
+        [title]="patientsTitle"
+        [list]="patients"
+        [columns]="cfg.patientColumns"
+        [filters]="patientFilters"
+        [trackBy]="trackBy"
+      />
+    </div>
+  </div>
+}

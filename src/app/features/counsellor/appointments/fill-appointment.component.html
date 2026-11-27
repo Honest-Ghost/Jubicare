@@ -1,0 +1,44 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-4">
+  <p class="text-center text-sm text-ink-600">All fields are mandatory with star (*)</p>
+  <app-section-panel title="Basic Details">
+    <app-appointment-identity
+      [form]="form"
+      [lockedName]="existing()?.name ?? null"
+      [candidates]="candidates()"
+      [contactOrCodeMissing]="contactOrCodeMissing()"
+      (lookupContact)="lookupByContact()"
+      (lookupCode)="lookupByCode()"
+      (pick)="usePatient($event)"
+      (unlock)="unlock()"
+    />
+  </app-section-panel>
+  <app-section-panel
+    title="Advance Details"
+    [collapsible]="true"
+    [open]="advanceOpen()"
+    (openChange)="advanceOpen.set($event)"
+  >
+    <app-searchable-select
+      [control]="form.controls.symptomIds"
+      label="Symptoms of the Patient"
+      [options]="symptoms()"
+      [multiple]="true"
+    />
+  </app-section-panel>
+  <app-section-panel
+    title="For Test Click Here"
+    [collapsible]="true"
+    [open]="testOpen()"
+    (openChange)="testOpen.set($event)"
+  >
+    <app-vitals-fields [group]="form.controls.vitals" />
+  </app-section-panel>
+  <app-section-panel title="Other">
+    <app-appointment-other-fields [form]="form" [doctors]="doctors()" />
+  </app-section-panel>
+  <app-form-actions>
+    <button mat-flat-button type="submit" [disabled]="isBusy()">
+      {{ isBusy() ? 'Submitting…' : 'Submit' }}
+    </button>
+  </app-form-actions>
+</form>

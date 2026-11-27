@@ -1,0 +1,81 @@
+@switch (status()) {
+  @case ('loading') {
+    <div class="card p-4"><app-skeleton [rows]="5" [height]="40" /></div>
+  }
+  @case ('error') {
+    <app-error-state [message]="loadError()" />
+  }
+  @default {
+    @if (status() === 'locked') {
+      <p class="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+        This activity was submitted and can no longer be edited.
+      </p>
+    }
+    <form [formGroup]="form" novalidate class="card grid gap-1 p-4" (ngSubmit)="save('SUBMITTED')">
+      <mat-form-field appearance="outline"
+        ><mat-label>Type</mat-label>
+        <mat-select formControlName="type" required>
+          @for (t of types; track t.value) {
+            <mat-option [value]="t.value">{{ t.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ form.controls.type.errors | formError: 'Type' }}</mat-error></mat-form-field
+      >
+      <app-searchable-select
+        [control]="form.controls.villageId"
+        label="Village"
+        [options]="villages()"
+        [required]="true"
+      />
+      <mat-form-field appearance="outline"
+        ><mat-label>Topic</mat-label><input matInput formControlName="topic" required />
+        <mat-error>{{ form.controls.topic.errors | formError: 'Topic' }}</mat-error></mat-form-field
+      >
+      <div class="grid grid-cols-2 gap-3">
+        <mat-form-field appearance="outline"
+          ><mat-label>Number of Male</mat-label
+          ><input
+            matInput
+            type="number"
+            inputmode="numeric"
+            min="0"
+            formControlName="totalMale"
+            required
+          />
+          <mat-error>{{
+            form.controls.totalMale.errors | formError: 'Number of male'
+          }}</mat-error></mat-form-field
+        >
+        <mat-form-field appearance="outline"
+          ><mat-label>Number of Female</mat-label
+          ><input
+            matInput
+            type="number"
+            inputmode="numeric"
+            min="0"
+            formControlName="totalFemale"
+            required
+          />
+          <mat-error>{{
+            form.controls.totalFemale.errors | formError: 'Number of female'
+          }}</mat-error></mat-form-field
+        >
+      </div>
+      <app-photo-capture
+        [control]="form.controls.photoIds"
+        kind="ACTIVITY_PHOTO"
+        label="Take Photo"
+      />
+      @if (status() !== 'locked') {
+        <app-form-actions>
+          <button mat-stroked-button type="button" [disabled]="!!busy()" (click)="save('DRAFT')">
+            {{ busy() === 'DRAFT' ? 'Saving…' : 'Save' }}
+          </button>
+          <button mat-flat-button type="submit" [disabled]="!!busy()">
+            {{ busy() === 'SUBMITTED' ? 'Submitting…' : 'Submit' }}
+          </button>
+        </app-form-actions>
+      }
+    </form>
+  }
+}

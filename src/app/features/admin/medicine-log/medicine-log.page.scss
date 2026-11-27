@@ -1,0 +1,30 @@
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-600);
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+.count {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.08);
+  font-size: 12px;
+  text-align: center;
+}
+.tab.active .count {
+  background: rgba(255, 255, 255, 0.25);
+}

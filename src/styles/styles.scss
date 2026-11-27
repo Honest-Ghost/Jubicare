@@ -96,6 +96,13 @@ body {
 
 .mat-mdc-form-field {
   width: 100%;
+  min-width: 0;
+}
+
+// Material's infix has a fixed 180px width that overflows narrow grids (390px phones).
+.mat-mdc-form-field-infix {
+  width: auto !important;
+  min-width: 0;
 }
 
 // Toast placement / colour variants (ToastService).

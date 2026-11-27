@@ -1,0 +1,129 @@
+/** CO-05 "Other" fields: send prescription, date, medication, fees, doctor, previous prescription, remarks. */
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import type { DoctorOption } from '@contracts';
+import { FormErrorPipe } from '@shared/forms/form-error.pipe';
+import { PhotoCaptureComponent } from '@shared/forms/photo-capture.component';
+import type { AppointmentForm } from './appointment.form';
+
+@Component({
+  selector: 'app-appointment-other-fields',
+  imports: [
+    ReactiveFormsModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
+    MatSelectModule,
+    FormErrorPipe,
+    PhotoCaptureComponent,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let f = form();
+    <div class="grid gap-x-3 sm:grid-cols-2" [formGroup]="f">
+      <mat-checkbox formControlName="sendPrescription" class="mb-3 sm:col-span-2"
+        >Send Prescription</mat-checkbox
+      >
+      <mat-form-field appearance="outline"
+        ><mat-label>Appointment Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="appointmentDate"
+          placeholder="DD-MM-YYYY"
+          required
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" /><mat-datepicker #picker />
+        <mat-error>{{
+          f.controls.appointmentDate.errors | formError: 'Appointment date'
+        }}</mat-error></mat-form-field
+      >
+      <fieldset class="mb-4">
+        <legend class="mb-1 text-sm font-medium">Currently Taking Any Prescribed Medication</legend>
+        <mat-radio-group
+          formControlName="takingMedication"
+          class="flex gap-4"
+          aria-label="Currently taking prescribed medication"
+        >
+          <mat-radio-button [value]="true">Yes</mat-radio-button
+          ><mat-radio-button [value]="false">No</mat-radio-button>
+        </mat-radio-group>
+      </fieldset>
+      <fieldset class="mb-4">
+        <legend class="mb-1 text-sm font-medium">
+          Fees Paid or Free? <span class="text-danger">*</span>
+        </legend>
+        <mat-radio-group
+          formControlName="feeType"
+          class="flex gap-4"
+          aria-label="Fees paid or free"
+        >
+          <mat-radio-button value="PAID">Paid</mat-radio-button
+          ><mat-radio-button value="FREE">Free</mat-radio-button>
+        </mat-radio-group>
+        @if (f.controls.feeType.touched && f.controls.feeType.errors) {
+          <p class="text-xs text-danger" role="alert">Select paid or free</p>
+        }
+      </fieldset>
+      @if (f.controls.feeType.value === 'PAID') {
+        <mat-form-field appearance="outline"
+          ><mat-label>Paid Amount (in Rs)</mat-label>
+          <input
+            matInput
+            type="number"
+            inputmode="numeric"
+            formControlName="paidAmount"
+            min="0"
+            required
+          />
+          <mat-error>{{
+            f.controls.paidAmount.errors | formError: 'Paid amount'
+          }}</mat-error></mat-form-field
+        >
+      }
+      <mat-form-field appearance="outline" class="sm:col-span-2"
+        ><mat-label>Doctor Assignment</mat-label>
+        <mat-select formControlName="doctorId" required>
+          @for (d of doctors(); track d.id) {
+            <mat-option [value]="d.id"
+              >{{ d.name }}
+              @if (d.registrationNo) {
+                · Reg {{ d.registrationNo }}
+              }
+            </mat-option>
+          } @empty {
+            <mat-option disabled>No active doctor in your area</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{
+          f.controls.doctorId.errors | formError: 'Doctor assignment'
+        }}</mat-error></mat-form-field
+      >
+      <div class="mb-4 sm:col-span-2">
+        <app-photo-capture
+          [control]="f.controls.previousPrescription"
+          kind="PRESCRIPTION"
+          label="Previous Prescription"
+          [max]="1"
+          [required]="false"
+        />
+      </div>
+      <mat-form-field appearance="outline" class="sm:col-span-2"
+        ><mat-label>Patient Remarks</mat-label
+        ><textarea matInput rows="2" formControlName="patientRemarks"></textarea>
+      </mat-form-field>
+    </div>
+  `,
+})
+export class AppointmentOtherFieldsComponent {
+  readonly form = input.required<AppointmentForm>();
+  readonly doctors = input<readonly DoctorOption[]>([]);
+}

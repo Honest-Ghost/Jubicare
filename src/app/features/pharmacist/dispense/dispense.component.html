@@ -1,0 +1,98 @@
+@switch (detail.status()) {
+  @case ('error') {
+    <app-error-state [message]="detail.error()?.message ?? ''" (retry)="detail.load()" />
+  }
+  @case ('loading') {
+    @if (!detail.data()) {
+      <div class="card p-4"><app-skeleton [rows]="6" [height]="26" /></div>
+    }
+  }
+}
+@if (detail.data(); as c) {
+  <div class="grid gap-3">
+    <section class="card flex items-center gap-3 p-4" aria-label="Patient">
+      <app-gender-avatar [gender]="c.patient.gender" [size]="56" />
+      <div class="min-w-0 flex-1">
+        <h2 class="truncate text-lg font-semibold">{{ c.patient.name }}</h2>
+        <p class="text-sm text-ink-600">
+          Age {{ c.patient.ageYears ?? 'NA' }} · {{ c.patient.villageName }} ·
+          {{ date(c.appointmentDate) }}
+        </p>
+      </div>
+      <app-status-badge [status]="c.deliveryStatus" />
+    </section>
+
+    <section class="card p-4" aria-label="Prescription">
+      <h2 class="mb-3 text-[15px] font-semibold text-brand-700">Prescription</h2>
+      <table class="w-full border-collapse text-sm">
+        <caption class="sr-only">
+          Prescribed medicines
+        </caption>
+        <thead>
+          <tr class="bg-surface-50">
+            <th scope="col" class="border border-line px-3 py-2 text-left">Medicine</th>
+            <th scope="col" class="border border-line px-3 py-2 text-right">Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of c.prescription; track l.medicineId) {
+            <tr>
+              <td class="border border-line px-3 py-2">{{ l.medicineName }}</td>
+              <td class="border border-line px-3 py-2 text-right">{{ l.quantity }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="2" class="border border-line px-3 py-2 text-center text-ink-600">
+                No medicine prescribed
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <dl class="mt-4 grid gap-2 text-sm">
+        <div class="grid grid-cols-[130px_1fr] gap-2">
+          <dt class="text-ink-600">Doctor</dt>
+          <dd class="m-0">{{ c.doctorName ?? 'NA' }}</dd>
+        </div>
+        <div class="grid grid-cols-[130px_1fr] gap-2">
+          <dt class="text-ink-600">Remarks by Doctor</dt>
+          <dd class="m-0">{{ c.doctorRemarks || 'NA' }}</dd>
+        </div>
+        @if (c.deliveredAt) {
+          <div class="grid grid-cols-[130px_1fr] gap-2">
+            <dt class="text-ink-600">Delivered</dt>
+            <dd class="m-0">{{ dateTime(c.deliveredAt) }} · {{ c.pharmacistName }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    @if (warnings().length) {
+      <section
+        class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+        role="status"
+      >
+        <p class="font-semibold">Stock was not enough for:</p>
+        <ul class="mt-1 list-disc pl-5">
+          @for (w of warnings(); track w.medicineId) {
+            <li>{{ w.medicineName }} — needed {{ w.requested }}, had {{ w.available }} (now 0)</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (c.deliveryStatus === 'PENDING') {
+      <div class="sticky bottom-0 bg-gradient-to-t from-surface-50 from-70% py-3">
+        <button
+          mat-flat-button
+          type="button"
+          class="h-12 w-full text-base"
+          [disabled]="isDelivering()"
+          (click)="deliver()"
+        >
+          {{ isDelivering() ? 'Saving…' : 'Mark as Delivered' }}
+        </button>
+      </div>
+    }
+  </div>
+}

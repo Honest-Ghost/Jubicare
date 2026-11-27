@@ -1,0 +1,140 @@
+<div class="no-print mb-4 flex justify-between gap-2">
+  <a mat-stroked-button [routerLink]="['..']">Back to profile</a>
+  <button mat-flat-button type="button" (click)="print()" [disabled]="!card.data()">
+    <svg [lucideIcon]="printIcon" [size]="16" class="mr-1 inline"></svg>Print
+  </button>
+</div>
+@if (card.error(); as err) {
+  <div class="card"><app-error-state [message]="err.message" (retry)="card.load()" /></div>
+} @else if (card.data(); as d) {
+  <article class="sheet" aria-label="OPD card">
+    <header class="flex items-center justify-between gap-4 border-b-2 border-brand-600 pb-3">
+      <span class="text-xl font-bold"
+        ><span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span></span
+      >
+      <h1 class="text-lg font-bold tracking-wide">JUBI CARE — OPD CARD</h1>
+      @if (d.partner.logoUrl) {
+        <img [src]="d.partner.logoUrl" [alt]="d.partner.name" height="40" class="h-10 w-auto" />
+      } @else {
+        <span>{{ d.partner.name }}</span>
+      }
+    </header>
+
+    <h2>Patient Details</h2>
+    <table class="kv">
+      <caption class="sr-only">
+        Patient details
+      </caption>
+      <tbody>
+        <tr>
+          <th scope="row">Name</th>
+          <td>{{ d.patient.name }}</td>
+          <th scope="row">Patient ID</th>
+          <td>{{ d.patient.displayId }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Age</th>
+          <td>{{ d.patient.ageYears ?? 'NA' }}</td>
+          <th scope="row">Village</th>
+          <td>{{ d.patient.villageName }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    @let c = d.patient.latestCase;
+    <h2>Symptom Details</h2>
+    <p>{{ c?.symptoms?.length ? c?.symptoms?.map(nameOf).join(', ') : 'NA' }}</p>
+
+    <h2>Prescribed Medicine Details</h2>
+    <table class="grid-t">
+      <caption class="sr-only">
+        Prescribed medicines
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Medicine</th>
+          <th scope="col">Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of c?.medicines ?? []; track m.medicineId) {
+          <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.quantity }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="2">NA</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h2>Disease Details</h2>
+    <p>{{ c?.diseases?.length ? c?.diseases?.map(nameOf).join(', ') : 'NA' }}</p>
+
+    <h2>Test Suggested</h2>
+    <table class="grid-t">
+      <caption class="sr-only">
+        Tests
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Test</th>
+          <th scope="col">Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of tests(); track t.name) {
+          <tr>
+            <td>{{ t.name }}</td>
+            <td>{{ t.value }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h2>Doctor Details</h2>
+    <table class="kv">
+      <caption class="sr-only">
+        Doctor details
+      </caption>
+      <tbody>
+        <tr>
+          <th scope="row">Name</th>
+          <td>{{ d.doctor?.name ?? 'NA' }}</td>
+          <th scope="row">Registration No.</th>
+          <td>{{ d.doctor?.registrationNo ?? 'NA' }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Date</th>
+          <td>{{ fmt(c?.appointmentDate ?? null, 'PROFILE') }}</td>
+          <th scope="row">Remarks</th>
+          <td>{{ c?.doctorRemarks ?? 'NA' }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Signature</th>
+          <td colspan="3">
+            @if (d.doctor?.signatureUrl) {
+              <app-secure-image
+                [src]="d.doctor?.signatureUrl ?? null"
+                alt="Doctor signature"
+                [width]="200"
+                [height]="56"
+                imgClass="h-14 w-auto object-contain"
+              />
+            } @else {
+              NA
+            }
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="mt-6 border-t border-line pt-2 text-center text-xs text-ink-600">
+      Technology Partner: {{ d.partner.techPartnerName }}
+    </footer>
+  </article>
+} @else {
+  <div class="sheet"><app-skeleton [rows]="12" /></div>
+}

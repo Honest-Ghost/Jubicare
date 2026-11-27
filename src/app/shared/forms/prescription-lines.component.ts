@@ -74,17 +74,17 @@ export function prescriptionValue(
     <div class="grid gap-3">
       @for (line of lines().controls; track line; let i = $index) {
         <div
-          class="grid grid-cols-[1fr_96px_auto] items-start gap-2 rounded-xl border border-line bg-white p-2"
+          class="grid grid-cols-[minmax(0,1fr)_88px_auto] items-start gap-2 rounded-xl border border-line bg-white p-2"
           [formGroup]="line"
         >
           <app-searchable-select
             [control]="line.controls.medicineId"
-            [label]="'Medicine ' + (i + 1) + ' *'"
+            [label]="'Medicine ' + (i + 1)"
             [search]="searchMedicines"
             [required]="true"
           />
           <mat-form-field appearance="outline"
-            ><mat-label>Qty *</mat-label
+            ><mat-label>Qty</mat-label
             ><input matInput type="number" inputmode="numeric" min="1" formControlName="quantity" />
             <mat-error>{{
               line.controls.quantity.errors | formError: 'Quantity'

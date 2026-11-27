@@ -7,7 +7,9 @@ export const PASSWORD = 'Demo@1234';
 export async function login(page: Page, username: string): Promise<void> {
   await page.goto('/login');
   await expect(page.getByTestId('captcha-image')).toBeVisible();
-  const captcha = await page.waitForFunction(() => (window as unknown as { __TEST_CAPTCHA__?: string }).__TEST_CAPTCHA__);
+  const captcha = await page.waitForFunction(
+    () => (window as unknown as { __TEST_CAPTCHA__?: string }).__TEST_CAPTCHA__,
+  );
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Captcha', { exact: true }).fill(String(await captcha.jsonValue()));
@@ -24,4 +26,7 @@ export async function resetDemoData(page: Page): Promise<void> {
 }
 
 /** A tiny valid PNG for photo inputs. */
-export const PNG_1PX = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+export const PNG_1PX = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);

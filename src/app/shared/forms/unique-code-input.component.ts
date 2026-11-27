@@ -47,6 +47,14 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
   selector: 'app-unique-code-input',
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, QrScanButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .code-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px auto;
+      gap: 8px;
+      align-items: start;
+    }
+  `,
   template: `
     <fieldset class="grid gap-1" [formGroup]="group()">
       <legend class="mb-1 text-sm font-medium text-ink-900">
@@ -55,8 +63,8 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
           <span class="text-danger">*</span>
         }
       </legend>
-      <div class="flex items-start gap-2">
-        <mat-form-field appearance="outline" class="flex-1"
+      <div class="code-row">
+        <mat-form-field appearance="outline"
           ><mat-label>Part 1</mat-label
           ><input
             #p1
@@ -66,7 +74,7 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
             autocapitalize="characters"
             (input)="advance(p1, p2, 3)"
         /></mat-form-field>
-        <mat-form-field appearance="outline" class="flex-1"
+        <mat-form-field appearance="outline"
           ><mat-label>Part 2</mat-label
           ><input
             #p2
@@ -76,7 +84,7 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
             autocapitalize="characters"
             (input)="advance(p2, p3, 4)"
         /></mat-form-field>
-        <mat-form-field appearance="outline" class="w-20"
+        <mat-form-field appearance="outline"
           ><mat-label>No.</mat-label
           ><input
             #p3
@@ -86,7 +94,11 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
             formControlName="memberNo"
             [readonly]="lockMember()"
         /></mat-form-field>
-        <app-qr-scan-button class="mt-2" (scanned)="fill($event)" label="Scan unique code QR" />
+        <app-qr-scan-button
+          class="mt-2 self-start"
+          (scanned)="fill($event)"
+          label="Scan unique code QR"
+        />
       </div>
       @if (firstError(); as err) {
         <p class="-mt-3 text-xs text-danger" role="alert">{{ err }}</p>

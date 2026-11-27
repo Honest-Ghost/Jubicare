@@ -1,0 +1,109 @@
+<app-page-header title="Patient Profile" [crumbs]="crumbs">
+  @if (patient.data()) {
+    <div class="flex gap-2" role="group" aria-label="Patient actions">
+      <a mat-stroked-button [routerLink]="['opd-card']"
+        ><svg [lucideIcon]="icons.print" [size]="16" class="mr-1 inline"></svg>Print</a
+      >
+      <a mat-flat-button [href]="shareUrl()" target="_blank" rel="noopener noreferrer"
+        ><svg [lucideIcon]="icons.share" [size]="16" class="mr-1 inline"></svg>Share</a
+      >
+    </div>
+  }
+</app-page-header>
+
+@if (patient.error(); as err) {
+  <div class="card"><app-error-state [message]="err.message" (retry)="patient.load()" /></div>
+} @else if (patient.data(); as p) {
+  <div class="grid gap-4 lg:grid-cols-[360px_1fr]">
+    <app-profile-card
+      [name]="p.name"
+      [subtitle]="
+        (p.ageYears ?? 'NA') +
+        ' yrs · ' +
+        (p.gender === 'MALE' ? 'Male' : p.gender === 'FEMALE' ? 'Female' : 'Other')
+      "
+      [lines]="lines()"
+    />
+    <section class="card p-5" aria-labelledby="latest-case">
+      @if (p.latestCase; as c) {
+        <header class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="latest-case" class="text-base font-semibold">Latest Case Details</h2>
+          <span class="text-sm text-ink-600">{{ fmt(c.appointmentDate, 'PROFILE') }}</span>
+        </header>
+        <dl class="grid gap-3 text-sm sm:grid-cols-3">
+          <div>
+            <dt class="text-ink-600">Counsellor</dt>
+            <dd class="m-0 font-medium">{{ c.counsellorName }}</dd>
+          </div>
+          <div>
+            <dt class="text-ink-600">Doctor</dt>
+            <dd class="m-0 font-medium">{{ c.doctorName ?? 'NA' }}</dd>
+          </div>
+          <div>
+            <dt class="text-ink-600">Pharmacist</dt>
+            <dd class="m-0">
+              @if (c.pharmacistName) {
+                <span class="font-medium">{{ c.pharmacistName }}</span>
+              } @else {
+                <span class="italic text-ink-400">Pharmacist not assigned</span>
+              }
+            </dd>
+          </div>
+        </dl>
+        @for (
+          group of [
+            { label: 'Symptoms', items: c.symptoms },
+            { label: 'Disease', items: c.diseases },
+          ];
+          track group.label
+        ) {
+          <h3 class="mb-1 mt-4 text-sm text-ink-600">{{ group.label }}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            @for (i of group.items; track i.id) {
+              <span class="chip">{{ i.name }}</span>
+            } @empty {
+              <span class="text-ink-400">NA</span>
+            }
+          </div>
+        }
+        <h3 class="mb-1 mt-4 text-sm text-ink-600">Medicine Name(s)</h3>
+        <div class="flex flex-wrap gap-1.5">
+          @for (m of c.medicines; track m.medicineId) {
+            <span class="chip">{{ m.name }} × {{ m.quantity }}</span>
+          } @empty {
+            <span class="text-ink-400">NA</span>
+          }
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+          @for (k of vitalKeys; track k) {
+            <div class="rounded-xl border border-line bg-surface-50 p-3">
+              <p class="text-xs text-ink-600">{{ vitalLabels[k].label }}</p>
+              <p class="mt-1 font-semibold" [class.text-ink-400]="isNA(c.vitals[k])">
+                {{ c.vitals[k] ?? 'NA' }}
+                @if (!isNA(c.vitals[k])) {
+                  <span class="text-xs font-normal text-ink-600">{{ vitalLabels[k].unit }}</span>
+                }
+              </p>
+            </div>
+          }
+        </div>
+      } @else {
+        <app-empty-state title="No visits yet" hint="This patient has no appointments." />
+      }
+    </section>
+  </div>
+  <app-section-panel
+    class="mt-4 block"
+    title="Previous visits"
+    [collapsible]="true"
+    [open]="visitsOpen()"
+    (openChange)="toggleVisits($event)"
+  >
+    <app-patient-visits [loadable]="history" />
+  </app-section-panel>
+} @else {
+  <div class="grid gap-4 lg:grid-cols-[360px_1fr]">
+    <div class="card p-5"><app-skeleton [rows]="6" /></div>
+    <div class="card p-5"><app-skeleton [rows]="8" /></div>
+  </div>
+}

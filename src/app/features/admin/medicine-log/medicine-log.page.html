@@ -1,0 +1,26 @@
+<app-list-page
+  title="Medicine Log"
+  [crumbs]="crumbs"
+  [list]="list"
+  [columns]="columns"
+  [filters]="filters"
+  [actions]="actions"
+  [trackBy]="trackBy"
+  exportName="medicine-requests.csv"
+  (action)="onAction($event)"
+>
+  <div beforeTable class="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="Request status">
+    @for (s of statuses; track s) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [class.active]="activeStatus() === s"
+        [attr.aria-selected]="activeStatus() === s"
+        (click)="selectTab(s)"
+      >
+        {{ labels[s] }} <span class="count">{{ countOf(s) }}</span>
+      </button>
+    }
+  </div>
+</app-list-page>

@@ -21,7 +21,12 @@ import { MasterOptionsApi } from '@core/api/master-options.api';
 import { SearchableSelectComponent } from './searchable-select.component';
 
 export type LocationKey = 'stateId' | 'districtId' | 'blockId' | 'villageId';
-type Level = { key: LocationKey; entity: MasterEntity; label: string; parent: LocationKey | null };
+interface Level {
+  key: LocationKey;
+  entity: MasterEntity;
+  label: string;
+  parent: LocationKey | null;
+}
 
 const LEVELS: readonly Level[] = [
   { key: 'stateId', entity: 'states', label: 'State', parent: null },
@@ -39,7 +44,7 @@ const LEVELS: readonly Level[] = [
       @for (level of activeLevels(); track level.key) {
         <app-searchable-select
           [control]="controlOf(level.key)"
-          [label]="(labels()[level.key] ?? level.label) + (isRequired(level.key) ? ' *' : '')"
+          [label]="labels()[level.key] ?? level.label"
           [options]="optionsOf(level.key)"
           [required]="isRequired(level.key)"
           placeholder="Select"
