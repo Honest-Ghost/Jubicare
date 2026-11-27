@@ -11,6 +11,7 @@ import { toApiError } from '@core/api/api-error';
 import { StaffApi } from '@core/api/people.api';
 import { FormErrorPipe } from '@shared/forms/form-error.pipe';
 import { ToastService } from '@shared/ui/toast.service';
+import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
 
 export interface ResetPasswordData {
   readonly role: StaffRoleSlug;
@@ -28,6 +29,7 @@ export interface ResetPasswordData {
     MatInputModule,
     FormErrorPipe,
   ],
+  providers: [FORM_FIELD_DEFAULTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>Reset password</h2>

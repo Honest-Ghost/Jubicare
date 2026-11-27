@@ -1,6 +1,7 @@
 <mat-sidenav-container class="min-h-dvh bg-surface-50">
   <mat-sidenav
     mode="over"
+    [fixedInViewport]="true"
     [opened]="drawerOpen()"
     (closedStart)="drawerOpen.set(false)"
     class="drawer"
@@ -25,9 +26,18 @@
         <svg [lucideIcon]="icons.logout" [size]="20"></svg>Logout
       </button>
     </nav>
-    <p class="border-t border-line px-4 py-3 text-xs text-ink-600">
-      Technology Partner: {{ auth.partner()?.techPartnerName }}
-    </p>
+    <div class="border-t border-line px-4 py-3">
+      <p class="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-400">
+        Programme partners
+      </p>
+      <div class="flex items-center gap-4">
+        <app-brand-logo kind="sponsor" [height]="34" />
+        <app-brand-logo kind="partner" [height]="34" />
+      </div>
+      <p class="mt-3 text-xs text-ink-400">
+        Technology Partner: {{ auth.partner()?.techPartnerName }}
+      </p>
+    </div>
   </mat-sidenav>
   <mat-sidenav-content class="flex min-h-dvh flex-col">
     <header class="appbar no-print">

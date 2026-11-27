@@ -47,7 +47,7 @@ function createRequestForm() {
         @if (form().controls.items.touched && form().controls.items.errors?.['minItems']; as msg) {
           <p class="text-xs text-danger" role="alert">{{ msg }}</p>
         }
-        <button mat-flat-button type="submit" class="h-11" [disabled]="isSaving()">
+        <button mat-flat-button type="submit" [disabled]="isSaving()">
           {{ isSaving() ? 'Sending…' : 'Send Request' }}
         </button>
       </form>

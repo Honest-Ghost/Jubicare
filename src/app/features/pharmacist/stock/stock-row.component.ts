@@ -37,8 +37,8 @@ import { ToastService } from '@shared/ui/toast.service';
           >
         }
       </span>
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="!w-24">
-        <mat-label>Quantity</mat-label>
+      <!-- Row context names the field (aria-label); a visible label per row is noise. -->
+      <mat-form-field subscriptSizing="dynamic" floatLabel="auto" class="!w-24">
         <input
           matInput
           type="number"

@@ -56,8 +56,16 @@ export function vitalsValue(g: VitalsGroup): Vitals {
     FormErrorPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* Phone (2 cols): a lone last field spans the row so its long label isn't truncated. */
+    @media (max-width: 639px) {
+      .vitals > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+  `,
   template: `
-    <div class="grid grid-cols-2 gap-x-3 sm:grid-cols-3" [formGroup]="group()">
+    <div class="vitals grid grid-cols-2 gap-x-3 sm:grid-cols-3" [formGroup]="group()">
       @for (k of keys; track k) {
         <mat-form-field appearance="outline">
           <mat-label>{{ labels[k].label }} ({{ labels[k].unit }})</mat-label>

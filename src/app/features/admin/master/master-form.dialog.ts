@@ -14,6 +14,7 @@ import { CascadingLocationSelectComponent } from '@shared/forms/cascading-locati
 import { FormErrorPipe } from '@shared/forms/form-error.pipe';
 import { applyServerErrors, revealErrors } from '@shared/forms/server-errors';
 import type { MasterDescriptor } from './master-descriptors';
+import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
 
 export interface MasterFormData {
   readonly descriptor: MasterDescriptor;
@@ -31,6 +32,7 @@ export interface MasterFormData {
     CascadingLocationSelectComponent,
     FormErrorPipe,
   ],
+  providers: [FORM_FIELD_DEFAULTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>{{ data.row ? 'Edit' : 'Add' }} {{ data.descriptor.singular }}</h2>

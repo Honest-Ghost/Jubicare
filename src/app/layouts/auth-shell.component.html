@@ -1,6 +1,16 @@
 <div class="shell">
   <main id="main" class="form-side" tabindex="-1">
-    <div class="w-full max-w-[420px]"><router-outlet /></div>
+    <div class="w-full max-w-[420px]">
+      <router-outlet />
+      <div class="partners" aria-label="Programme partners">
+        <span class="text-xs text-ink-400">In partnership with</span>
+        <div class="flex items-center justify-center gap-6">
+          <app-brand-logo kind="sponsor" [height]="48" />
+          <span class="h-8 w-px bg-line" aria-hidden="true"></span>
+          <app-brand-logo kind="partner" [height]="48" />
+        </div>
+      </div>
+    </div>
   </main>
   <aside class="brand-side" aria-label="About Jubicare">
     <div class="blob b1" aria-hidden="true"></div>

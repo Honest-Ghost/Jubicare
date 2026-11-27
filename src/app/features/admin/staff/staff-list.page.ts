@@ -48,7 +48,7 @@ export class StaffListPage {
   protected readonly cfg =
     STAFF_CONFIG[inject(ActivatedRoute).snapshot.data['role'] as StaffRoleSlug];
   protected readonly plusIcon = LucidePlus;
-  protected readonly crumbs = crumbs({ label: 'Line Listing' }, { label: this.cfg.title });
+  protected readonly crumbs = crumbs({ label: 'People' }, { label: this.cfg.title });
   protected readonly trackBy = (r: StaffRow) => r.id;
   protected readonly actions: RowAction<StaffRow>[] = [
     { id: 'view', label: 'View', icon: LucideEye },

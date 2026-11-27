@@ -46,7 +46,7 @@
             <th scope="col" [class.text-right]="col.align === 'end'">{{ col.header }}</th>
           }
           @if (actions().length) {
-            <th scope="col" class="text-right">Action</th>
+            <th scope="col" class="text-right sticky-actions">Action</th>
           }
         </tr>
       </thead>
@@ -59,7 +59,7 @@
               </td>
             }
             @if (actions().length) {
-              <td class="text-right whitespace-nowrap">
+              <td class="text-right whitespace-nowrap sticky-actions">
                 <ng-container *ngTemplateOutlet="actionsTpl; context: { $implicit: row }" />
               </td>
             }
@@ -83,24 +83,37 @@
         —
       }
     </span>
+  } @else if (col.avatar) {
+    @let name = text(col, row);
+    <span class="person">
+      <span class="initials" aria-hidden="true">{{ initials(name) }}</span>
+      @if (col.link) {
+        <a class="link" [routerLink]="col.link(row)">{{ name }}</a>
+      } @else {
+        <span class="font-medium">{{ name }}</span>
+      }
+    </span>
   } @else if (col.link) {
     <a class="link" [routerLink]="col.link(row)">{{ text(col, row) }}</a>
   } @else {
-    {{ text(col, row) }}
+    @let t = text(col, row);
+    <span class="clamp" [attr.title]="t.length > 40 ? t : null">{{ t }}</span>
   }
 </ng-template>
 
 <ng-template #actionsTpl let-row>
-  @for (a of visibleActions(row); track a.id) {
-    <button
-      mat-icon-button
-      type="button"
-      [matTooltip]="a.label"
-      [attr.aria-label]="a.label"
-      [class.danger]="a.danger"
-      (click)="action.emit({ id: a.id, row })"
-    >
-      <svg [lucideIcon]="a.icon" [size]="18"></svg>
-    </button>
-  }
+  <div class="row-actions">
+    @for (a of visibleActions(row); track a.id) {
+      <button
+        type="button"
+        class="icon-btn"
+        [matTooltip]="a.label"
+        [attr.aria-label]="a.label"
+        [class.icon-btn--danger]="a.danger"
+        (click)="action.emit({ id: a.id, row })"
+      >
+        <svg [lucideIcon]="a.icon" [size]="16" [strokeWidth]="2"></svg>
+      </button>
+    }
+  </div>
 </ng-template>

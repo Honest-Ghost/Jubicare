@@ -22,7 +22,7 @@ import { HomeTileComponent } from '@shared/ui/tiles.component';
     @if (summary.error(); as err) {
       <app-error-state [message]="err.message" (retry)="summary.load()" />
     }
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="grid auto-rows-fr gap-3 sm:grid-cols-2">
       <app-home-tile
         label="Pending Delivery"
         [icon]="i.pending"

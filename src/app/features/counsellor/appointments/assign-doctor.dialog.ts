@@ -16,6 +16,7 @@ import type { AppointmentRow } from '@contracts';
 import { toApiError } from '@core/api/api-error';
 import { AppointmentsApi } from '@core/api/care.api';
 import { MasterOptionsApi } from '@core/api/master-options.api';
+import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
 
 @Component({
   selector: 'app-assign-doctor-dialog',
@@ -26,6 +27,7 @@ import { MasterOptionsApi } from '@core/api/master-options.api';
     MatSelectModule,
     ReactiveFormsModule,
   ],
+  providers: [FORM_FIELD_DEFAULTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>Assign doctor</h2>

@@ -7,133 +7,161 @@
     <div class="card"><app-error-state [message]="loadError()" (retry)="load()" /></div>
   }
   @default {
-    <form class="card grid gap-5 p-5" [formGroup]="form" (ngSubmit)="save()" novalidate>
-      <div class="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
-        <mat-form-field appearance="outline"
-          ><mat-label>Partner *</mat-label>
-          <mat-select [value]="'partner'" disabled aria-readonly="true"
-            ><mat-option value="partner">{{ partnerName }}</mat-option></mat-select
-          >
-          <mat-hint>Derived from your organisation</mat-hint></mat-form-field
-        >
-        <mat-form-field appearance="outline"
-          ><mat-label>Full Name</mat-label><input matInput formControlName="fullName" required />
-          <mat-error>{{
-            form.controls.fullName.errors | formError: 'Full name'
-          }}</mat-error></mat-form-field
-        >
-        @if (cfg.fields.registration) {
+    <form class="card overflow-clip" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <app-form-section title="Profile" description="Who this person is and how to reach them.">
+        <div class="grid gap-x-4 sm:grid-cols-2">
           <mat-form-field appearance="outline"
-            ><mat-label>Registration No.</mat-label
-            ><input matInput formControlName="registrationNo" required />
+            ><mat-label>Partner *</mat-label>
+            <mat-select [value]="'partner'" disabled aria-readonly="true"
+              ><mat-option value="partner">{{ partnerName }}</mat-option></mat-select
+            >
+            <mat-hint>Derived from your organisation</mat-hint></mat-form-field
+          >
+          <mat-form-field appearance="outline"
+            ><mat-label>Full Name</mat-label><input matInput formControlName="fullName" required />
             <mat-error>{{
-              form.controls.registrationNo.errors | formError: 'Registration No.'
+              form.controls.fullName.errors | formError: 'Full name'
             }}</mat-error></mat-form-field
           >
-        }
-        <mat-form-field appearance="outline"
-          ><mat-label>Contact No.</mat-label
-          ><input matInput formControlName="contactNo" inputmode="tel" maxlength="10" required />
-          <mat-error>{{
-            form.controls.contactNo.errors | formError: 'Contact number'
-          }}</mat-error></mat-form-field
-        >
-        @if (cfg.role === 'DOCTOR') {
+          @if (cfg.fields.registration) {
+            <mat-form-field appearance="outline"
+              ><mat-label>Registration No.</mat-label
+              ><input matInput formControlName="registrationNo" required />
+              <mat-error>{{
+                form.controls.registrationNo.errors | formError: 'Registration No.'
+              }}</mat-error></mat-form-field
+            >
+          }
           <mat-form-field appearance="outline"
-            ><mat-label>Applicable</mat-label>
-            <mat-select formControlName="applicable">
-              @for (o of applicableOptions; track o.value) {
-                <mat-option [value]="o.value">{{ o.label }}</mat-option>
-              }
-            </mat-select></mat-form-field
+            ><mat-label>Contact No.</mat-label
+            ><input matInput formControlName="contactNo" inputmode="tel" maxlength="10" required />
+            <mat-error>{{
+              form.controls.contactNo.errors | formError: 'Contact number'
+            }}</mat-error></mat-form-field
           >
-        }
-        @if (cfg.fields.degree) {
-          <mat-form-field appearance="outline"
-            ><mat-label>Degree</mat-label><input matInput formControlName="degree"
-          /></mat-form-field>
-        }
-      </div>
+          @if (cfg.role === 'DOCTOR') {
+            <mat-form-field appearance="outline"
+              ><mat-label>Applicable</mat-label>
+              <mat-select formControlName="applicable">
+                @for (o of applicableOptions; track o.value) {
+                  <mat-option [value]="o.value">{{ o.label }}</mat-option>
+                }
+              </mat-select></mat-form-field
+            >
+          }
+          @if (cfg.fields.degree) {
+            <mat-form-field appearance="outline"
+              ><mat-label>Degree</mat-label><input matInput formControlName="degree"
+            /></mat-form-field>
+          }
+        </div>
+      </app-form-section>
 
-      <app-cascading-location-select
-        [group]="form.controls.location"
-        [required]="['stateId', 'districtId']"
-        gridClass="sm:grid-cols-2 lg:grid-cols-4"
-        [labels]="
-          cfg.fields.accessLists ? { blockId: 'Block Name', villageId: 'Village Name' } : {}
-        "
-      />
-
-      @if (cfg.fields.accessLists) {
-        <app-access-lists
-          [district]="form.controls.location.controls.districtId"
-          [blocks]="form.controls.blockAccessIds"
-          [villages]="form.controls.villageAccessIds"
+      <app-form-section
+        title="Work area"
+        description="Where they operate. Data access is scoped to this area."
+      >
+        <app-cascading-location-select
+          [group]="form.controls.location"
+          [required]="['stateId', 'districtId']"
+          gridClass="sm:grid-cols-2"
+          [labels]="
+            cfg.fields.accessLists ? { blockId: 'Block Name', villageId: 'Village Name' } : {}
+          "
         />
-      }
 
-      <div class="grid gap-x-4 sm:grid-cols-2">
-        <mat-form-field appearance="outline"
-          ><mat-label>Address</mat-label><input matInput formControlName="address"
-        /></mat-form-field>
-        <mat-form-field appearance="outline"
-          ><mat-label>Description</mat-label
-          ><textarea matInput formControlName="description" rows="2"></textarea>
-        </mat-form-field>
-      </div>
-
-      <div class="flex flex-wrap gap-8">
-        @if (cfg.fields.profileImage) {
-          <app-photo-capture
-            [control]="form.controls.profileImage"
-            kind="PROFILE_IMAGE"
-            label="Profile Image"
-            [max]="1"
-            [required]="false"
+        @if (cfg.fields.accessLists) {
+          <app-access-lists
+            [district]="form.controls.location.controls.districtId"
+            [blocks]="form.controls.blockAccessIds"
+            [villages]="form.controls.villageAccessIds"
           />
         }
-        @if (cfg.fields.signature) {
-          <app-photo-capture
-            [control]="form.controls.signature"
-            kind="SIGNATURE"
-            label="Signature"
-            [max]="1"
-            [required]="false"
-          />
-        }
-      </div>
 
-      @if (isCreate) {
-        <fieldset class="grid gap-x-4 sm:grid-cols-2">
-          <legend class="mb-2 text-sm font-semibold text-ink-900">Login credentials</legend>
+        <div class="grid gap-x-4 sm:grid-cols-2">
           <mat-form-field appearance="outline"
-            ><mat-label>Username</mat-label
-            ><input matInput formControlName="username" autocomplete="off" required />
-            <mat-error>{{
-              form.controls.username.errors | formError: 'Username'
-            }}</mat-error></mat-form-field
-          >
+            ><mat-label>Address</mat-label><input matInput formControlName="address"
+          /></mat-form-field>
           <mat-form-field appearance="outline"
-            ><mat-label>Initial Password</mat-label
-            ><input
-              matInput
-              type="password"
-              formControlName="password"
-              autocomplete="new-password"
-              required
-            />
-            <mat-error>{{
-              form.controls.password.errors | formError: 'Password'
-            }}</mat-error></mat-form-field
-          >
-        </fieldset>
+            ><mat-label>Description</mat-label
+            ><textarea matInput formControlName="description" rows="2"></textarea>
+          </mat-form-field>
+        </div>
+      </app-form-section>
+
+      @if (cfg.fields.profileImage || cfg.fields.signature) {
+        <app-form-section
+          title="Photos"
+          description="Optional. Shown on profiles and printed OPD cards."
+        >
+          <div class="flex flex-wrap gap-8">
+            @if (cfg.fields.profileImage) {
+              <app-photo-capture
+                [control]="form.controls.profileImage"
+                kind="PROFILE_IMAGE"
+                label="Profile Image"
+                [max]="1"
+                [required]="false"
+              />
+            }
+            @if (cfg.fields.signature) {
+              <app-photo-capture
+                [control]="form.controls.signature"
+                kind="SIGNATURE"
+                label="Signature"
+                [max]="1"
+                [required]="false"
+              />
+            }
+          </div>
+        </app-form-section>
       }
 
-      <mat-slide-toggle formControlName="isActive">{{
-        form.controls.isActive.value ? 'Active' : 'Inactive'
-      }}</mat-slide-toggle>
+      <app-form-section
+        title="Sign-in access"
+        [description]="
+          isCreate
+            ? 'Credentials they will use on the Jubicare app. They can change the password after first sign-in.'
+            : 'Turn access off to block sign-in without deleting history.'
+        "
+      >
+        @if (isCreate) {
+          <fieldset class="grid gap-x-4 sm:grid-cols-2">
+            <legend class="sr-only">Login credentials</legend>
+            <mat-form-field appearance="outline"
+              ><mat-label>Username</mat-label
+              ><input matInput formControlName="username" autocomplete="off" required />
+              <mat-error>{{
+                form.controls.username.errors | formError: 'Username'
+              }}</mat-error></mat-form-field
+            >
+            <mat-form-field appearance="outline"
+              ><mat-label>Initial Password</mat-label
+              ><input
+                matInput
+                type="password"
+                formControlName="password"
+                autocomplete="new-password"
+                required
+              />
+              <mat-error>{{
+                form.controls.password.errors | formError: 'Password'
+              }}</mat-error></mat-form-field
+            >
+          </fieldset>
+        }
 
-      <div class="flex justify-end gap-2 border-t border-line pt-4">
+        <mat-slide-toggle formControlName="isActive">{{
+          form.controls.isActive.value ? 'Active — can sign in' : 'Inactive — sign-in blocked'
+        }}</mat-slide-toggle>
+      </app-form-section>
+
+      <!-- Sticky action bar keeps Save reachable on long forms. -->
+      <div class="form-actions">
+        <span class="hidden text-[13px] text-ink-400 sm:block"
+          >Fields marked <span class="text-danger">*</span> are required</span
+        >
+        <span class="flex-1"></span>
         <a mat-stroked-button [routerLink]="cfg.basePath">Cancel</a>
         <button mat-flat-button type="submit" [disabled]="isSaving()">
           {{ isSaving() ? 'Saving…' : isCreate ? 'Save' : 'Update' }}

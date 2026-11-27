@@ -9,12 +9,15 @@
 } @else if (card.data(); as d) {
   <article class="sheet" aria-label="OPD card">
     <header class="flex items-center justify-between gap-4 border-b-2 border-brand-600 pb-3">
-      <span class="text-xl font-bold"
-        ><span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span></span
-      >
-      <h1 class="text-lg font-bold tracking-wide">JUBI CARE — OPD CARD</h1>
+      <app-brand-logo kind="sponsor" [height]="44" />
+      <div class="text-center">
+        <span class="text-xl font-bold"
+          ><span class="text-brand-700">JUBI</span><span class="text-accent-400">CARE</span></span
+        >
+        <h1 class="text-sm font-bold tracking-[0.2em] text-ink-600">OPD CARD</h1>
+      </div>
       @if (d.partner.logoUrl) {
-        <img [src]="d.partner.logoUrl" [alt]="d.partner.name" height="40" class="h-10 w-auto" />
+        <img [src]="d.partner.logoUrl" [alt]="d.partner.name" height="44" class="h-11 w-auto" />
       } @else {
         <span>{{ d.partner.name }}</span>
       }

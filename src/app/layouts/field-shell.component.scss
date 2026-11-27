@@ -5,8 +5,10 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  height: var(--appbar-height);
-  padding: 0 4px;
+  // Capacitor/edge-to-edge: clear the status bar / notch (0 on the web).
+  height: calc(var(--appbar-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(4px, env(safe-area-inset-right)) 0
+    max(4px, env(safe-area-inset-left));
   background: var(--brand-600);
   color: #fff;
   box-shadow: 0 2px 8px rgba(0, 32, 74, 0.2);

@@ -98,10 +98,21 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: masterPage,
       })),
       {
+        path: 'reports',
+        title: 'Reports · Jubicare',
+        loadComponent: () => import('./reports/reports-hub.page').then((m) => m.ReportsHubPage),
+      },
+      {
         path: 'reports/patients',
         title: 'Patient Report · Jubicare',
         loadComponent: () =>
           import('./patients/patient-report.page').then((m) => m.PatientReportPage),
+      },
+      {
+        path: 'reports/:slug',
+        title: 'Report · Jubicare',
+        loadComponent: () =>
+          import('./reports/analytics-report.page').then((m) => m.AnalyticsReportPage),
       },
     ],
   },

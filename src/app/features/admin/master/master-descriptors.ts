@@ -99,7 +99,7 @@ export const MASTER_DESCRIPTORS: Readonly<Partial<Record<MasterEntity, MasterDes
     entity: 'medicines',
     title: 'Medicine',
     singular: 'Medicine',
-    section: 'Line Listing',
+    section: 'Inventory',
     columns: [{ key: 'sno', header: 'S.No.', cell: (r) => r.id }, name('Name')],
     filters: [{ kind: 'text', key: 'q', label: 'Medicine Name' }],
     parentLevels: [],

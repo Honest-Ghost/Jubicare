@@ -8,6 +8,7 @@ import { formatDate } from '@core/util/date';
 import { injectLoadable } from '@shared/data/loadable';
 import { SecureImageComponent } from '@shared/ui/secure-image.component';
 import { ErrorStateComponent, SkeletonComponent } from '@shared/ui/states.component';
+import { BrandLogoComponent } from '@layouts/brand-logos.component';
 
 @Component({
   selector: 'app-opd-card-page',
@@ -18,6 +19,7 @@ import { ErrorStateComponent, SkeletonComponent } from '@shared/ui/states.compon
     SecureImageComponent,
     ErrorStateComponent,
     SkeletonComponent,
+    BrandLogoComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './opd-card.page.html',

@@ -2,13 +2,27 @@
  * Config-driven filter card: text, select, date and cascading location fields with
  * Apply Filter / Reset (05 §3). Holds a draft until Apply; emits the full filter map.
  */
-import { ChangeDetectionStrategy, Component, computed, effect, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import {
+  LucideChevronDown,
+  LucideChevronUp,
+  LucideDynamicIcon,
+  LucideFunnel,
+} from '@lucide/angular';
 import type { OptionItem } from '@contracts';
 import { isoDate } from '@core/util/date';
 import {
@@ -38,6 +52,7 @@ export type FilterField =
     MatSelectModule,
     MatDatepickerModule,
     CascadingLocationSelectComponent,
+    LucideDynamicIcon,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './filter-bar.component.html',
@@ -47,6 +62,16 @@ export class FilterBarComponent {
   readonly value = input.required<FilterValues>();
   readonly applied = output<FilterValues>();
   readonly cleared = output<void>();
+  /** Render as a toolbar inside the table card instead of a standalone card. */
+  readonly embedded = input(false);
+  protected readonly icons = { filter: LucideFunnel, down: LucideChevronDown, up: LucideChevronUp };
+  /** Phone-only disclosure state; tablet/desktop always show the fields. */
+  protected readonly open = signal(false);
+  protected readonly activeCount = computed(() => {
+    const loc = this.fields().find((f) => f.kind === 'location');
+    const keys = [...this.keys(), ...(loc?.kind === 'location' ? loc.levels : [])];
+    return keys.filter((k) => !!this.value()[k]).length;
+  });
 
   protected readonly form = computed(() => {
     const group = new FormGroup<Record<string, FormControl<string | Date | null>>>({});

@@ -30,6 +30,7 @@ import { crumbs } from '../ui/admin-crumbs';
 import { AccessListsComponent } from './access-lists.component';
 import { STAFF_CONFIG } from './staff-config';
 import { createStaffForm, patchStaffForm, staffCreateBody, staffUpdateBody } from './staff-form';
+import { FormSectionComponent } from '@shared/ui/form-section.component';
 
 @Component({
   selector: 'app-staff-form-page',
@@ -48,6 +49,7 @@ import { createStaffForm, patchStaffForm, staffCreateBody, staffUpdateBody } fro
     FormErrorPipe,
     SkeletonComponent,
     ErrorStateComponent,
+    FormSectionComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './staff-form.page.html',

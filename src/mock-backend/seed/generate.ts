@@ -18,7 +18,7 @@ import { SeedContext, type SeedTables } from './context';
 import { DEFAULT_DEMO_PASSWORD } from './data/people';
 
 /** Bump to force every browser to reseed on next load. */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 const RNG_SEED = 20261127;
 
 export interface SeedData {

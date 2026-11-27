@@ -32,14 +32,14 @@ GET /api/v1/auth/me
       "name": "Medihelp Foundation",
       "shortName": "Medihelp",
       "legalName": "Jubilant Bhartia Foundation",
-      "logoUrl": "/brand/partner-logo.svg",
+      "logoUrl": "/brand/medihelp.png",
       "techPartnerName": "Technology Partner",
       "primaryColor": "#0B4F9E"
     },
     "sponsors": [
       {
         "name": "New Holland Agriculture",
-        "logoUrl": "/brand/sponsor-logo.svg",
+        "logoUrl": "/brand/new-holland.png",
         "tagline": "जान भी, शान भी!"
       }
     ],
@@ -226,7 +226,7 @@ Content-Type: application/json
       "totalMembers": 4,
       "villageName": "Pusane",
       "blockName": "Talegaon",
-      "createdAt": "2026-11-27T05:08:14.656Z"
+      "createdAt": "2026-11-27T11:05:51.451Z"
     },
     "patientId": "1618596"
   }
@@ -263,7 +263,7 @@ Content-Type: application/json
         "message": "Invalid option: expected one of \"MALE\"|\"FEMALE\"|\"OTHER\""
       }
     ],
-    "requestId": "d6566b69"
+    "requestId": "53439f7e"
   }
 }
 ```
@@ -426,7 +426,7 @@ GET /api/v1/dashboard/summary
   "error": {
     "code": "FORBIDDEN",
     "message": "You do not have access to this resource",
-    "requestId": "9b37fc39"
+    "requestId": "505e920d"
   }
 }
 ```
@@ -454,7 +454,7 @@ GET /api/v1/dashboard/summary
       "locations": 42,
       "doctors": 12,
       "patients": 75,
-      "lastUpdated": "2026-11-27T05:08:14.923Z"
+      "lastUpdated": "2026-11-27T11:05:51.561Z"
     }
   }
 }

@@ -31,10 +31,10 @@ import { crumbs } from '../ui/admin-crumbs';
 export class PregnantWomenPage {
   private readonly api = inject(FieldOpsApi);
   private readonly router = inject(Router);
-  protected readonly crumbs = crumbs({ label: 'Line Listing' }, { label: 'Pregnant Women' });
+  protected readonly crumbs = crumbs({ label: 'Programs' }, { label: 'Pregnant Women' });
   protected readonly columns: TableColumn<PregnantRow>[] = [
     { key: 'displayId', header: 'Patient ID', cell: (r) => r.displayId },
-    { key: 'name', header: 'Name', cell: (r) => r.name, primary: true },
+    { key: 'name', header: 'Name', cell: (r) => r.name, primary: true, avatar: true },
     { key: 'date', header: 'Appointment Date', cell: (r) => formatDate(r.appointmentDate) },
     { key: 'address', header: 'Address', cell: (r) => r.address },
     { key: 'symptoms', header: 'Symptoms', chips: (r) => r.symptoms },

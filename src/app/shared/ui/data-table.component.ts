@@ -81,4 +81,14 @@ export class DataTableComponent<T> {
     const v = col.cell?.(row);
     return v === null || v === undefined || v === '' ? '—' : String(v);
   }
+
+  /** “Dr. Aarti Banerjee” → “AB” (titles skipped). */
+  protected initials(name: string): string {
+    return name
+      .replace(/^(dr|mr|mrs|ms)\.?\s+/i, '')
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() ?? '')
+      .join('');
+  }
 }

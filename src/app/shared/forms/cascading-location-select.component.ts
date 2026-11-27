@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormControl, FormGroup } from '@angular/forms';
+import type { SubscriptSizing } from '@angular/material/form-field';
 import { startWith, switchMap, of, distinctUntilChanged } from 'rxjs';
 import type { IdName, MasterEntity } from '@contracts';
 import { MasterOptionsApi } from '@core/api/master-options.api';
@@ -39,8 +40,9 @@ const LEVELS: readonly Level[] = [
   selector: 'app-cascading-location-select',
   imports: [SearchableSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.contents]': 'inline()' },
   template: `
-    <div class="grid gap-3" [class]="gridClass()">
+    <div [class]="inline() ? 'contents' : 'grid gap-3 ' + gridClass()">
       @for (level of activeLevels(); track level.key) {
         <app-searchable-select
           [control]="controlOf(level.key)"
@@ -48,6 +50,7 @@ const LEVELS: readonly Level[] = [
           [options]="optionsOf(level.key)"
           [required]="isRequired(level.key)"
           placeholder="Select"
+          [subscriptSizing]="subscriptSizing()"
         />
       }
     </div>
@@ -60,6 +63,9 @@ export class CascadingLocationSelectComponent implements OnInit {
   readonly required = input<readonly LocationKey[]>([]);
   readonly labels = input<Partial<Record<LocationKey, string>>>({});
   readonly gridClass = input('sm:grid-cols-2');
+  /** Render selects as direct children of the parent grid (`display: contents`). */
+  readonly inline = input(false);
+  readonly subscriptSizing = input<SubscriptSizing>('fixed');
   private readonly loaded = signal<Partial<Record<LocationKey, readonly IdName[]>>>({});
   protected readonly activeLevels = computed(() =>
     LEVELS.filter((l) => this.group().contains(l.key)),

@@ -19,6 +19,7 @@ export const PATHS = {
     pregnantWomen: '/admin/pregnant-women', // AD-16
     medicineLog: '/admin/medicine-log', // AD-17
     master: '/admin/master', // AD-18…AD-23: /admin/master/:entity
+    reports: '/admin/reports', // report centre (redesign)
     patientReport: '/admin/reports/patients', // AD-24
   },
   counsellor: {

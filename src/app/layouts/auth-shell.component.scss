@@ -7,9 +7,9 @@
 .form-side {
   order: 2;
   display: flex;
-  align-items: center;
+  align-items: flex-start; // phones: start under the brand strip (no dead gap)
   justify-content: center;
-  padding: 24px 20px 40px;
+  padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
 }
 .brand-side {
   order: 1;
@@ -44,8 +44,19 @@
   }
   .form-side {
     order: 1;
+    align-items: center;
   }
   .brand-side {
     order: 2;
   }
+}
+
+.partners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }

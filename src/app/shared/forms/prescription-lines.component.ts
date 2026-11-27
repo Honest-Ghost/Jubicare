@@ -90,14 +90,14 @@ export function prescriptionValue(
               line.controls.quantity.errors | formError: 'Quantity'
             }}</mat-error></mat-form-field
           >
+          <!-- mt-7 = label row (24px) + centring a 32px button on the 40px field -->
           <button
-            mat-icon-button
             type="button"
-            class="mt-2 text-danger"
+            class="icon-btn icon-btn--danger mt-7"
             [attr.aria-label]="'Remove medicine ' + (i + 1)"
             (click)="lines().removeAt(i)"
           >
-            <svg [lucideIcon]="trashIcon" [size]="18"></svg>
+            <svg [lucideIcon]="trashIcon" [size]="16" [strokeWidth]="2"></svg>
           </button>
         </div>
       }

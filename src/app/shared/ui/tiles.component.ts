@@ -9,18 +9,17 @@ import { SkeletonComponent } from './states.component';
   imports: [LucideDynamicIcon, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="card flex items-center gap-3 p-4">
-      <span
-        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600"
-        ><svg [lucideIcon]="icon()" [size]="22"></svg
+    <div class="card flex h-full items-center gap-3 px-3 py-3">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600"
+        ><svg [lucideIcon]="icon()" [size]="20"></svg
       ></span>
       <div class="min-w-0">
         @if (value() === null) {
           <app-skeleton [rows]="1" [height]="24" class="w-14" />
         } @else {
-          <p class="text-2xl font-semibold leading-tight text-ink-900">{{ value() }}</p>
+          <p class="text-xl font-bold leading-tight text-ink-900 tabular-nums">{{ value() }}</p>
         }
-        <p class="truncate text-xs font-medium uppercase tracking-wide text-ink-600">
+        <p class="truncate text-xs font-medium text-ink-600" [title]="label()">
           {{ label() }}
         </p>
       </div>
@@ -39,10 +38,13 @@ export class StatTileComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a [routerLink]="link()" [queryParams]="queryParams()" class="tile" [class.tall]="tall()">
-      <span class="well"><svg [lucideIcon]="icon()" [size]="30"></svg></span>
+      <span class="well"><svg [lucideIcon]="icon()" [size]="24"></svg></span>
       <span class="min-w-0 flex-1">
-        @if (value() !== undefined) {
-          <span class="num" [attr.aria-busy]="value() === null">{{ value() ?? '…' }}</span>
+        @let v = value();
+        @if (typeof v === 'string') {
+          <span class="pill" [class.done]="v === 'Done'">{{ v }}</span>
+        } @else if (v !== undefined) {
+          <span class="num" [attr.aria-busy]="v === null">{{ v ?? '…' }}</span>
         }
         <span class="lbl">{{ label() }}</span>
       </span>
@@ -54,7 +56,8 @@ export class StatTileComponent {
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 88px;
+      height: 100%;
+      min-height: 76px;
       padding: 12px 14px;
       border-radius: var(--radius-card);
       background: var(--tile-bg);
@@ -78,25 +81,41 @@ export class StatTileComponent {
     .well {
       display: grid;
       place-items: center;
-      width: 64px;
-      height: 64px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
-      border-radius: 50%;
+      border-radius: 12px;
       background: #fff;
       color: var(--brand-600);
-      box-shadow: 0 2px 8px rgba(11, 79, 158, 0.12);
+      border: 1px solid #dbeefa;
     }
     .num {
       display: block;
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.1;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
       color: var(--brand-700);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill {
+      display: inline-block;
+      margin-bottom: 2px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill.done {
+      background: #dcfce7;
+      color: #166534;
     }
     .lbl {
       display: block;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 500;
+      line-height: 1.3;
     }
   `,
 })

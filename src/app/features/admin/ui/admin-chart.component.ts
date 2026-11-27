@@ -9,23 +9,43 @@ import type { ChartData } from '@contracts';
 
 export type AdminChartKind = 'pie' | 'bar' | 'stacked' | 'horizontal' | 'grouped';
 
+/** Refined, accessible palette (redesign): brand blue, rose, slate + muted categorical hues. */
 const SERIES_COLORS: Readonly<Record<string, string>> = {
-  Male: '#3FC1F2',
-  Female: '#FFB3C7',
-  Other: '#B8C4D6',
+  Male: '#2F6FD0',
+  Female: '#E0729A',
+  Other: '#A7B3C6',
 };
 const PALETTE = [
+  '#2F6FD0',
+  '#14A38B',
+  '#E0729A',
+  '#E3A23B',
+  '#7A8CB5',
+  '#4FB3E0',
+  '#B76DC9',
+  '#5BAE6B',
+  '#D9644A',
   '#0B4F9E',
-  '#3FC1F2',
-  '#FFB3C7',
-  '#16A34A',
-  '#F59E0B',
-  '#B8C4D6',
-  '#0284C7',
-  '#7C3AED',
-  '#DC2626',
-  '#0A3F7F',
 ];
+const FONT = { family: 'Inter Variable', size: 11 } as const;
+const TICKS = { color: '#6B7A90', font: FONT } as const;
+const LEGEND_LABELS = {
+  usePointStyle: true,
+  pointStyle: 'circle',
+  boxWidth: 7,
+  boxHeight: 7,
+  padding: 16,
+  color: '#4B5A70',
+  font: { family: 'Inter Variable', size: 12 },
+} as const;
+const TOOLTIP = {
+  intersect: false,
+  backgroundColor: '#0F1B2D',
+  padding: 10,
+  cornerRadius: 8,
+  titleFont: { family: 'Inter Variable', weight: 600 },
+  bodyFont: { family: 'Inter Variable' },
+} as const;
 const reducedMotion = (): boolean =>
   typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -49,7 +69,8 @@ export class AdminChartComponent {
   readonly kind = input<AdminChartKind>('bar');
   readonly label = input.required<string>();
 
-  protected readonly type = computed<ChartType>(() => (this.kind() === 'pie' ? 'pie' : 'bar'));
+  // Part-to-whole charts render as doughnuts (cleaner than a full pie, room for the legend).
+  protected readonly type = computed<ChartType>(() => (this.kind() === 'pie' ? 'doughnut' : 'bar'));
 
   protected readonly summary = computed(() => {
     const d = this.data();
@@ -66,14 +87,15 @@ export class AdminChartComponent {
       backgroundColor: isPie
         ? d.labels.map((l, j) => SERIES_COLORS[l] ?? PALETTE[j % PALETTE.length])
         : (SERIES_COLORS[s.name] ?? PALETTE[i % PALETTE.length]),
-      borderRadius: isPie ? 0 : 6,
-      borderWidth: isPie ? 2 : 0,
+      borderRadius: isPie ? 4 : 6,
+      borderWidth: isPie ? 3 : 0,
       borderColor: '#fff',
-      maxBarThickness: 36,
+      maxBarThickness: 28,
+      ...(isPie ? { cutout: '64%', spacing: 2 } : {}),
     }));
     return {
       type: this.type(),
-      data: { labels: d.labels, datasets },
+      data: { labels: d.labels.map(displayLabel), datasets },
       options: this.options(isPie),
     } as ChartConfiguration;
   });
@@ -90,16 +112,28 @@ export class AdminChartComponent {
         legend: {
           display: isPie || this.data().series.length > 1,
           position: 'bottom',
-          labels: { usePointStyle: true, boxWidth: 8 },
+          labels: LEGEND_LABELS,
         },
-        tooltip: { intersect: false },
+        tooltip: TOOLTIP,
       },
       scales: isPie
         ? {}
         : {
-            x: { stacked, grid: { display: false } },
-            y: { stacked, grid, beginAtZero: true, ticks: { precision: 0 } },
+            x: { stacked, grid: { display: false }, border: { display: false }, ticks: TICKS },
+            y: {
+              stacked,
+              grid,
+              border: { display: false },
+              beginAtZero: true,
+              ticks: { ...TICKS, precision: 0 },
+            },
           },
     };
   }
+}
+
+/** ISO day labels (YYYY-MM-DD) shown as dd-MM to match the app's date format (01 §10). */
+function displayLabel(label: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(label);
+  return m ? `${m[3]}-${m[2]}` : label;
 }

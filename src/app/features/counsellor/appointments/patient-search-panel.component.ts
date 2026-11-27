@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { LucideArrowRight, LucideDynamicIcon, LucideSearch } from '@lucide/angular';
 import { finalize } from 'rxjs';
 import { toApiError } from '@core/api/api-error';
 import { QrScanButtonComponent } from '@shared/forms/qr-scan';
@@ -22,37 +23,68 @@ import { PatientSearchService, type PatientHit } from './patient-search.service'
     PersonRowComponent,
     EmptyStateComponent,
     SkeletonComponent,
+    LucideDynamicIcon,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .search-icon {
+      margin: 0 4px 0 12px;
+      color: var(--text-400);
+    }
+  `,
   template: `
-    <div class="flex items-start gap-2">
-      <mat-form-field appearance="outline" class="flex-1"
-        ><mat-label>Search by name or mobile</mat-label>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Name or mobile</mat-label>
+        <svg
+          matPrefix
+          class="search-icon"
+          [lucideIcon]="searchIcon"
+          [size]="18"
+          aria-hidden="true"
+        ></svg>
         <input
           matInput
           [formControl]="text"
+          placeholder="e.g. Sunita or 98XXXXXXXX"
+          enterkeyhint="search"
           (keydown.enter)="$event.preventDefault(); run('text')"
           autocomplete="off"
-      /></mat-form-field>
-      <button mat-flat-button type="button" class="mt-2 h-12" (click)="run('text')">Search</button>
-    </div>
-    <div class="flex items-start gap-2">
-      <mat-form-field appearance="outline" class="flex-1"
-        ><mat-label>Search by Unique Code</mat-label>
+        />
+        <button
+          matIconSuffix
+          mat-icon-button
+          type="button"
+          aria-label="Search by name or mobile"
+          (click)="run('text')"
+        >
+          <svg [lucideIcon]="arrowIcon" [size]="18"></svg>
+        </button>
+      </mat-form-field>
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Unique code</mat-label>
+        <svg
+          matPrefix
+          class="search-icon"
+          [lucideIcon]="searchIcon"
+          [size]="18"
+          aria-hidden="true"
+        ></svg>
         <input
           matInput
           [formControl]="code"
           placeholder="PART1-PART2-1"
           autocapitalize="characters"
+          enterkeyhint="search"
           (keydown.enter)="$event.preventDefault(); run('code')"
           autocomplete="off"
-      /></mat-form-field>
-      <button mat-flat-button type="button" class="mt-2 h-12" (click)="run('code')">Search</button>
-      <app-qr-scan-button
-        class="mt-2"
-        (scanned)="code.setValue($event); run('code')"
-        label="Scan unique code QR"
-      />
+        />
+        <app-qr-scan-button
+          matIconSuffix
+          (scanned)="code.setValue($event); run('code')"
+          label="Scan unique code QR"
+        />
+      </mat-form-field>
     </div>
     @if (isBusy()) {
       <div class="card p-3"><app-skeleton [rows]="3" [height]="40" /></div>
@@ -97,6 +129,8 @@ export class PatientSearchPanelComponent {
   readonly isOffline = input(false);
   readonly villageName = input<string | undefined>(undefined);
   readonly picked = output<PatientHit>();
+  protected readonly searchIcon = LucideSearch;
+  protected readonly arrowIcon = LucideArrowRight;
   protected readonly text = new FormControl('', { nonNullable: true });
   protected readonly code = new FormControl('', { nonNullable: true });
   protected readonly results = signal<PatientHit[] | null>(null);

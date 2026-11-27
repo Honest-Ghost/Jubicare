@@ -1,23 +1,51 @@
-<form class="card p-4" [formGroup]="form()" (ngSubmit)="submit()" aria-label="Filters">
-  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<form
+  [class]="embedded() ? 'border-b border-line bg-surface-50/60 p-3 sm:px-4' : 'card p-3 sm:p-4'"
+  [formGroup]="form()"
+  (ngSubmit)="submit()"
+  aria-label="Filters"
+>
+  <!-- Phone: filters collapse behind a toggle so results stay above the fold. -->
+  <button
+    type="button"
+    class="flex w-full items-center justify-between text-sm font-semibold text-ink-900 sm:hidden"
+    [attr.aria-expanded]="open()"
+    aria-controls="filter-body"
+    (click)="open.set(!open())"
+  >
+    <span class="inline-flex items-center gap-2">
+      <svg [lucideIcon]="icons.filter" [size]="18" class="text-brand-600"></svg>
+      Filters
+      @if (activeCount()) {
+        <span class="rounded-full bg-brand-50 px-2 text-xs text-brand-700">{{
+          activeCount()
+        }}</span>
+      }
+    </span>
+    <svg [lucideIcon]="open() ? icons.up : icons.down" [size]="18" class="text-ink-400"></svg>
+  </button>
+  <div
+    id="filter-body"
+    class="mt-3 items-start gap-3 sm:mt-0 sm:!grid sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5"
+    [class.hidden]="!open()"
+    [class.grid]="open()"
+  >
     @if (hasLocation()) {
-      <div class="sm:col-span-2 lg:col-span-4 xl:col-span-2">
-        <app-cascading-location-select
-          [group]="locationGroup()"
-          gridClass="sm:grid-cols-2 xl:grid-cols-2"
-        />
-      </div>
+      <app-cascading-location-select
+        [group]="locationGroup()"
+        [inline]="true"
+        subscriptSizing="dynamic"
+      />
     }
     @for (f of fields(); track $index) {
       @switch (f.kind) {
         @case ('text') {
-          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-form-field subscriptSizing="dynamic">
             <mat-label>{{ f.label }}</mat-label>
             <input matInput [formControlName]="f.key" autocomplete="off" />
           </mat-form-field>
         }
         @case ('select') {
-          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-form-field subscriptSizing="dynamic">
             <mat-label>{{ f.label }}</mat-label>
             <mat-select [formControlName]="f.key">
               <mat-option [value]="null">All</mat-option>
@@ -28,7 +56,7 @@
           </mat-form-field>
         }
         @case ('date') {
-          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-form-field subscriptSizing="dynamic">
             <mat-label>{{ f.label }}</mat-label>
             <input
               matInput
@@ -42,9 +70,10 @@
         }
       }
     }
-  </div>
-  <div class="mt-3 flex flex-wrap justify-end gap-2">
-    <button mat-stroked-button type="button" (click)="reset()">Reset</button>
-    <button mat-flat-button type="submit" class="apply">Apply Filter</button>
+    <!-- Takes the last free column of the current row, or wraps to the next row. -->
+    <div class="flex items-center justify-end gap-2 self-end [grid-column-end:-1]">
+      <button mat-stroked-button type="button" (click)="reset()">Reset</button>
+      <button mat-flat-button type="submit" class="apply">Apply Filter</button>
+    </div>
   </div>
 </form>

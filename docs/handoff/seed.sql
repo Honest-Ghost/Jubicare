@@ -5,11 +5,11 @@ USE jubicare;
 
 -- partners (1)
 INSERT INTO partners (id, name, short_name, legal_name, logo_url, tech_partner_name, primary_color, is_active, created_at) VALUES
-(1, 'Medihelp Foundation', 'Medihelp', 'Jubilant Bhartia Foundation', '/brand/partner-logo.svg', 'Technology Partner', '#0B4F9E', 1, '2025-10-23 04:30:00.000');
+(1, 'Medihelp Foundation', 'Medihelp', 'Jubilant Bhartia Foundation', '/brand/medihelp.png', 'Technology Partner', '#0B4F9E', 1, '2025-10-23 04:30:00.000');
 
 -- sponsors (1)
 INSERT INTO sponsors (id, partner_id, name, logo_url, tagline) VALUES
-(1, 1, 'New Holland Agriculture', '/brand/sponsor-logo.svg', 'जान भी, शान भी!');
+(1, 1, 'New Holland Agriculture', '/brand/new-holland.png', 'जान भी, शान भी!');
 
 -- states (18)
 INSERT INTO states (id, name) VALUES

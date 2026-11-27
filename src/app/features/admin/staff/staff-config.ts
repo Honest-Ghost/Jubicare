@@ -38,6 +38,7 @@ const name: TableColumn<StaffRow> = {
   header: 'Name',
   cell: (r) => r.fullName,
   primary: true,
+  avatar: true,
 };
 const contact: TableColumn<StaffRow> = {
   key: 'contact',
@@ -69,6 +70,7 @@ const pName: TableColumn<StaffPatientRow> = {
   cell: (r) => r.name,
   link: (r) => `${PATHS.admin.patients}/${r.patientId}`,
   primary: true,
+  avatar: true,
 };
 const pCode: TableColumn<StaffPatientRow> = {
   key: 'code',

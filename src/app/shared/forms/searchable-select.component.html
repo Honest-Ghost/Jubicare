@@ -1,4 +1,4 @@
-<mat-form-field appearance="outline" subscriptSizing="dynamic">
+<mat-form-field [subscriptSizing]="subscriptSizing()">
   <mat-label>{{ label() }}</mat-label>
   @if (multiple()) {
     <mat-chip-grid

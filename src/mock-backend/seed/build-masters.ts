@@ -19,7 +19,7 @@ export function buildBranding(ctx: SeedContext): void {
     name: 'Medihelp Foundation',
     shortName: 'Medihelp',
     legalName: 'Jubilant Bhartia Foundation',
-    logoUrl: '/brand/partner-logo.svg',
+    logoUrl: '/brand/medihelp.png',
     techPartnerName: 'Technology Partner',
     primaryColor: '#0B4F9E',
     isActive: true,
@@ -29,7 +29,7 @@ export function buildBranding(ctx: SeedContext): void {
     id: 1,
     partnerId: SEED_PARTNER_ID,
     name: 'New Holland Agriculture',
-    logoUrl: '/brand/sponsor-logo.svg',
+    logoUrl: '/brand/new-holland.png',
     tagline: 'जान भी, शान भी!',
   });
 }

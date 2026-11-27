@@ -20,6 +20,7 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { LucideDynamicIcon, LucideQrCode } from '@lucide/angular';
+import { FORM_FIELD_DEFAULTS } from './form-field-defaults';
 
 interface DetectorLike {
   detect(source: HTMLVideoElement): Promise<{ rawValue: string }[]>;
@@ -35,6 +36,7 @@ type DetectorCtor = new (opts: { formats: string[] }) => DetectorLike;
     MatInputModule,
     ReactiveFormsModule,
   ],
+  providers: [FORM_FIELD_DEFAULTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>Scan QR code</h2>

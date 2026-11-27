@@ -49,9 +49,7 @@ import { AssignDoctorDialogComponent } from './assign-doctor.dialog';
             />
           </app-person-row>
           @if (row.assignment === 'NOT_ASSIGNED') {
-            <button mat-stroked-button type="button" class="h-11" (click)="assign(row)">
-              Assign doctor
-            </button>
+            <button mat-stroked-button type="button" (click)="assign(row)">Assign doctor</button>
           }
         </div>
       </ng-template>

@@ -30,6 +30,8 @@ import { AuthStore } from '@core/auth/auth.store';
 import { OnlineStatusService } from '@core/util/online-status.service';
 import { FIELD_NAV } from './field-nav';
 import { ShellActions } from './shell-actions.service';
+import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
+import { BrandLogoComponent } from './brand-logos.component';
 
 interface ShellData {
   readonly title: string;
@@ -48,6 +50,7 @@ function deepestData(route: ActivatedRouteSnapshot): ShellData {
 @Component({
   selector: 'app-field-shell',
   imports: [
+    BrandLogoComponent,
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
@@ -55,6 +58,7 @@ function deepestData(route: ActivatedRouteSnapshot): ShellData {
     MatButtonModule,
     LucideDynamicIcon,
   ],
+  providers: [FORM_FIELD_DEFAULTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './field-shell.component.html',
   styleUrl: './field-shell.component.scss',

@@ -70,7 +70,7 @@ import type { AppointmentForm } from './appointment.form';
         <button
           mat-stroked-button
           type="button"
-          class="mt-2 h-12"
+          class="mt-6 shrink-0"
           [disabled]="
             !!lockedName() || !id.controls.contactNo.valid || !id.controls.contactNo.value
           "
@@ -84,7 +84,7 @@ import type { AppointmentForm } from './appointment.form';
         <button
           mat-stroked-button
           type="button"
-          class="mt-8 h-12"
+          class="mt-12 shrink-0"
           [disabled]="!!lockedName()"
           (click)="lookupCode.emit()"
         >

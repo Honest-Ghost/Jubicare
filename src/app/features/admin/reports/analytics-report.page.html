@@ -1,0 +1,120 @@
+@if (report(); as r) {
+  <app-page-header [title]="r.title" [crumbs]="crumbs()">
+    <button mat-stroked-button type="button" class="no-print" (click)="print()">
+      <svg [lucideIcon]="icons.print" [size]="16" aria-hidden="true"></svg>Print
+    </button>
+    <button
+      mat-flat-button
+      type="button"
+      class="no-print"
+      [disabled]="!table()?.rows?.length"
+      (click)="exportCsv()"
+    >
+      <svg [lucideIcon]="icons.download" [size]="16" aria-hidden="true"></svg>Export CSV
+    </button>
+  </app-page-header>
+
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm text-ink-400">
+      {{ r.description }} <span class="print-only">· {{ period() }}</span>
+    </p>
+    <app-dashboard-filters class="no-print w-full sm:w-auto" (changed)="filters.set($event)" />
+  </div>
+
+  <!-- Summary -->
+  <section class="summary mb-5" aria-label="Summary">
+    <div class="card stat">
+      <span>Total</span>
+      <strong>{{ table()?.total?.toLocaleString('en-IN') ?? '—' }}</strong>
+      <small>{{ period() }}</small>
+    </div>
+    <div class="card stat">
+      <span>{{ r.dimension }}s</span>
+      <strong>{{ table()?.rows?.length ?? '—' }}</strong>
+      <small>with at least one record</small>
+    </div>
+    <div class="card stat">
+      @if (leader(); as top) {
+        <span>Highest</span>
+        <strong class="truncate" [title]="top.label">{{ top.label }}</strong>
+        <small>{{ top.total }} · {{ top.share }}% of total</small>
+      } @else {
+        <span>Series</span>
+        <strong>{{ table()?.series?.join(' · ') ?? '—' }}</strong>
+        <small>breakdown shown in the table</small>
+      }
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="xl:col-span-7">
+      <app-chart-card
+        [title]="r.title"
+        [total]="table()?.total ?? null"
+        [status]="data.status()"
+        [error]="data.error()"
+        [isEmpty]="table()?.total === 0"
+        (retry)="data.load()"
+      >
+        @if (chartData(); as c) {
+          <app-admin-chart [data]="c" [kind]="r.kind" [label]="r.title" />
+        }
+      </app-chart-card>
+    </div>
+
+    <section class="card overflow-hidden xl:col-span-5" aria-labelledby="report-table-title">
+      <h2 id="report-table-title" class="border-b border-line px-4 py-3 text-[15px] font-semibold">
+        Breakdown
+      </h2>
+      @if (table(); as t) {
+        @if (t.rows.length) {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{{ r.dimension }}</th>
+                  @if (t.series.length > 1) {
+                    @for (s of t.series; track s) {
+                      <th scope="col" class="num">{{ s }}</th>
+                    }
+                  }
+                  <th scope="col" class="num">Total</th>
+                  <th scope="col" class="share-col">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of t.rows; track row.label) {
+                  <tr>
+                    <td class="label">{{ row.label }}</td>
+                    @if (t.series.length > 1) {
+                      @for (v of row.values; track $index) {
+                        <td class="num">{{ v }}</td>
+                      }
+                    }
+                    <td class="num font-semibold">{{ row.total }}</td>
+                    <td class="share-col">
+                      <span class="bar" aria-hidden="true"
+                        ><i [style.width.%]="row.share"></i
+                      ></span>
+                      {{ row.share }}%
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-empty-state
+            title="No records for these filters"
+            hint="Try a wider period or area."
+          />
+        }
+      } @else {
+        <div class="p-4 text-sm text-ink-400">Loading…</div>
+      }
+    </section>
+  </div>
+} @else {
+  <app-empty-state title="Report not found" hint="It may have been renamed." />
+  <p class="mt-4 text-center"><a [routerLink]="hub" class="link">Back to all reports</a></p>
+}

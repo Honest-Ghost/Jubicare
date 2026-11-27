@@ -17,6 +17,8 @@ export interface TableColumn<T> {
   /** First visible column becomes the card title on phones unless another is marked primary. */
   readonly primary?: boolean;
   readonly align?: 'start' | 'end';
+  /** Show an initials avatar before the text (people columns). */
+  readonly avatar?: boolean;
 }
 
 export interface RowAction<T> {

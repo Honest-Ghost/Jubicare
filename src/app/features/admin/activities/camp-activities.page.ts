@@ -52,7 +52,7 @@ import { crumbs } from '../ui/admin-crumbs';
 export class CampActivitiesPage {
   private readonly api = inject(FieldOpsApi);
   protected readonly lightbox = inject(LightboxService);
-  protected readonly crumbs = crumbs({ label: 'Line Listing' }, { label: 'Camp Activities' });
+  protected readonly crumbs = crumbs({ label: 'Programs' }, { label: 'Camp Activities' });
   protected readonly columns: TableColumn<ActivityRow>[] = [
     { key: 'type', header: 'Activity Type', cell: (r) => ACTIVITY_TYPE_LABELS[r.type] },
     { key: 'name', header: 'Name', cell: (r) => r.createdByName, primary: true },

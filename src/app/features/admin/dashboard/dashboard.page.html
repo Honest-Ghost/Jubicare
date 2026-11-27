@@ -1,5 +1,16 @@
-<app-page-header title="Dashboard" />
-<app-dashboard-filters class="mb-4 block" (changed)="filters.set($event)" />
+<!-- Header: greeting + scope, with range controls on the right -->
+<header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-[26px] font-semibold tracking-tight text-ink-900">{{ greeting() }}</h1>
+    <p class="mt-1 text-sm text-ink-400">
+      Programme overview · <span class="font-medium text-ink-600">{{ period() }}</span>
+      @if (summary.data(); as d) {
+        · updated {{ fmtTime(d.snapshot.lastUpdated) }}
+      }
+    </p>
+  </div>
+  <app-dashboard-filters class="w-full sm:w-auto" (changed)="filters.set($event)" />
+</header>
 
 @if (summary.error(); as err) {
   <p class="mb-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-danger" role="alert">
@@ -7,48 +18,93 @@
     <button type="button" class="underline" (click)="summary.load()">Retry</button>
   </p>
 }
-<section
-  aria-label="Key figures"
-  class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-7"
->
+
+<!-- Hero KPIs -->
+<section aria-label="Key figures" class="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
   @let s = summary.data();
-  <app-stat-tile label="States" [icon]="i.states" [value]="s?.states ?? null" />
-  <app-stat-tile label="Districts" [icon]="i.districts" [value]="s?.districts ?? null" />
-  <app-stat-tile label="MMU" [icon]="i.mmu" [value]="s?.mmu ?? null" />
-  <app-stat-tile label="Doctors" [icon]="i.doctors" [value]="s?.doctors ?? null" />
-  <app-stat-tile label="Appointments" [icon]="i.appointments" [value]="s?.appointments ?? null" />
-  <app-stat-tile label="Camp Activity" [icon]="i.activity" [value]="s?.campActivities ?? null" />
-  <app-stat-tile label="Pregnant Women" [icon]="i.pregnant" [value]="s?.pregnantWomen ?? null" />
+  <app-kpi-card
+    label="Appointments"
+    tone="brand"
+    [icon]="i.appointments"
+    [value]="s?.appointments ?? null"
+    [delta]="deltas.appointments()"
+    [spark]="spark()"
+  />
+  <app-kpi-card
+    label="Patients today"
+    tone="teal"
+    [icon]="i.patients"
+    [value]="s?.snapshot?.patients ?? null"
+    [caption]="s ? 'Seen across ' + s.snapshot.locations + ' locations' : ''"
+  />
+  <app-kpi-card
+    label="Camp activities"
+    tone="amber"
+    [icon]="i.activity"
+    [value]="s?.campActivities ?? null"
+    [delta]="deltas.campActivities()"
+  />
+  <app-kpi-card
+    label="Pregnant women"
+    tone="rose"
+    [icon]="i.pregnant"
+    [value]="s?.pregnantWomen ?? null"
+    [delta]="deltas.pregnantWomen()"
+  />
 </section>
 
-<section class="card mb-4 p-4" aria-labelledby="snapshot-title">
-  <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-    <h2 id="snapshot-title" class="text-base font-semibold">Today's Snapshot</h2>
-    <span class="text-xs text-ink-600"
-      >Last Updated:
-      {{ summary.data() ? fmtTime(summary.data()?.snapshot?.lastUpdated) : '…' }}</span
-    >
+<!-- Trend + attention -->
+<div class="mb-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
+  <div class="lg:col-span-8">
+    <app-chart-panel
+      [key]="trend.key"
+      [title]="trend.title"
+      [kind]="trend.kind"
+      [filters]="filters()"
+    />
   </div>
+  <div class="lg:col-span-4">
+    <app-attention-panel />
+  </div>
+</div>
+
+<!-- Programme reach -->
+<section class="card mb-5 px-5 py-4" aria-labelledby="reach-title">
+  <h2 id="reach-title" class="sr-only">Programme reach</h2>
   @if (summary.data(); as d) {
-    <div class="grid grid-cols-3 divide-x divide-line text-center">
+    <dl class="reach">
       <div>
-        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.locations }}</p>
-        <p class="text-xs text-ink-600">Location</p>
+        <dt><svg [lucideIcon]="i.states" [size]="16"></svg>States</dt>
+        <dd>{{ d.states }}</dd>
       </div>
       <div>
-        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.doctors }}</p>
-        <p class="text-xs text-ink-600">Doctor</p>
+        <dt><svg [lucideIcon]="i.districts" [size]="16"></svg>Districts</dt>
+        <dd>{{ d.districts }}</dd>
       </div>
       <div>
-        <p class="text-2xl font-semibold text-brand-700">{{ d.snapshot.patients }}</p>
-        <p class="text-xs text-ink-600">Patient</p>
+        <dt><svg [lucideIcon]="i.mmu" [size]="16"></svg>MMU units</dt>
+        <dd>{{ d.mmu }}</dd>
       </div>
-    </div>
+      <div>
+        <dt><svg [lucideIcon]="i.doctors" [size]="16"></svg>Doctors</dt>
+        <dd>{{ d.doctors }}</dd>
+      </div>
+      <div>
+        <dt><svg [lucideIcon]="i.location" [size]="16"></svg>Active locations today</dt>
+        <dd>{{ d.snapshot.locations }}</dd>
+      </div>
+      <div>
+        <dt><svg [lucideIcon]="i.doctors" [size]="16"></svg>Doctors on duty today</dt>
+        <dd>{{ d.snapshot.doctors }}</dd>
+      </div>
+    </dl>
   } @else {
-    <app-skeleton [rows]="1" [height]="44" />
+    <app-skeleton [rows]="1" [height]="40" />
   }
 </section>
 
+<!-- Analytics -->
+<h2 class="mb-3 text-[15px] font-semibold text-ink-900">Analytics</h2>
 <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
   @for (c of charts; track c.key) {
     <div [class]="c.span">

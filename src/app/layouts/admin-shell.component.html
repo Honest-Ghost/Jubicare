@@ -1,109 +1,179 @@
 <mat-sidenav-container class="min-h-dvh bg-surface-50">
+  <!-- Drawer (< 1024 px): every destination, grouped, no accordions. -->
   <mat-sidenav
     mode="over"
+    [fixedInViewport]="true"
     [opened]="isCompact() && drawerOpen()"
     (closedStart)="drawerOpen.set(false)"
-    class="w-[300px]"
+    class="drawer"
     aria-label="Main menu"
   >
-    <div class="flex h-16 items-center border-b border-line px-4">
-      <app-brand-logo kind="jubicare" />
+    <div class="flex h-16 items-center border-b border-line px-5">
+      <a [routerLink]="home" class="wordmark" aria-label="Jubicare home">
+        <span class="mark" aria-hidden="true">J</span>Jubicare
+      </a>
     </div>
-    <nav class="p-2" aria-label="Admin">
+    <nav class="px-3 py-3" aria-label="Admin">
       @for (g of nav; track g.label) {
         @if (g.link) {
           <a class="drawer-item" [routerLink]="g.link" routerLinkActive="active"
             ><svg [lucideIcon]="g.icon" [size]="18"></svg>{{ g.label }}</a
           >
         } @else {
-          <button
-            type="button"
-            class="drawer-item w-full"
-            [attr.aria-expanded]="expanded() === g.label"
-            (click)="expanded.set(expanded() === g.label ? null : g.label)"
-          >
-            <svg [lucideIcon]="g.icon" [size]="18"></svg
-            ><span class="flex-1 text-left">{{ g.label }}</span>
-            <svg
-              [lucideIcon]="icons.chevron"
-              [size]="16"
-              [class.rotate-180]="expanded() === g.label"
-            ></svg>
-          </button>
-          @if (expanded() === g.label) {
-            @for (c of g.children; track c.link) {
-              <a
-                class="drawer-item pl-11 text-[13.5px]"
-                [routerLink]="c.link"
-                routerLinkActive="active"
-                >{{ c.label }}</a
-              >
-            }
+          <p class="drawer-section">{{ g.label }}</p>
+          @for (c of g.children; track c.link) {
+            <a class="drawer-item" [routerLink]="c.link" routerLinkActive="active"
+              ><svg [lucideIcon]="c.icon" [size]="18"></svg>{{ c.label }}</a
+            >
           }
         }
       }
     </nav>
   </mat-sidenav>
+
   <mat-sidenav-content class="flex min-h-dvh flex-col">
     <header class="topbar no-print">
-      @if (isCompact()) {
-        <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)">
-          <svg [lucideIcon]="icons.menu" [size]="22"></svg>
-        </button>
-      }
-      <app-brand-logo kind="sponsor" [height]="34" />
-      @if (!isCompact()) {
-        <nav class="ml-6 flex flex-1 items-center gap-1" aria-label="Admin">
-          @for (g of nav; track g.label) {
-            @if (g.link) {
-              <a class="top-item" [routerLink]="g.link" [class.active]="activeGroup() === g.label"
-                ><svg [lucideIcon]="g.icon" [size]="17"></svg>{{ g.label }}</a
-              >
-            } @else {
-              <button
-                type="button"
-                class="top-item"
-                [class.active]="activeGroup() === g.label"
-                [matMenuTriggerFor]="menu"
-              >
-                <svg [lucideIcon]="g.icon" [size]="17"></svg>{{ g.label
-                }}<svg [lucideIcon]="icons.chevron" [size]="14"></svg>
-              </button>
-              <mat-menu #menu="matMenu">
-                @for (c of g.children; track c.link) {
-                  <a mat-menu-item [routerLink]="c.link">{{ c.label }}</a>
-                }
-              </mat-menu>
-            }
-          }
-        </nav>
-      } @else {
-        <span class="flex-1"></span>
-      }
-      <app-brand-logo kind="partner" [height]="34" class="hidden sm:block" />
-      <button mat-icon-button type="button" [matMenuTriggerFor]="account" aria-label="Account menu">
-        <svg [lucideIcon]="icons.user" [size]="22"></svg>
-      </button>
-      <mat-menu #account="matMenu">
-        <div class="px-4 py-2 text-sm">
-          <p class="font-semibold">{{ auth.user()?.name }}</p>
-          <p class="text-ink-600">{{ roleLabels[auth.role() ?? 'ADMIN'] }}</p>
+      <div class="topbar-inner">
+        @if (isCompact()) {
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Open menu"
+            (click)="drawerOpen.set(true)"
+          >
+            <svg [lucideIcon]="icons.menu" [size]="20"></svg>
+          </button>
+        }
+        <a [routerLink]="home" class="wordmark" aria-label="Jubicare home">
+          <span class="mark" aria-hidden="true">J</span>Jubicare
+        </a>
+        <!-- Programme partners: visible on wide screens; always in the footer. -->
+        <div class="partner-lockup" aria-label="Programme partners">
+          <app-brand-logo kind="sponsor" [height]="30" />
+          <app-brand-logo kind="partner" [height]="30" />
         </div>
-        <button mat-menu-item type="button" (click)="auth.logout()">
-          <svg [lucideIcon]="icons.logout" [size]="16" class="mr-2 inline"></svg>Logout
-        </button>
-      </mat-menu>
+
+        @if (!isCompact()) {
+          <nav class="nav" aria-label="Admin">
+            @for (g of nav; track g.label) {
+              @if (g.link) {
+                <a
+                  class="nav-item"
+                  [routerLink]="g.link"
+                  [class.active]="activeGroup() === g.label"
+                  >{{ g.label }}</a
+                >
+              } @else {
+                <button
+                  type="button"
+                  class="nav-item"
+                  [class.active]="activeGroup() === g.label"
+                  [matMenuTriggerFor]="panel"
+                >
+                  {{ g.label
+                  }}<svg [lucideIcon]="icons.chevron" [size]="14" aria-hidden="true"></svg>
+                </button>
+                <mat-menu #panel="matMenu" class="nav-panel" xPosition="after">
+                  <div class="panel-grid" [class.two-col]="(g.children?.length ?? 0) > 4">
+                    @for (c of g.children; track c.link) {
+                      <a mat-menu-item class="panel-item" [routerLink]="c.link">
+                        <span class="panel-ico"><svg [lucideIcon]="c.icon" [size]="16"></svg></span>
+                        <span class="min-w-0">
+                          <span class="panel-label">{{ c.label }}</span>
+                          <span class="panel-hint">{{ c.hint }}</span>
+                        </span>
+                      </a>
+                    }
+                  </div>
+                </mat-menu>
+              }
+            }
+          </nav>
+        } @else {
+          <span class="flex-1"></span>
+        }
+
+        <div class="actions">
+          @if (!isCompact()) {
+            <button type="button" class="search-trigger" (click)="openPalette()">
+              <svg [lucideIcon]="icons.search" [size]="16" aria-hidden="true"></svg>
+              <span>Search…</span>
+              <kbd>{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+            </button>
+            <button mat-flat-button type="button" class="new-btn" [matMenuTriggerFor]="createMenu">
+              <svg [lucideIcon]="icons.plus" [size]="16" aria-hidden="true"></svg>New
+            </button>
+          } @else {
+            <button class="icon-btn" type="button" aria-label="Search" (click)="openPalette()">
+              <svg [lucideIcon]="icons.search" [size]="18"></svg>
+            </button>
+          }
+          <mat-menu #createMenu="matMenu" class="nav-panel" xPosition="before">
+            <p class="menu-caption">Create new</p>
+            @for (c of create; track c.link) {
+              <a mat-menu-item class="panel-item" [routerLink]="c.link">
+                <span class="panel-ico"><svg [lucideIcon]="c.icon" [size]="16"></svg></span>
+                <span class="panel-label">{{ c.label }}</span>
+              </a>
+            }
+          </mat-menu>
+
+          <button
+            type="button"
+            class="avatar"
+            [matMenuTriggerFor]="account"
+            aria-label="Account menu"
+            [matTooltip]="auth.user()?.name ?? ''"
+          >
+            {{ initials() }}
+          </button>
+          <mat-menu #account="matMenu" class="nav-panel account-panel" xPosition="before">
+            <div class="account-head">
+              <span class="avatar avatar-lg" aria-hidden="true">{{ initials() }}</span>
+              <span class="min-w-0">
+                <span class="block truncate font-semibold text-ink-900">{{
+                  auth.user()?.name
+                }}</span>
+                <span class="block text-xs text-ink-400">{{
+                  roleLabels[auth.role() ?? 'ADMIN']
+                }}</span>
+              </span>
+            </div>
+            <div class="account-org">
+              <app-brand-logo kind="partner" [height]="30" />
+              <span class="text-xs text-ink-400">{{ auth.partner()?.name }}</span>
+            </div>
+            <button mat-menu-item type="button" (click)="auth.logout()">
+              <svg [lucideIcon]="icons.logout" [size]="16" class="mr-2 inline"></svg>Sign out
+            </button>
+          </mat-menu>
+        </div>
+      </div>
     </header>
-    <main id="main" class="mx-auto w-full max-w-[1440px] flex-1 px-3 py-5 sm:px-6" tabindex="-1">
+
+    <main id="main" class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-8" tabindex="-1">
       <router-outlet />
     </main>
-    <footer class="no-print border-t border-line bg-white px-6 py-4 text-xs text-ink-600">
-      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
-        <span>© {{ year }} {{ auth.partner()?.legalName }}. All rights reserved.</span>
-        <span>Technology Partner: {{ auth.partner()?.techPartnerName }}</span>
+
+    <footer class="no-print border-t border-line bg-white">
+      <div
+        class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-ink-400 sm:px-8"
+      >
+        <div class="flex flex-wrap items-center gap-5">
+          <span class="flex items-center gap-2"
+            >Supported by <app-brand-logo kind="sponsor" [height]="34"
+          /></span>
+          <span class="flex items-center gap-2"
+            >Implemented by <app-brand-logo kind="partner" [height]="34"
+          /></span>
+        </div>
+        <span
+          >© {{ year }} {{ auth.partner()?.legalName }} · Technology partner:
+          {{ auth.partner()?.techPartnerName }}</span
+        >
         <span class="flex gap-4"
-          ><a href="#" class="hover:underline">Privacy Policy</a
-          ><a href="#" class="hover:underline">Terms of Use</a></span
+          ><a href="#" class="hover:text-ink-900">Privacy</a
+          ><a href="#" class="hover:text-ink-900">Terms</a></span
         >
       </div>
     </footer>

@@ -95,7 +95,7 @@ export function uniqueCodeOf(g: UniqueCodeGroup): string | null {
             [readonly]="lockMember()"
         /></mat-form-field>
         <app-qr-scan-button
-          class="mt-2 self-start"
+          class="mt-6 self-start"
           (scanned)="fill($event)"
           label="Scan unique code QR"
         />

@@ -27,19 +27,27 @@ import { OnlineStatusDotComponent } from './display.components';
       margin: -16px -16px 16px;
       padding: 22px 18px 34px;
       background: linear-gradient(135deg, var(--brand-600), var(--brand-900));
-      border-radius: 0 0 28px 28px;
+      border-radius: 0 0 24px 24px;
+    }
+    /* Wider than a phone the band would float mid-page; show it as a full card instead. */
+    @media (min-width: 768px) {
+      .hero {
+        margin: 0 0 16px;
+        padding: 20px;
+        border-radius: var(--radius-card);
+      }
     }
     .avatar {
       display: grid;
       place-items: center;
-      width: 72px;
-      height: 72px;
+      width: 56px;
+      height: 56px;
       flex-shrink: 0;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.18);
       border: 2px solid rgba(255, 255, 255, 0.5);
       color: #fff;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 600;
     }
     .pill {
@@ -51,7 +59,7 @@ import { OnlineStatusDotComponent } from './display.components';
       font-size: 13px;
       text-decoration: none;
       white-space: nowrap;
-      min-height: 44px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
     }

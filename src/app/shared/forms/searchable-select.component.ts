@@ -22,7 +22,7 @@ import {
 } from '@angular/material/autocomplete';
 import { MatChipsModule } from '@angular/material/chips';
 import type { ErrorStateMatcher } from '@angular/material/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatFormFieldModule, type SubscriptSizing } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
   catchError,
@@ -62,6 +62,8 @@ export class SearchableSelectComponent {
   readonly placeholder = input('Type to search');
   readonly hint = input<string>();
   readonly required = input(false);
+  /** 'fixed' keeps form rhythm; filter bars pass 'dynamic'. */
+  readonly subscriptSizing = input<SubscriptSizing>('fixed');
 
   protected readonly text = new FormControl('', { nonNullable: true });
   protected readonly results = signal<readonly IdName[]>([]);
