@@ -131,3 +131,14 @@ Anything else returns `FORBIDDEN`.
 - **CSV:** stream rows, escape formula-leading characters, UTF-8 BOM.
 - **Dashboard queries** are aggregates over `appointments` joined to `patients/staff/diseases`; add the indexes in `03` and measure with ≥ 50k appointments.
 - **Files:** store outside web root; return `{ id, url }` where `url` is the authenticated `/files/:id` route.
+
+## 13. Changes made during the prototype build (2026-11-27)
+These are reflected in `src/contracts` and `docs/handoff/openapi.yaml`; see `docs/ASSUMPTIONS.md`.
+| Ref | Change |
+|---|---|
+| A-32 | `GET /auth/me` adds `profile: { fullName, contactNo, address, degree, registrationNo, profileImageUrl } \| null` (field roles) for SH-03. |
+| A-33 | New `GET /activities/:id` (COUNSELLOR own; ADMIN submitted only) to reopen a draft for `PATCH /activities/:id`. |
+| A-34 | `GET /home/summary` and `GET /cases/summary` include a `role` discriminator field. |
+| — | `GET /medicine-requests` returns the tab counts inside `meta.counts`. |
+| — | `GET /staff/doctors/options` returns `{ id, name, registrationNo }`. |
+| — | Partner/sponsor `logoUrl` values are static paths under `/brand/` (fits `VARCHAR(500)`). |

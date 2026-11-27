@@ -5,11 +5,11 @@ USE jubicare;
 
 -- partners (1)
 INSERT INTO partners (id, name, short_name, legal_name, logo_url, tech_partner_name, primary_color, is_active, created_at) VALUES
-(1, 'Medihelp Foundation', 'Medihelp', 'Jubilant Bhartia Foundation', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%2264%22%20viewBox%3D%220%200%20240%2064%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%22238%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%230B4F9E%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2232%22%20r%3D%2216%22%20fill%3D%22%230B4F9E%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%2240%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%230B4F9E%22%3EMedihelp%3C%2Ftext%3E%3C%2Fsvg%3E', 'Technology Partner', '#0B4F9E', 1, '2025-10-23 04:30:00.000');
+(1, 'Medihelp Foundation', 'Medihelp', 'Jubilant Bhartia Foundation', '/brand/partner-logo.svg', 'Technology Partner', '#0B4F9E', 1, '2025-10-23 04:30:00.000');
 
 -- sponsors (1)
 INSERT INTO sponsors (id, partner_id, name, logo_url, tagline) VALUES
-(1, 1, 'New Holland Agriculture', 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%2264%22%20viewBox%3D%220%200%20240%2064%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%22238%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%230A3F7F%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2232%22%20r%3D%2216%22%20fill%3D%22%230A3F7F%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%2240%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%230A3F7F%22%3ENew%20Holland%3C%2Ftext%3E%3C%2Fsvg%3E', 'जान भी, शान भी!');
+(1, 1, 'New Holland Agriculture', '/brand/sponsor-logo.svg', 'जान भी, शान भी!');
 
 -- states (18)
 INSERT INTO states (id, name) VALUES

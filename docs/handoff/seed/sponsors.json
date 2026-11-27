@@ -3,7 +3,7 @@
   "id": 1,
   "partner_id": 1,
   "name": "New Holland Agriculture",
-  "logo_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%2264%22%20viewBox%3D%220%200%20240%2064%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%22238%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%230A3F7F%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2232%22%20r%3D%2216%22%20fill%3D%22%230A3F7F%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%2240%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%230A3F7F%22%3ENew%20Holland%3C%2Ftext%3E%3C%2Fsvg%3E",
+  "logo_url": "/brand/sponsor-logo.svg",
   "tagline": "जान भी, शान भी!"
  }
 ]

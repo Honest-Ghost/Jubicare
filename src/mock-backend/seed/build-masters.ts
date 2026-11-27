@@ -1,5 +1,4 @@
 /** Seed: tenancy/branding, geography and clinical masters. */
-import { placeholderLogoSvg, svgDataUri } from '../lib/placeholder-image';
 import { DISEASES, MEDICINES, SYMPTOMS } from './data/clinical';
 import {
   DISTRICT_PLANS,
@@ -12,6 +11,7 @@ import type { SeedContext } from './context';
 
 export const SEED_PARTNER_ID = 1;
 
+/** Placeholder brand assets live in public/brand (re-brandable by replacing the files / DB rows). */
 export function buildBranding(ctx: SeedContext): void {
   const createdAt = `${ctx.daysAgo(400)}T04:30:00.000Z`;
   ctx.tables.partners.push({
@@ -19,7 +19,7 @@ export function buildBranding(ctx: SeedContext): void {
     name: 'Medihelp Foundation',
     shortName: 'Medihelp',
     legalName: 'Jubilant Bhartia Foundation',
-    logoUrl: svgDataUri(placeholderLogoSvg('Medihelp', '#0B4F9E')),
+    logoUrl: '/brand/partner-logo.svg',
     techPartnerName: 'Technology Partner',
     primaryColor: '#0B4F9E',
     isActive: true,
@@ -29,7 +29,7 @@ export function buildBranding(ctx: SeedContext): void {
     id: 1,
     partnerId: SEED_PARTNER_ID,
     name: 'New Holland Agriculture',
-    logoUrl: svgDataUri(placeholderLogoSvg('New Holland', '#0A3F7F')),
+    logoUrl: '/brand/sponsor-logo.svg',
     tagline: 'जान भी, शान भी!',
   });
 }

@@ -428,6 +428,38 @@ paths:
                           - role
                           - name
                           - staffId
+                      profile:
+                        type:
+                          - object
+                          - "null"
+                        properties:
+                          fullName:
+                            type: string
+                          contactNo:
+                            type: string
+                          address:
+                            type:
+                              - string
+                              - "null"
+                          degree:
+                            type:
+                              - string
+                              - "null"
+                          registrationNo:
+                            type:
+                              - string
+                              - "null"
+                          profileImageUrl:
+                            type:
+                              - string
+                              - "null"
+                        required:
+                          - fullName
+                          - contactNo
+                          - address
+                          - degree
+                          - registrationNo
+                          - profileImageUrl
                       partner:
                         type: object
                         properties:
@@ -495,6 +527,7 @@ paths:
                           - villageIds
                     required:
                       - user
+                      - profile
                       - partner
                       - sponsors
                       - scope
