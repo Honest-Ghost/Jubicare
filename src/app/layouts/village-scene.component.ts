@@ -1,19 +1,24 @@
 /**
  * Original flat illustration: a Mobile Medical Unit on a village road (hills, huts, trees,
- * morning sun). Pure SVG, decorative only (aria-hidden by the parent). Colours sit on the
+ * sunrise). Pure SVG, decorative only (aria-hidden by the parent). Colours sit on the
  * navy story panel; the van gently bobs unless the user prefers reduced motion.
  */
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-village-scene',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { class: 'block', '[class.fill]': 'fill()' },
   styles: `
     svg {
       display: block;
       width: 100%;
       height: auto;
+    }
+    /* fill: stretch to the parent's height, cropping sky (top) — never the road or the van. */
+    :host(.fill),
+    :host(.fill) svg {
+      height: 100%;
     }
     .van {
       animation: bob 2.4s ease-in-out infinite;
@@ -42,29 +47,22 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
   `,
   template: `
-    <svg viewBox="0 0 640 260" focusable="false">
-      <!-- sun -->
-      <circle cx="520" cy="70" r="34" fill="#F6B940" opacity="0.95" />
-      <circle
-        cx="520"
-        cy="70"
-        r="48"
-        fill="none"
-        stroke="#F6B940"
-        stroke-width="1.5"
-        opacity="0.35"
-      />
+    <svg
+      viewBox="0 0 640 260"
+      focusable="false"
+      [attr.preserveAspectRatio]="fill() ? 'xMidYMax slice' : 'xMidYMid meet'"
+    >
+      <!-- sunrise: drawn first so the (opaque) hills cover its lower half -->
+      <circle cx="520" cy="146" r="20" fill="#F6B940" />
       <!-- far hills -->
       <path
         d="M0 170 C80 120 150 130 220 150 S360 110 440 135 S580 120 640 140 V260 H0Z"
-        fill="#1E4F8F"
-        opacity="0.55"
+        fill="#15427A"
       />
       <!-- near hills -->
       <path
         d="M0 195 C90 165 170 175 260 185 S430 160 520 178 S600 182 640 175 V260 H0Z"
-        fill="#2B6CB0"
-        opacity="0.5"
+        fill="#1D5592"
       />
       <!-- fields -->
       <path d="M0 210 C160 196 300 200 640 205 V260 H0Z" fill="#2F8F6B" opacity="0.85" />
@@ -119,17 +117,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <circle cx="400" cy="222" r="4" fill="#C9D3E0" />
         <rect x="399" y="213" width="2" height="18" fill="#C9D3E0" />
       </g>
-      <!-- heartbeat line in the sky -->
-      <path
-        d="M40 95 H150 L162 72 L176 118 L190 86 L200 95 H300"
-        fill="none"
-        stroke="#7CC4F0"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        opacity="0.55"
-      />
     </svg>
   `,
 })
-export class VillageSceneComponent {}
+export class VillageSceneComponent {
+  /** Fill the parent's height (desktop story panel) instead of keeping its natural height. */
+  readonly fill = input(false);
+}

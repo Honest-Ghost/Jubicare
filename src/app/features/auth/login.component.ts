@@ -12,7 +12,6 @@ import {
   LucideEyeOff,
   LucideLockKeyhole,
   LucideRefreshCw,
-  LucideShieldCheck,
   LucideUserRound,
 } from '@lucide/angular';
 import { finalize } from 'rxjs';
@@ -35,20 +34,43 @@ import { FormErrorPipe } from '@shared/forms/form-error.pipe';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .secure-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e7f6ec;
-      color: #166534;
-      font-size: 12px;
+    .title {
+      font-size: 28px;
       font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-900);
+    }
+    .intro-text {
+      margin: 6px 0 28px;
+      font-size: 15px;
+      color: var(--text-400);
     }
     .field-ico {
       margin: 0 2px 0 12px;
       color: var(--text-400);
+    }
+    .captcha-label {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--text-900);
+    }
+    .req {
+      margin-left: 2px;
+      color: var(--danger);
+    }
+    .captcha-box {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 2px;
+      height: var(--control-height);
+      padding: 0 2px 0 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      background: #fff;
     }
     .signin {
       --mat-button-filled-container-height: 48px;
@@ -56,14 +78,33 @@ import { FormErrorPipe } from '@shared/forms/form-error.pipe';
       --mat-button-filled-label-text-weight: 600;
     }
     .help {
-      display: grid;
-      gap: 8px;
-      margin-top: 20px;
+      margin-top: 16px;
       font-size: 13px;
-      line-height: 1.45;
+      text-align: center;
       color: var(--text-400);
     }
+    @media (max-width: 1023px) {
+      .title {
+        font-size: 24px;
+      }
+      .intro-text {
+        margin-bottom: 20px;
+      }
+    }
+    /* Short desktop windows: tighter rhythm so everything fits without scrolling. */
+    @media (min-width: 1024px) and (max-height: 760px) {
+      .title {
+        font-size: 25px;
+      }
+      .intro-text {
+        margin-bottom: 18px;
+      }
+      .signin {
+        --mat-button-filled-container-height: 44px;
+      }
+    }
   `,
+
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
@@ -78,7 +119,6 @@ export class LoginComponent {
     refresh: LucideRefreshCw,
     user: LucideUserRound,
     lock: LucideLockKeyhole,
-    shield: LucideShieldCheck,
   };
   protected readonly captcha = signal<CaptchaResponse | null>(null);
   protected readonly isPasswordVisible = signal(false);

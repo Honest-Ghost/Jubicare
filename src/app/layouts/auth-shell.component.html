@@ -9,9 +9,9 @@
         <span class="eyebrow">Mobile Medical Unit Programme</span>
       </header>
 
-      <div class="mt-auto max-w-[520px] pt-10">
+      <div class="intro">
         <h2 class="headline">Quality care, carried to every village doorstep.</h2>
-        <p class="mt-4 text-[15px] leading-6 text-white/75">
+        <p class="lede">
           One portal for the counsellors, doctors and pharmacists who run our Mobile Medical Units —
           from registering a patient to delivering medicines home.
         </p>
@@ -26,7 +26,7 @@
       </div>
 
       <figure class="scene" aria-hidden="true">
-        <app-village-scene />
+        <app-village-scene [fill]="true" />
       </figure>
 
       <footer class="supporters" aria-label="Programme partners">
@@ -40,31 +40,27 @@
   </aside>
 
   <main id="main" class="form-side" tabindex="-1">
-    <!-- Phone header (< 1024 px) -->
-    <div class="phone-hero" aria-hidden="true">
+    <!-- Phone header (< 1024 px): brand, mission, partners, illustration strip -->
+    <div class="phone-hero">
       <div class="flex items-center gap-2.5">
-        <span class="mark mark-sm">J</span>
+        <span class="mark mark-sm" aria-hidden="true">J</span>
         <span class="font-bold tracking-tight text-white">Jubicare</span>
       </div>
-      <p class="mt-3 max-w-[300px] text-lg font-semibold leading-snug text-white">
-        Quality care, carried to every village doorstep.
-      </p>
-      <div class="phone-scene"><app-village-scene /></div>
+      <p class="phone-headline">Quality care, carried to every village doorstep.</p>
+      <div class="flex items-center gap-2" aria-label="Programme partners">
+        <app-brand-logo kind="sponsor" [height]="26" [chip]="true" />
+        <app-brand-logo kind="partner" [height]="26" [chip]="true" />
+      </div>
+      <div class="phone-scene" aria-hidden="true"><app-village-scene [fill]="true" /></div>
     </div>
 
     <div class="form-card">
       <router-outlet />
-      <div class="partners" aria-label="Programme partners">
-        <span class="text-xs text-ink-400">In partnership with</span>
-        <div class="flex items-center justify-center gap-6">
-          <app-brand-logo kind="sponsor" [height]="40" />
-          <span class="h-8 w-px bg-line" aria-hidden="true"></span>
-          <app-brand-logo kind="partner" [height]="40" />
-        </div>
-      </div>
     </div>
-    <p class="mt-6 px-6 text-center text-xs text-ink-400">
-      © {{ year }} Jubilant Bhartia Foundation · Demo build with synthetic data
+    <p class="copyright">
+      © {{ year }} Jubilant Bhartia Foundation<span class="demo-note">
+        · Demo build with synthetic data</span
+      >
     </p>
   </main>
 </div>

@@ -1,10 +1,5 @@
-<span class="secure-badge">
-  <svg [lucideIcon]="icons.shield" [size]="14" aria-hidden="true"></svg>Secure staff sign-in
-</span>
-<h1 class="mt-4 text-[28px] font-semibold tracking-tight text-ink-900">Welcome back</h1>
-<p class="mb-6 mt-1 text-[15px] text-ink-400">
-  Sign in to the Jubicare programme portal — for admins, counsellors, doctors and pharmacists.
-</p>
+<h1 class="title">Welcome back</h1>
+<p class="intro-text">Sign in to the Jubicare programme portal.</p>
 
 @if (expired()) {
   <p class="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
@@ -57,44 +52,46 @@
     <mat-error>{{ form.controls.password.errors | formError: 'Password' }}</mat-error>
   </mat-form-field>
 
-  <div class="flex items-start gap-2">
-    <!-- mt-6 = the label row of the Captcha field, so both boxes share a baseline. -->
-    <div
-      class="mt-6 flex h-10 shrink-0 items-center gap-0.5 rounded-lg border border-[var(--border-strong)] bg-white pl-1"
-    >
-      @if (captcha(); as c) {
-        <img
-          [src]="c.image"
-          alt="Captcha image with 4 characters"
-          width="100"
-          height="36"
-          class="h-9 w-[100px]"
-          data-testid="captcha-image"
+  <!-- Security check: one label over the whole row (image · refresh · input). -->
+  <div class="captcha" role="group" aria-labelledby="captcha-label">
+    <span id="captcha-label" class="captcha-label">Security check<span class="req">*</span></span>
+    <div class="flex items-start gap-2">
+      <div class="captcha-box">
+        @if (captcha(); as c) {
+          <img
+            [src]="c.image"
+            alt="Captcha image with 4 characters"
+            width="100"
+            height="36"
+            class="h-9 w-[100px]"
+            data-testid="captcha-image"
+          />
+        } @else {
+          <span class="block h-9 w-[100px] animate-pulse rounded bg-slate-100"></span>
+        }
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="Get a new captcha"
+          (click)="refreshCaptcha()"
+        >
+          <svg [lucideIcon]="icons.refresh" [size]="16" [class.animate-spin]="isRotating()"></svg>
+        </button>
+      </div>
+      <mat-form-field class="min-w-0 flex-1">
+        <input
+          matInput
+          formControlName="captchaText"
+          aria-label="Captcha"
+          placeholder="Enter code"
+          [maxlength]="captchaLength"
+          autocomplete="off"
+          autocapitalize="characters"
+          required
         />
-      } @else {
-        <span class="block h-9 w-[100px] animate-pulse rounded bg-slate-100"></span>
-      }
-      <button
-        mat-icon-button
-        type="button"
-        aria-label="Get a new captcha"
-        (click)="refreshCaptcha()"
-      >
-        <svg [lucideIcon]="icons.refresh" [size]="18" [class.animate-spin]="isRotating()"></svg>
-      </button>
+        <mat-error>{{ form.controls.captchaText.errors | formError: 'Captcha' }}</mat-error>
+      </mat-form-field>
     </div>
-    <mat-form-field appearance="outline" class="flex-1">
-      <mat-label>Captcha</mat-label>
-      <input
-        matInput
-        formControlName="captchaText"
-        [maxlength]="captchaLength"
-        autocomplete="off"
-        autocapitalize="characters"
-        required
-      />
-      <mat-error>{{ form.controls.captchaText.errors | formError: 'Captcha' }}</mat-error>
-    </mat-form-field>
   </div>
 
   <button mat-flat-button type="submit" class="signin mt-2 w-full" [disabled]="isBusy()">
@@ -106,13 +103,4 @@
   </button>
 </form>
 
-<div class="help">
-  <p>
-    <strong class="font-medium text-ink-600">Forgot your password?</strong>
-    Ask your programme administrator to reset it.
-  </p>
-  <p class="flex items-start gap-2">
-    <svg [lucideIcon]="icons.lock" [size]="14" class="mt-0.5 shrink-0" aria-hidden="true"></svg>
-    For authorised programme staff only. Patient identifiers are stored encrypted.
-  </p>
-</div>
+<p class="help">Forgot your password? Contact your programme administrator.</p>
