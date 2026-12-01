@@ -27,15 +27,21 @@ npx cap open android       # build / run from Android Studio
 ## API from the app
 Capacitor serves the app from `https://localhost`; add it (and `capacitor://localhost` for iOS) to the API's CORS allow-list. The refresh cookie must be `Secure; SameSite=Strict` on the API domain — or switch the mobile build to a token-in-secure-storage strategy (decision for the PHP phase).
 
-## Camera and location permissions (My Attendance check-in)
+## Camera, microphone and location (already in the Android project)
 
-The check-in takes a selfie through `<input type="file" accept="image/*" capture="user">`. It also tags the GPS position with the standard Geolocation API (`src/app/core/device/geolocation.ts`). Both work inside the Capacitor Android WebView once the generated `android/app/src/main/AndroidManifest.xml` declares:
+`android/` is committed. `android/app/src/main/AndroidManifest.xml` already declares the permissions below, so `npx cap sync android` keeps them:
 
-```xml
-<uses-permission android:name="android.permission.CAMERA" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-feature android:name="android.hardware.location.gps" android:required="false" />
-```
+| Permission | Used by |
+|---|---|
+| `CAMERA` | Selfie on My Attendance; activity, attendance and prescription photos (`<input type="file" capture>`) |
+| `RECORD_AUDIO` | Voice input on Patient Remarks (`@capacitor-community/speech-recognition`, Android SpeechRecognizer) |
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | GPS tag on the check-in (WebView Geolocation API, `src/app/core/device/geolocation.ts`) |
 
-Capacitor's bridge shows Android's runtime prompt the first time. If the person denies location, the check-in still saves without a GPS tag, and the screen explains how to turn it on.
+None of the hardware is marked required, and the `<queries>` block lists the camera and speech services for Android 11+. Android asks for each permission the first time it is used. If someone says no, the app keeps working:
+- No location: the check-in still saves, without a GPS tag.
+- No microphone: the mic shows "Allow microphone access".
+- No camera: the gallery can be used instead.
+
+Voice input needs Google's speech service on the phone (standard on most Android phones). It supports English (India) and Hindi, with a toggle next to the mic. In a desktop browser, voice uses the Web Speech API (Chrome or Edge). Firefox has none, so the mic is hidden there.
+
+The speech plugin is pinned to 7.0.1, which works with Capacitor 8 (it uses Java 21 and reads the SDK versions from `variables.gradle`). A v8 release came out on 2026-12-01. Upgrade to it once it has been out for a couple of weeks.

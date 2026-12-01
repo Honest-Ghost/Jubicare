@@ -44,7 +44,8 @@ __screenshots__/
 Thumbs.db
 
 # Project
-/android
+# The Capacitor Android project is versioned (manifest permissions live there);
+# its own android/.gitignore keeps build output and copied web assets out.
 /test-results
 /playwright-report
 /e2e/screenshots

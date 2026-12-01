@@ -7,9 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
-import type { DoctorOption } from '@contracts';
+import { LIMITS, type DoctorOption } from '@contracts';
 import { FormErrorPipe } from '@shared/forms/form-error.pipe';
 import { PhotoCaptureComponent } from '@shared/forms/photo-capture.component';
+import { VoiceInputComponent } from '@shared/forms/voice-input.component';
 import type { AppointmentForm } from './appointment.form';
 
 @Component({
@@ -24,6 +25,7 @@ import type { AppointmentForm } from './appointment.form';
     MatSelectModule,
     FormErrorPipe,
     PhotoCaptureComponent,
+    VoiceInputComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -134,8 +136,21 @@ import type { AppointmentForm } from './appointment.form';
       </div>
       <mat-form-field appearance="outline" class="sm:col-span-2"
         ><mat-label>Patient Remarks</mat-label
-        ><textarea matInput rows="2" formControlName="patientRemarks"></textarea>
+        ><textarea
+          matInput
+          rows="3"
+          formControlName="patientRemarks"
+          placeholder="Type or use the mic"
+          [maxlength]="textMax"
+        ></textarea>
       </mat-form-field>
+      <div class="-mt-2 mb-2 sm:col-span-2">
+        <app-voice-input
+          [control]="f.controls.patientRemarks"
+          label="patient remarks"
+          [maxLength]="textMax"
+        />
+      </div>
     </div>
   `,
   styles: `
@@ -162,6 +177,7 @@ import type { AppointmentForm } from './appointment.form';
 })
 export class AppointmentOtherFieldsComponent {
   readonly form = input.required<AppointmentForm>();
+  protected readonly textMax = LIMITS.TEXT_MAX;
   /** Old-app quick picks for the consultation fee. */
   protected readonly quickFees = [200, 300, 500, 1000] as const;
   protected setFee(amount: number): void {
