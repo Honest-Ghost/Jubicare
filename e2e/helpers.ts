@@ -8,6 +8,13 @@ export async function tileNumber(page: Page, label: string): Promise<number> {
   return Number((await num.textContent())?.trim());
 }
 
+/** Number shown on one of the home counters (In queue / Dispensed today / …). */
+export async function counterNumber(page: Page, label: string): Promise<number> {
+  const num = page.locator('app-home-counters .counter', { hasText: label }).locator('.num');
+  await expect(num).toHaveText(/\d+/);
+  return Number((await num.textContent())?.trim());
+}
+
 /** Types into a searchable select (autocomplete) and picks the matching option. */
 export async function pick(
   page: Page,

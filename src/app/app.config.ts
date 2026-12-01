@@ -43,7 +43,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch(), withInterceptors(APP_INTERCEPTORS)),
     provideAppConfig(environment),
-    provideDeviceBridge(environment.deviceBridge),
+    provideDeviceBridge(),
     provideDateFnsAdapter(DATE_FORMATS),
     { provide: MAT_DATE_LOCALE, useValue: enIN },
     provideAppInitializer(() => inject(AuthStore).restore()),

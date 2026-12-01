@@ -6,7 +6,6 @@ import type {
   ActivityStatus,
   Applicable,
   AssignmentStatus,
-  CallOutcome,
   CaseStatus,
   Category,
   DeliveryStatus,
@@ -156,13 +155,6 @@ export const TRIMESTER_LABELS: Readonly<Record<Trimester, string>> = {
   FIRST: 'First',
   SECOND: 'Second',
   THIRD: 'Third',
-};
-export const CALL_OUTCOME_LABELS: Readonly<Record<CallOutcome, string>> = {
-  NOT_CALLED: 'Not called',
-  CONNECTED: 'Connected',
-  NO_ANSWER: 'No answer',
-  SWITCHED_OFF: 'Switched off',
-  WRONG_NUMBER: 'Wrong number',
 };
 
 /** Static lists shipped in `GET /master/bundle` for offline forms. */

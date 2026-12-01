@@ -1,5 +1,5 @@
 /**
- * `pnpm contracts:openapi` — builds docs/handoff/openapi.yaml from the endpoint catalog
+ * `pnpm contracts:openapi` — builds docs/api/openapi.yaml from the endpoint catalog
  * (`API_ROUTES` + `ENDPOINT_SCHEMAS`). The YAML is generated: edit the contracts, not the file.
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { ENDPOINT_SCHEMAS, type EndpointSchemas } from '../src/contracts/endpoin
 import { ErrorEnvelopeSchema } from '../src/contracts/schemas/common';
 import { API_VERSION_PREFIX } from '../src/contracts/constants';
 
-const OUT = resolve(process.cwd(), 'docs/handoff/openapi.yaml');
+const OUT = resolve(process.cwd(), 'docs/api/openapi.yaml');
 const registry = new OpenAPIRegistry();
 const bearer = registry.registerComponent('securitySchemes', 'bearerAuth', {
   type: 'http',

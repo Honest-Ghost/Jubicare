@@ -1,6 +1,6 @@
 /**
  * Session state (signals). The access token lives in memory only (02 §7.1); the refresh
- * credential is an HttpOnly cookie on the real API (a session key in the mock, A-27).
+ * credential is an HttpOnly cookie set by the API on login and rotated on every refresh.
  */
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';

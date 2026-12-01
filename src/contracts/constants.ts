@@ -1,6 +1,6 @@
 /**
  * Validation constants, limits and conventions (02 §6, 07 §3). Shared by Zod schemas,
- * Angular validators and the mock services so a limit is defined exactly once.
+ * Angular validators and the OpenAPI generator so a limit is defined exactly once.
  */
 
 export const API_VERSION_PREFIX = '/api/v1';
@@ -78,17 +78,6 @@ export const VITAL_LABELS: Readonly<Record<VitalKey, { label: string; unit: stri
   hemoglobin: { label: 'Hemoglobin (Hb)', unit: 'g/dl' },
 };
 
-/** Age bands used by the dashboard age chart (03 §2). `max` is inclusive. */
-export const AGE_BANDS = [
-  { label: '0-17', min: 0, max: 17 },
-  { label: '18-24', min: 18, max: 24 },
-  { label: '25-34', min: 25, max: 34 },
-  { label: '35-44', min: 35, max: 44 },
-  { label: '45-54', min: 45, max: 54 },
-  { label: '55-64', min: 55, max: 64 },
-  { label: '65+', min: 65, max: 200 },
-] as const;
-
 export const TIMEZONE = 'Asia/Kolkata';
 export const DATE_FORMATS = {
   LIST: 'dd-MM-yyyy',
@@ -96,24 +85,9 @@ export const DATE_FORMATS = {
   FILE_STAMP: 'yyyyMMdd',
 } as const;
 
-/** Patients AUTO_INCREMENT start so displayed IDs look like the original (03 §0). */
-export const PATIENT_ID_START = 1618001;
-/** Medicine request code = first 3 letters of district + (offset + id), e.g. CHI2884. */
-export const MEDICINE_REQUEST_CODE_OFFSET = 1000;
-
+/** Login captcha shape (the API generates and checks it; the form only limits the length). */
 export const SESSION = {
-  /** Short in the mock so the refresh path is exercised (07 §3). */
-  ACCESS_TOKEN_TTL_SEC: 300,
-  REFRESH_TOKEN_TTL_DAYS: 7,
-  CAPTCHA_TTL_SEC: 120,
   CAPTCHA_LENGTH: 4,
-} as const;
-
-export const LOGIN_THROTTLE = {
-  WINDOW_MINUTES: 15,
-  MAX_ATTEMPTS_PER_WINDOW: 5,
-  LOCK_AFTER_FAILURES: 10,
-  LOCK_MINUTES: 15,
 } as const;
 
 export const UPLOADS = {
@@ -122,9 +96,6 @@ export const UPLOADS = {
   COMPRESS_MAX_PX: 1600,
   JPEG_QUALITY: 0.8,
 } as const;
-
-/** CSV cells starting with these characters are prefixed to block formula injection. */
-export const CSV_FORMULA_PREFIXES = ['=', '+', '-', '@'] as const;
 
 /** Generic message for every failed login (never reveal which field was wrong). */
 export const LOGIN_FAILED_MESSAGE = 'Invalid credentials or captcha';

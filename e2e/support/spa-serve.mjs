@@ -1,4 +1,4 @@
-// Static SPA server for e2e runs: node scripts/spa-serve.mjs <dir> <port> (index.html fallback).
+// Static SPA server for e2e runs: node e2e/support/spa-serve.mjs <dir> <port> (index.html fallback).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';

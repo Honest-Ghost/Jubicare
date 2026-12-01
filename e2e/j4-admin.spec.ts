@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { login, resetDemoData } from './fixtures';
 
 test('J4: admin reviews the programme', async ({ page }) => {
-  await resetDemoData(page);
+  resetDemoData();
   await login(page, 'admin');
   await expect(page).toHaveURL(/\/admin\/dashboard/);
   await expect(page.getByRole('article', { name: 'Appointments' })).toBeVisible();

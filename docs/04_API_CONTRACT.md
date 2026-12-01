@@ -1,8 +1,8 @@
 # 04 — API CONTRACT (`/api/v1`)
 
-**Single source of truth:** Zod schemas in `src/contracts/schemas/*` (naming `<Resource><Action>Schema`, e.g. `AppointmentCreateSchema`, `CaseSubmitSchema`). `pnpm contracts:openapi` generates `docs/handoff/openapi.yaml` from them. This document is the human-readable index; if it and the schemas disagree, fix both in the same change.
+**Single source of truth:** Zod schemas in `src/contracts/schemas/*` (naming `<Resource><Action>Schema`, e.g. `AppointmentCreateSchema`, `CaseSubmitSchema`). `pnpm contracts:openapi` generates `docs/api/openapi.yaml` from them. This document is the human-readable index; if it and the schemas disagree, fix both in the same change.
 
-**Implementations:** (1) prototype → the in-app mock backend (`02 §3`); (2) later → PHP + MySQL. Both must honour exactly what is below.
+**Implementation:** the Laravel + MySQL API in `../Jubicare Backend` honours exactly what is below.
 
 Roles: **A**=ADMIN, **C**=COUNSELLOR, **D**=DOCTOR, **P**=PHARMACIST. "scoped" = filtered by partner + caller's village scope (`03 §0`).
 
@@ -122,7 +122,7 @@ All accept `stateId, districtId, blockId, fromDate, toDate` (the client resolves
 Anything else returns `FORBIDDEN`.
 
 ## 12. Notes for the PHP + MySQL implementer
-- Base the implementation on `docs/handoff/openapi.yaml`; the mock's `services/*` (+ `BUSINESS_RULES.md`) are the behavioural reference.
+- `docs/api/openapi.yaml` is generated from `src/contracts` (`pnpm contracts:openapi`); the backend services and their feature tests are the behavioural reference.
 - **Pagination:** `LIMIT :pageSize OFFSET :offset` + a separate `COUNT(*)` with identical filters. Always ORDER BY a deterministic key (`id` as tiebreaker).
 - **Scope in SQL:** resolve the caller's village id set once per request, then `AND village_id IN (…)` (or a temp join) on every scoped query. Doctors add `AND doctor_id = :me`.
 - **Transactions:** case submit, deliver (+ stock decrement), medicine-request transitions/revert, family registration (family + head patient) each run in one transaction with `SELECT … FOR UPDATE` on the row being transitioned.
@@ -133,7 +133,7 @@ Anything else returns `FORBIDDEN`.
 - **Files:** store outside web root; return `{ id, url }` where `url` is the authenticated `/files/:id` route.
 
 ## 13. Changes made during the prototype build (2026-11-27)
-These are reflected in `src/contracts` and `docs/handoff/openapi.yaml`; see `docs/ASSUMPTIONS.md`.
+These are reflected in `src/contracts` and `docs/api/openapi.yaml`; see `docs/ASSUMPTIONS.md`.
 | Ref | Change |
 |---|---|
 | A-32 | `GET /auth/me` adds `profile: { fullName, contactNo, address, degree, registrationNo, profileImageUrl } \| null` (field roles) for SH-03. |

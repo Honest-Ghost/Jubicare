@@ -1,23 +1,12 @@
-/** Functional interceptors, in order: loading → error mapping → auth/refresh → backend override. */
+/** Functional interceptors, in order: loading → error mapping → auth/refresh. */
 import { HttpErrorResponse, type HttpInterceptorFn } from '@angular/common/http';
-import { inject, InjectionToken } from '@angular/core';
+import { inject } from '@angular/core';
 import { catchError, finalize, switchMap, throwError } from 'rxjs';
 import { toApiError } from '../api/api-error';
 import { AUTH_PUBLIC_PATHS } from '../auth/auth.api';
 import { AuthStore } from '../auth/auth.store';
 import { APP_CONFIG } from '../config/app-config';
 import { LoadingService } from './loading.service';
-
-/**
- * Optional terminal interceptor that answers API calls instead of the network. Provided only by
- * the mock loader in mock builds; the production app never sets it.
- */
-export const API_BACKEND_OVERRIDE = new InjectionToken<HttpInterceptorFn>('API_BACKEND_OVERRIDE');
-
-export const backendOverrideInterceptor: HttpInterceptorFn = (req, next) => {
-  const override = inject(API_BACKEND_OVERRIDE, { optional: true });
-  return override ? override(req, next) : next(req);
-};
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   const loading = inject(LoadingService);
@@ -59,5 +48,4 @@ export const APP_INTERCEPTORS: HttpInterceptorFn[] = [
   loadingInterceptor,
   errorInterceptor,
   authInterceptor,
-  backendOverrideInterceptor,
 ];

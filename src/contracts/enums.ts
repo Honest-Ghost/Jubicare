@@ -1,5 +1,5 @@
 /**
- * Closed value sets shared by the API, the mock backend and the UI.
+ * Closed value sets shared by the API contract and the UI.
  * Each set mirrors a MySQL ENUM in docs/03_DATA_MODEL.md. Zod-free on purpose so the
  * Angular bundle can import it without pulling the validation library.
  */
@@ -13,12 +13,6 @@ export type StaffRole = (typeof FIELD_ROLES)[number];
 /** URL segment used by `/staff/:role` endpoints. */
 export const STAFF_ROLE_SLUGS = ['doctors', 'counsellors', 'pharmacists'] as const;
 export type StaffRoleSlug = (typeof STAFF_ROLE_SLUGS)[number];
-
-export const STAFF_SLUG_TO_ROLE: Readonly<Record<StaffRoleSlug, StaffRole>> = {
-  doctors: 'DOCTOR',
-  counsellors: 'COUNSELLOR',
-  pharmacists: 'PHARMACIST',
-};
 
 export const GENDERS = ['MALE', 'FEMALE', 'OTHER'] as const;
 export type Gender = (typeof GENDERS)[number];
@@ -143,15 +137,3 @@ export const ERROR_CODES = [
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
-/** HTTP status for every error code (04 header). */
-export const ERROR_HTTP_STATUS: Readonly<Record<ErrorCode, number>> = {
-  VALIDATION_ERROR: 422,
-  UNAUTHENTICATED: 401,
-  FORBIDDEN: 403,
-  NOT_FOUND: 404,
-  CONFLICT: 409,
-  INVALID_STATE: 409,
-  CAPTCHA_INVALID: 400,
-  RATE_LIMITED: 429,
-  INTERNAL: 500,
-};

@@ -22,9 +22,7 @@
       "@features/*": ["./src/app/features/*"],
       "@layouts/*": ["./src/app/layouts/*"],
       "@contracts": ["./src/contracts/index.ts"],
-      "@contracts/*": ["./src/contracts/*"],
-      "@mock/*": ["./src/mock-backend/*"],
-      "@env": ["./src/environments/environment.ts"]
+      "@contracts/*": ["./src/contracts/*"]
     }
   },
   "angularCompilerOptions": {

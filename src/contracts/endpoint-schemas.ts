@@ -1,6 +1,6 @@
 /**
  * Request/response schemas per endpoint, keyed exactly like `API_ROUTES`.
- * Used by the mock router (validation) and `scripts/generate-openapi.ts`. Not imported by
+ * Used by `scripts/generate-openapi.ts` (docs/api/openapi.yaml). Not imported by
  * the Angular app, which keeps zod out of the UI bundle.
  */
 import { z } from 'zod';

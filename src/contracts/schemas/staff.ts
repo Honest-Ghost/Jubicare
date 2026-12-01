@@ -5,7 +5,6 @@ import {
   FIELD_ROLES,
   STAFF_ROLE_SLUGS,
   STAFF_STATUSES,
-  type StaffRole,
 } from '../enums';
 import { LIMITS, PATTERNS } from '../constants';
 import {
@@ -104,28 +103,6 @@ export const StaffCreateSchema = z.strictObject({ ...StaffProfileShape, ...Crede
 export type StaffCreate = z.infer<typeof StaffCreateSchema>;
 export const StaffUpdateSchema = z.strictObject(StaffProfileShape).partial();
 export type StaffUpdate = z.infer<typeof StaffUpdateSchema>;
-
-/**
- * Role-specific required fields (AD-06/09/12): doctors need a registration number;
- * pharmacists need at least one block and one village in their access lists.
- * Returns field-level issues; empty array = valid.
- */
-export function staffRoleIssues(
-  role: StaffRole,
-  body: Partial<StaffCreate>,
-): { field: string; message: string }[] {
-  const issues: { field: string; message: string }[] = [];
-  if (role === 'DOCTOR' && !body.registrationNo) {
-    issues.push({ field: 'registrationNo', message: 'Registration No. is required' });
-  }
-  if (role === 'PHARMACIST' && !body.blockAccessIds?.length) {
-    issues.push({ field: 'blockAccessIds', message: 'Select at least one block' });
-  }
-  if (role === 'PHARMACIST' && !body.villageAccessIds?.length) {
-    issues.push({ field: 'villageAccessIds', message: 'Select at least one village' });
-  }
-  return issues;
-}
 
 export const ResetPasswordSchema = z.strictObject({ newPassword: CredentialsShape.password });
 export type ResetPassword = z.infer<typeof ResetPasswordSchema>;

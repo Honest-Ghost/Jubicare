@@ -1,6 +1,6 @@
 # MOBILE BUILD (Android, Capacitor 8)
 
-The Android app is the same Angular build in a WebView (02 §10). Capacitor is configured; an APK is optional for the prototype.
+The Android app is the same Angular build in a WebView (02 §10). A debug APK builds with the command-line Android SDK (no Android Studio needed).
 
 ## Requirements
 - Node ≥ 22, pnpm.
@@ -10,18 +10,18 @@ The Android app is the same Angular build in a WebView (02 §10). Capacitor is c
 ## Build a debug APK
 ```bash
 pnpm i
-pnpm cap:sync                              # production build (real API, mock compiled out) → android/
+pnpm cap:sync                              # production build (environment.prod.ts) → android/
 cd android && ./gradlew assembleDebug      # Windows: gradlew.bat assembleDebug
 # → android/app/build/outputs/apk/debug/app-debug.apk
 ```
-The APK talks to `apiBaseUrl` in `src/environments/environment.prod.ts`, so set it to the hosted HTTPS API **before** `pnpm cap:sync`, and rebuild the APK whenever it changes. `pnpm cap:sync:demo` builds the old self-contained demo (in-app mock backend, synthetic data, no server).
+The APK talks to `apiBaseUrl` in `src/environments/environment.prod.ts`, so set it to the hosted HTTPS API **before** `pnpm cap:sync`, and rebuild the APK whenever it changes.
 
 ## Native behaviours
-| Need | Prototype | Native follow-up |
+| Need | Now | Native follow-up |
 |---|---|---|
 | Camera / gallery | `<input type="file" accept="image/*" capture>` (works in the WebView) | optional `@capacitor/camera` |
 | QR scan | `BarcodeDetector` + camera, manual entry fallback | ML Kit barcode plugin |
-| Bluetooth devices | Production builds use `BleDeviceBridge` (not implemented yet, so Bluetooth stays "not connected" and vitals are typed). Dev/demo builds use `MockDeviceBridge` (simulated readings) | implement `BleDeviceBridge` with a BLE plugin |
+| Bluetooth devices | `BleDeviceBridge` placeholder: Bluetooth stays "not connected" and vitals are typed | implement `BleDeviceBridge` with a BLE plugin |
 | Offline lookup | IndexedDB snapshot via Download Master Data | same |
 | Back button | Angular router history | `@capacitor/app` backButton listener |
 

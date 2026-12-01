@@ -1,8 +1,8 @@
 /**
  * The endpoint catalog: method, path pattern and allowed roles for every endpoint in
  * docs/04_API_CONTRACT.md. This table IS the RBAC matrix (04 §11). Zod-free, so the Angular
- * app can build URLs from it; the mock router and the OpenAPI generator join it with
- * `ENDPOINT_SCHEMAS` (same keys) for validation and documentation.
+ * app can build URLs from it; the OpenAPI generator joins it with `ENDPOINT_SCHEMAS`
+ * (same keys) to document every endpoint.
  */
 import type { Role } from './enums';
 import { API_ROUTES } from './route-table';
@@ -48,9 +48,3 @@ export function apiPath<Id extends ApiRouteId>(
   });
 }
 
-/** True when `role` may call the route (used by the mock router and contract tests). */
-export function canAccess(route: RouteDef, role: Role | null): boolean {
-  if (route.access === 'public') return true;
-  if (role === null) return false;
-  return route.access === 'any' || route.access.includes(role);
-}

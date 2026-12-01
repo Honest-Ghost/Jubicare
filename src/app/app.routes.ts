@@ -1,7 +1,6 @@
 /** Top-level routes: auth shell, admin area, field area (lazy per role), errors (02 §4). */
 import { inject } from '@angular/core';
 import { Router, type Routes, type UrlMatcher } from '@angular/router';
-import { environment } from '../environments/environment';
 import { authGuard, guestGuard, roleGuard, roleMatch } from '@core/auth/guards';
 import { AuthStore } from '@core/auth/auth.store';
 
@@ -136,16 +135,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/errors/error-page.component').then((m) => m.ForbiddenPageComponent),
   },
-  ...(environment.useMockBackend
-    ? [
-        {
-          path: '__demo',
-          title: 'Demo tools · Jubicare',
-          loadComponent: () =>
-            import('./features/demo/demo-tools.component').then((m) => m.DemoToolsComponent),
-        },
-      ]
-    : []),
   {
     path: '**',
     title: 'Not found · Jubicare',

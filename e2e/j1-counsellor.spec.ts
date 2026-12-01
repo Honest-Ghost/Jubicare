@@ -22,7 +22,7 @@ const toast = (page: Page, re: RegExp) =>
 const photo = { name: 'photo.png', mimeType: 'image/png', buffer: PNG_1PX };
 
 test('J1: counsellor completes a field day', async ({ page }) => {
-  await resetDemoData(page);
+  resetDemoData();
   await login(page, 'counsellor1');
   await expect(page.getByText('Pending', { exact: true })).toBeVisible();
   const appointmentsBefore = Number(

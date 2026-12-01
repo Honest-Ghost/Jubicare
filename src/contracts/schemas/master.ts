@@ -1,6 +1,6 @@
 /** Master data contracts (04 §2). */
 import { z } from 'zod';
-import { MASTER_ENTITIES, type MasterEntity } from '../enums';
+import { MASTER_ENTITIES } from '../enums';
 import { OPTIONS_SEARCH_LIMIT } from '../constants';
 import { IdSchema, ListQueryShape, OptionSchema } from './common';
 
@@ -33,17 +33,6 @@ export const MasterListQuerySchema = z.object({
 export type MasterListQuery = z.infer<typeof MasterListQuerySchema>;
 
 const NameField = z.string().trim().min(1, { error: 'Name is required' }).max(255);
-
-/** Create body per entity; parent ids above the direct parent are derived server-side. */
-export const MASTER_CREATE_SCHEMAS = {
-  states: z.strictObject({ name: NameField }),
-  districts: z.strictObject({ stateId: IdSchema, name: NameField }),
-  blocks: z.strictObject({ districtId: IdSchema, name: NameField }),
-  villages: z.strictObject({ blockId: IdSchema, name: NameField }),
-  diseases: z.strictObject({ name: NameField }),
-  symptoms: z.strictObject({ name: NameField }),
-  medicines: z.strictObject({ name: NameField }),
-} as const satisfies Record<MasterEntity, z.ZodObject>;
 
 /** Union accepted by `POST /master/:entity` (the router validates with the entity's own schema). */
 export const MasterCreateSchema = z.strictObject({

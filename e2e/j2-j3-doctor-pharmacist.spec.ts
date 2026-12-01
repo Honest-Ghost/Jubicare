@@ -1,12 +1,12 @@
 /** J2 (doctor treats a case) + J3 (pharmacist delivers it) — 07 §4. Runs serially on one fresh seed. */
 import { expect, test } from '@playwright/test';
 import { login, resetDemoData } from './fixtures';
-import { logout, pick, tileNumber } from './helpers';
+import { counterNumber, logout, pick, tileNumber } from './helpers';
 
 test.describe.configure({ mode: 'serial' });
 
 test('J2 → J3: doctor submits a case, pharmacist delivers it', async ({ page }) => {
-  await resetDemoData(page);
+  resetDemoData();
   await login(page, 'doctor1');
   const pending = await tileNumber(page, 'Pending Patient');
   const attended = await tileNumber(page, 'Attended Cases');
@@ -47,20 +47,22 @@ test('J2 → J3: doctor submits a case, pharmacist delivers it', async ({ page }
   await logout(page);
 
   await login(page, 'pharmacist1');
-  const toDeliver = await tileNumber(page, 'Pending Delivery');
-  const delivered = await tileNumber(page, 'Delivered Medicine');
+  const toDeliver = await counterNumber(page, 'In queue');
+  const delivered = await counterNumber(page, 'Dispensed today');
   await page.goto(`/pharmacist/dispense/${caseId}`);
   await page.getByRole('button', { name: 'Mark as Delivered' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Mark as Delivered' }).click();
   await expect(page.locator('app-status-badge', { hasText: 'Delivered' })).toBeVisible();
   await page.goto('/home');
-  expect(await tileNumber(page, 'Pending Delivery')).toBe(toDeliver - 1);
-  expect(await tileNumber(page, 'Delivered Medicine')).toBe(delivered + 1);
+  expect(await counterNumber(page, 'In queue')).toBe(toDeliver - 1);
+  expect(await counterNumber(page, 'Dispensed today')).toBe(delivered + 1);
 
-  await page.goto('/pharmacist/requests');
-  await page.getByRole('button', { name: 'New Medicine Request' }).click();
-  await pick(page, /Medicine 1/, 'Sachet ORS');
+  await page.goto('/pharmacist/stock?tab=requisition');
+  await pick(page, /Medicine/, 'Sachet ORS');
+  await page.getByRole('combobox', { name: 'Dosage form' }).click();
+  await page.locator('mat-option').first().click();
   await page.getByLabel(/Qty/).first().fill('100');
-  await page.getByRole('button', { name: 'Send Request' }).click();
-  await expect(page.getByText(/Request [A-Z]{3}\d+ sent/)).toBeVisible();
+  await page.getByLabel(/Dosage \(mg\)/).first().fill('500');
+  await page.getByRole('button', { name: 'Submit Requisition' }).click();
+  await expect(page.getByText(/Requisition [A-Z]{3}\d+ submitted/)).toBeVisible();
 });
