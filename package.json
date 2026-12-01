@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "start:e2e": "ng serve --configuration e2e --port 4300",
+    "start:local": "ng serve --configuration local --host localhost",
     "build": "ng build",
     "build:mock": "ng build --configuration production-mock",
     "lint": "eslint \"src/**/*.ts\" \"src/**/*.html\" \"e2e/**/*.ts\" \"scripts/**/*.ts\"",

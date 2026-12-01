@@ -53,8 +53,20 @@ export class ApiClient {
       .pipe(map((e) => ({ items: e.data, meta: e.meta })));
   }
 
-  post<T>(path: string, body: unknown = {}): Observable<T> {
-    return this.http.post<Envelope<T>>(this.url(path), body).pipe(map((e) => e.data));
+  /**
+   * `withCredentials` is only for the auth calls: the refresh token travels in an HttpOnly cookie
+   * scoped to `/api/v1/auth`, which the browser sends cross-origin only when this is set.
+   */
+  post<T>(
+    path: string,
+    body: unknown = {},
+    options: { withCredentials?: boolean } = {},
+  ): Observable<T> {
+    return this.http
+      .post<Envelope<T>>(this.url(path), body, {
+        withCredentials: options.withCredentials ?? false,
+      })
+      .pipe(map((e) => e.data));
   }
 
   put<T>(path: string, body: unknown): Observable<T> {

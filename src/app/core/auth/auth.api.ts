@@ -18,14 +18,15 @@ export class AuthApi {
   captcha(): Observable<CaptchaResponse> {
     return this.api.get(apiPath('authCaptcha'));
   }
+  // Login, refresh and logout set/rotate/clear the HttpOnly refresh cookie → send credentials.
   login(body: LoginRequest): Observable<LoginResponse> {
-    return this.api.post(apiPath('authLogin'), body);
+    return this.api.post(apiPath('authLogin'), body, { withCredentials: true });
   }
   refresh(): Observable<TokenResponse> {
-    return this.api.post(apiPath('authRefresh'));
+    return this.api.post(apiPath('authRefresh'), {}, { withCredentials: true });
   }
   logout(): Observable<null> {
-    return this.api.post(apiPath('authLogout'));
+    return this.api.post(apiPath('authLogout'), {}, { withCredentials: true });
   }
   me(): Observable<MeResponse> {
     return this.api.get(apiPath('authMe'));
