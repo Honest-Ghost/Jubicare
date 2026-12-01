@@ -3,24 +3,25 @@
 The Android app is the same Angular build in a WebView (02 §10). Capacitor is configured; an APK is optional for the prototype.
 
 ## Requirements
-- Node ≥ 22, pnpm, Android Studio (current stable) with Android SDK Platform 36; JDK as bundled with Android Studio.
+- Node ≥ 22, pnpm.
+- JDK 21 (Temurin) and the Android SDK (Platform 36, Build-Tools 36, platform-tools). Android Studio is optional: the command-line tools are enough. Set `JAVA_HOME` and `ANDROID_HOME`.
 - Capacitor 8 defaults (from `@capacitor/android`): `compileSdk 36`, `targetSdk 36`, `minSdk 24`.
 
-## First time
+## Build a debug APK
 ```bash
 pnpm i
-npx cap add android        # creates /android (git-ignored in the prototype)
-pnpm cap:sync              # builds the mock-enabled bundle + copies it into android/
-npx cap open android       # build / run from Android Studio
+pnpm cap:sync                              # production build (real API, mock compiled out) → android/
+cd android && ./gradlew assembleDebug      # Windows: gradlew.bat assembleDebug
+# → android/app/build/outputs/apk/debug/app-debug.apk
 ```
-`pnpm cap:sync` uses the `production-mock` configuration so the APK demos without a server. When the PHP API exists, change it to `ng build` (production: mock compiled out) and set `apiBaseUrl` in `environment.prod.ts` to the HTTPS API URL.
+The APK talks to `apiBaseUrl` in `src/environments/environment.prod.ts`, so set it to the hosted HTTPS API **before** `pnpm cap:sync`, and rebuild the APK whenever it changes. `pnpm cap:sync:demo` builds the old self-contained demo (in-app mock backend, synthetic data, no server).
 
 ## Native behaviours
 | Need | Prototype | Native follow-up |
 |---|---|---|
 | Camera / gallery | `<input type="file" accept="image/*" capture>` (works in the WebView) | optional `@capacitor/camera` |
 | QR scan | `BarcodeDetector` + camera, manual entry fallback | ML Kit barcode plugin |
-| Bluetooth devices | `MockDeviceBridge` (simulated readings) | implement `BleDeviceBridge` with a BLE plugin; select via `environment.deviceBridge = 'ble'` |
+| Bluetooth devices | Production builds use `BleDeviceBridge` (not implemented yet, so Bluetooth stays "not connected" and vitals are typed). Dev/demo builds use `MockDeviceBridge` (simulated readings) | implement `BleDeviceBridge` with a BLE plugin |
 | Offline lookup | IndexedDB snapshot via Download Master Data | same |
 | Back button | Angular router history | `@capacitor/app` backButton listener |
 
