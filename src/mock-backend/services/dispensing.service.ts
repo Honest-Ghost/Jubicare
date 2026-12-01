@@ -10,6 +10,7 @@ import type {
 import type { ListQuery } from '@contracts/schemas/common';
 import type { JubicareDb } from '../db';
 import type { AppointmentRow, MedicineStockRow, PatientRow } from '../db-types';
+import { addDays, isoDateInIst } from '../lib/dates';
 import { must, notFound } from '../lib/errors';
 import { matchesQuery, toStr } from '../lib/text';
 import { inScope, requireStaff, type AuthContext } from './auth-context';
@@ -18,6 +19,9 @@ import { appointmentsInScope, loadClinicalJoins } from './queries';
 import { assertDeliverable } from './rules/case-rules';
 import { applyDelivery } from './rules/stock-rules';
 import { effectiveAge } from './rules/age-rules';
+
+const diagnosisOf = (ids: readonly number[] | undefined, lk: Lookups): string | null =>
+  (ids ?? []).map((d) => lk.diseaseName(d)).join(', ') || null;
 
 const isDispensable = (a: AppointmentRow) =>
   a.deliveryStatus === 'PENDING' || a.deliveryStatus === 'DELIVERED';
@@ -67,6 +71,7 @@ export async function listDispensing(
         appointmentDate: a.appointmentDate,
         doctorName: lk.staffName(a.doctorId),
         lineCount: joins.prescription.get(a.id)?.length ?? 0,
+        diagnosis: diagnosisOf(joins.diseaseIds.get(a.id), lk),
         deliveryStatus: a.deliveryStatus,
         deliveredAt: a.deliveredAt,
       };
@@ -201,4 +206,21 @@ export async function setStock(
     .equals([pharmacist.id, medicineId])
     .first();
   return toStockDto(medicineId, row, await Lookups.load(db));
+}
+
+/** Old-app home counters: deliveries in scope today and over the last 7 days (incl. today). */
+export async function deliveredCounts(
+  db: JubicareDb,
+  auth: AuthContext,
+): Promise<{ today: number; past7Days: number }> {
+  const weekFrom = addDays(auth.today, -6);
+  let today = 0;
+  let past7Days = 0;
+  for (const a of await appointmentsInScope(db, auth)) {
+    if (a.deliveryStatus !== 'DELIVERED' || !a.deliveredAt) continue;
+    const day = isoDateInIst(new Date(a.deliveredAt));
+    if (day >= weekFrom && day <= auth.today) past7Days++;
+    if (day === auth.today) today++;
+  }
+  return { today, past7Days };
 }

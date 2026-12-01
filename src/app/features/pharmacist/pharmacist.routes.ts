@@ -1,5 +1,7 @@
 /** Pharmacist area routes (PH-02…PH-06, A-18). PH-01 home is wired in app.routes. */
-import type { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, type Routes } from '@angular/router';
+import { PATHS } from '@core/config/app-paths';
 
 const deliveries = () =>
   import('./deliveries/delivery-list.component').then((m) => m.DeliveryListComponent);
@@ -22,14 +24,15 @@ export const PHARMACIST_ROUTES: Routes = [
   },
   {
     path: 'stock',
-    data: { title: 'Medicine Stock' },
-    loadComponent: () => import('./stock/stock.component').then((m) => m.StockComponent),
+    data: { title: 'Stock Management' },
+    loadComponent: () =>
+      import('./stock/stock-management.component').then((m) => m.StockManagementComponent),
   },
   {
     path: 'requests',
-    data: { title: 'Medicine Requests' },
-    loadComponent: () =>
-      import('./requests/medicine-requests.component').then((m) => m.MedicineRequestsComponent),
+    pathMatch: 'full',
+    redirectTo: () =>
+      inject(Router).createUrlTree([PATHS.pharmacist.stock], { queryParams: { tab: 'past' } }),
   },
   {
     path: 'delivery-status',

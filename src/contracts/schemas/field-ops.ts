@@ -17,6 +17,7 @@ import {
   IsoDateTimeSchema,
   IsoMonthSchema,
   ListQueryShape,
+  PageMetaSchema,
   decimalInRange,
   intInRange,
 } from './common';
@@ -70,6 +71,9 @@ const ActivityFieldsShape = {
   type: z.enum(ACTIVITY_TYPE_VALUES),
   villageId: IdSchema,
   topic: z.string().trim().min(1, { error: 'Topic is required' }).max(LIMITS.TOPIC_MAX),
+  /** Old-app parity: where the camp was held, and its date (defaults to today server-side). */
+  venue: z.string().trim().max(200).nullable().optional(),
+  activityDate: IsoDateSchema.nullable().optional(),
   totalMale: intInRange(LIMITS.HEADCOUNT, 'Number of male'),
   totalFemale: intInRange(LIMITS.HEADCOUNT, 'Number of female'),
   photoIds: PhotoIdsSchema,
@@ -92,6 +96,7 @@ export const ActivityRowSchema = z.object({
   id: IdSchema,
   type: z.enum(ACTIVITY_TYPE_VALUES),
   topic: z.string(),
+  venue: z.string().nullable(),
   activityDate: IsoDateSchema,
   villageId: IdSchema,
   villageName: z.string(),
@@ -153,3 +158,34 @@ export const PregnantRowSchema = z.object({
   createdAt: IsoDateTimeSchema,
 });
 export type PregnantRow = z.infer<typeof PregnantRowSchema>;
+
+/** "My Attendance" self check-in (old-app parity): one per user per business day. */
+export const CheckInCreateSchema = z
+  .strictObject({
+    photoId: IdSchema,
+    latitude: z.number().min(-90).max(90).nullish(),
+    longitude: z.number().min(-180).max(180).nullish(),
+  })
+  .refine((b) => (b.latitude == null) === (b.longitude == null), {
+    error: 'Latitude and longitude go together',
+    path: ['latitude'],
+  });
+export type CheckInCreate = z.infer<typeof CheckInCreateSchema>;
+
+export const CheckInSchema = z.object({
+  id: IdSchema,
+  date: IsoDateSchema,
+  checkedInAt: IsoDateTimeSchema,
+  photo: FileRefSchema.nullable(),
+  latitude: z.number().nullable(),
+  longitude: z.number().nullable(),
+});
+export type CheckIn = z.infer<typeof CheckInSchema>;
+
+export const CheckInListQuerySchema = z.object(ListQueryShape);
+export const CheckInPageMetaSchema = PageMetaSchema.extend({
+  /** Business "today" (Asia/Kolkata) as the server sees it. */
+  today: IsoDateSchema,
+  checkedInToday: z.boolean(),
+});
+export type CheckInPageMeta = z.infer<typeof CheckInPageMetaSchema>;

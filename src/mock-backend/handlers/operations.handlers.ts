@@ -2,6 +2,7 @@
 import { toId } from '../lib/text';
 import * as activities from '../services/activity.service';
 import * as attendance from '../services/attendance.service';
+import * as checkins from '../services/checkin.service';
 import { dashboardChart } from '../services/dashboard-charts.service';
 import { dashboardSummary } from '../services/dashboard.service';
 import { homeSummary } from '../services/home.service';
@@ -15,6 +16,11 @@ export const operationsHandlers: HandlerMap = {
   attendanceToday: async ({ db, auth }) => json(await attendance.todayLog(db, auth)),
   attendanceUpsert: async ({ db, auth, body }) =>
     json(await attendance.upsertTodayLog(db, auth, body)),
+  checkInList: async ({ db, auth, query }) => {
+    const { rows, meta } = await checkins.listCheckIns(db, auth);
+    return listResult(rows, query, undefined, meta);
+  },
+  checkInCreate: async ({ db, auth, body }) => json(await checkins.checkIn(db, auth, body)),
   activityList: async ({ db, auth, query }) => {
     const csv =
       auth.user.role === 'ADMIN'

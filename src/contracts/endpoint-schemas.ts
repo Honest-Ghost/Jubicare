@@ -29,6 +29,7 @@ export const ENDPOINT_SCHEMAS = {
   authRefresh: { response: data(S.TokenResponseSchema) },
   authLogout: { response: empty },
   authMe: { response: data(S.MeResponseSchema) },
+  authAcceptTerms: { response: data(S.TermsAcceptResultSchema) },
 
   masterOptions: {
     params: S.MasterEntityParamsSchema,
@@ -154,6 +155,11 @@ export const ENDPOINT_SCHEMAS = {
 
   attendanceToday: { response: nullable(S.AttendanceLogSchema) },
   attendanceUpsert: { body: S.AttendanceUpsertSchema, response: data(S.AttendanceLogSchema) },
+  checkInList: {
+    query: S.CheckInListQuerySchema,
+    response: page(S.CheckInSchema, S.CheckInPageMetaSchema),
+  },
+  checkInCreate: { body: S.CheckInCreateSchema, response: data(S.CheckInSchema) },
   activityList: {
     query: S.ActivityListQuerySchema,
     response: page(S.ActivityRowSchema),

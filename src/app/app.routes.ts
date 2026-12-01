@@ -9,9 +9,16 @@ const FIELD_ROLES = ['COUNSELLOR', 'DOCTOR', 'PHARMACIST'] as const;
 
 /** Matches any URL inside a role area the current user may not enter → 403 page (02 §7.1). */
 const otherRoleArea: UrlMatcher = (segments) =>
-  ['admin', 'counsellor', 'doctor', 'pharmacist', 'home', 'profile', 'master-sync'].includes(
-    segments[0]?.path ?? '',
-  )
+  [
+    'admin',
+    'counsellor',
+    'doctor',
+    'pharmacist',
+    'home',
+    'profile',
+    'attendance',
+    'master-sync',
+  ].includes(segments[0]?.path ?? '')
     ? { consumed: segments }
     : null;
 
@@ -84,6 +91,14 @@ export const routes: Routes = [
         data: { title: 'My Profile' },
         loadComponent: () =>
           import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+      },
+      {
+        path: 'attendance',
+        data: { title: 'My Attendance' },
+        loadComponent: () =>
+          import('./features/attendance/my-attendance.component').then(
+            (m) => m.MyAttendanceComponent,
+          ),
       },
       {
         path: 'master-sync',

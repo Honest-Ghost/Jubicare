@@ -2,22 +2,9 @@
  * The endpoint table: method, path pattern and allowed roles for every endpoint in
  * docs/04_API_CONTRACT.md. This table IS the RBAC matrix (04 §11).
  */
-import type { HttpMethod, RouteAccess, RouteDef } from './routes';
-
-const A = ['ADMIN'] as const;
-const C = ['COUNSELLOR'] as const;
-const D = ['DOCTOR'] as const;
-const P = ['PHARMACIST'] as const;
-const ALL = ['ADMIN', 'COUNSELLOR', 'DOCTOR', 'PHARMACIST'] as const;
-
-/** Keeps the literal path type so `apiPath()` can type-check its params. */
-const r = <P extends string>(
-  method: HttpMethod,
-  path: P,
-  access: RouteAccess,
-  tag: string,
-  summary: string,
-) => ({ method, path, access, tag, summary }) as const satisfies RouteDef;
+import { A, ALL, C, D, FIELD, P, r } from './route-def';
+import { FIELD_OPERATIONS } from './route-table-field-ops';
+import type { RouteDef } from './routes';
 
 const IDENTITY_AND_PEOPLE = {
   // §1 Auth
@@ -38,6 +25,13 @@ const IDENTITY_AND_PEOPLE = {
   ),
   authLogout: r('POST', '/auth/logout', 'any', 'Auth', 'Revoke the refresh token'),
   authMe: r('GET', '/auth/me', 'any', 'Auth', 'Current user, partner branding, sponsors and scope'),
+  authAcceptTerms: r(
+    'POST',
+    '/auth/terms',
+    'any',
+    'Auth',
+    'Record Terms and Conditions acceptance (first sign-in)',
+  ),
   // §2 Master data
   masterOptions: r(
     'GET',
@@ -200,63 +194,11 @@ const CARE_AND_OPERATIONS = {
     'Medicine requests',
     'Revert one step',
   ),
-  // §7 Field operations
-  attendanceToday: r('GET', '/attendance/today', C, 'Field ops', "Today's attendance log or null"),
-  attendanceUpsert: r(
-    'PUT',
-    '/attendance/today',
-    C,
-    'Field ops',
-    "Create or update today's attendance",
-  ),
-  activityList: r('GET', '/activities', ['ADMIN', 'COUNSELLOR'], 'Field ops', 'List activities'),
-  activityCreate: r(
-    'POST',
-    '/activities',
-    C,
-    'Field ops',
-    'Create an activity (draft or submitted)',
-  ),
-  activityDetail: r(
-    'GET',
-    '/activities/:id',
-    ['ADMIN', 'COUNSELLOR'],
-    'Field ops',
-    'Activity detail (to edit a draft)',
-  ),
-  activityUpdate: r('PATCH', '/activities/:id', C, 'Field ops', 'Update own draft activity'),
-  deviceReportLatest: r(
-    'GET',
-    '/device-reports/latest',
-    C,
-    'Field ops',
-    'Latest device report or null',
-  ),
-  deviceReportUpsert: r(
-    'PUT',
-    '/device-reports/today',
-    C,
-    'Field ops',
-    "Create or update today's device report",
-  ),
-  deviceReportMonthly: r(
-    'GET',
-    '/device-reports/monthly',
-    C,
-    'Field ops',
-    'Device reports of a month + summary',
-  ),
-  pregnantList: r('GET', '/pregnant-women', A, 'Field ops', 'Pregnant women list (csv)'),
+  ...FIELD_OPERATIONS,
   // §8–9 Dashboard & home
   dashboardSummary: r('GET', '/dashboard/summary', A, 'Dashboard', 'KPI tiles and today snapshot'),
   dashboardChart: r('GET', '/dashboard/charts/:key', A, 'Dashboard', 'Chart data by key'),
-  homeSummary: r(
-    'GET',
-    '/home/summary',
-    ['COUNSELLOR', 'DOCTOR', 'PHARMACIST'],
-    'Home',
-    'Field-role home tiles',
-  ),
+  homeSummary: r('GET', '/home/summary', FIELD, 'Home', 'Field-role home tiles'),
   // §10 Uploads
   uploadCreate: r('POST', '/uploads', 'any', 'Uploads', 'Upload an image (multipart)'),
   fileGet: r('GET', '/files/:id', 'any', 'Uploads', 'Stream an uploaded file'),

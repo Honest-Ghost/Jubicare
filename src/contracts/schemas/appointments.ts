@@ -6,6 +6,7 @@ import {
   DELIVERY_STATUSES,
   FEE_TYPES,
   GENDERS,
+  TRIMESTERS,
 } from '../enums';
 import { LIMITS } from '../constants';
 import {
@@ -22,7 +23,7 @@ import {
   VitalsSchema,
   intInRange,
 } from './common';
-import { CodePartSchema } from './patients';
+import { AdvanceDetailsShape, CodePartSchema } from './patients';
 
 export const NewPatientInputSchema = z
   .strictObject({
@@ -35,6 +36,8 @@ export const NewPatientInputSchema = z
     memberNo: z.number().int().min(1).max(LIMITS.TOTAL_MEMBERS.max).nullable().optional(),
     blockId: IdSchema,
     villageId: IdSchema,
+    /** Optional "Advance details" (old-app parity), same rules as the family head. */
+    ...AdvanceDetailsShape,
   })
   .refine(hasAgeOrDob, AGE_OR_DOB_ISSUE)
   .refine((p) => Boolean(p.contactNo) || Boolean(p.codePart1 && p.codePart2 && p.memberNo), {
@@ -44,6 +47,13 @@ export const NewPatientInputSchema = z
 export type NewPatientInput = z.input<typeof NewPatientInputSchema>;
 
 export const ExistingPatientInputSchema = z.strictObject({ existingPatientId: IdSchema });
+
+/** "Is patient pregnant?" (old-app parity): opens/refreshes the maternal-health record. */
+export const PregnancyInputSchema = z.strictObject({
+  trimester: z.enum(TRIMESTERS, { error: 'Select the trimester' }),
+  lmpDate: IsoDateSchema.nullable().optional(),
+});
+export type PregnancyInput = z.infer<typeof PregnancyInputSchema>;
 
 export const AppointmentCreateSchema = z
   .strictObject({
@@ -58,6 +68,7 @@ export const AppointmentCreateSchema = z
     doctorId: IdSchema.nullable().optional(),
     previousPrescriptionId: IdSchema.nullable().optional(),
     patientRemarks: z.string().trim().max(LIMITS.TEXT_MAX).nullable().optional(),
+    pregnancy: PregnancyInputSchema.nullable().optional(),
   })
   .refine((a) => a.feeType !== 'PAID' || a.paidAmount != null, {
     error: 'Paid amount is required when fees are paid',

@@ -1,5 +1,10 @@
 /** Field operations, medicine supply and mock-only rows (03 §1). */
-import type { ActivityStatus, DeviceStatus, MedicineRequestStatus } from '@contracts/enums';
+import type {
+  ActivityStatus,
+  DeviceStatus,
+  DosageForm,
+  MedicineRequestStatus,
+} from '@contracts/enums';
 
 export interface ActivityRow {
   id: number;
@@ -7,6 +12,8 @@ export interface ActivityRow {
   createdBy: number;
   type: string;
   topic: string;
+  /** Old-app parity; absent on seed rows. */
+  venue?: string | null;
   activityDate: string;
   villageId: number;
   districtId: number;
@@ -70,8 +77,24 @@ export interface MedicineRequestRow {
 export interface MedicineRequestItemRow {
   id: number;
   requestId: number;
-  medicineId: number;
+  /** null when the pharmacist typed a medicine that is not in the master list. */
+  medicineId: number | null;
+  customMedicineName?: string | null;
   quantity: number;
+  dosageForm?: DosageForm | null;
+  dosageMg?: number | null;
+}
+
+/** "My Attendance" self check-in: one row per user per business day. */
+export interface StaffCheckinRow {
+  id: number;
+  partnerId: number;
+  userId: number;
+  checkDate: string;
+  checkedInAt: string;
+  photoAttachmentId: number | null;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface MedicineRequestHistoryRow {

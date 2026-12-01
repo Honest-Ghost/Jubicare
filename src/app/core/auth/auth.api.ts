@@ -7,6 +7,7 @@ import {
   type LoginRequest,
   type LoginResponse,
   type MeResponse,
+  type TermsAcceptResult,
   type TokenResponse,
 } from '@contracts';
 import { ApiClient } from '../api/api-client';
@@ -30,6 +31,9 @@ export class AuthApi {
   }
   me(): Observable<MeResponse> {
     return this.api.get(apiPath('authMe'));
+  }
+  acceptTerms(): Observable<TermsAcceptResult> {
+    return this.api.post(apiPath('authAcceptTerms'), {});
   }
 }
 

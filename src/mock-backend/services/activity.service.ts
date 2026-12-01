@@ -21,6 +21,7 @@ async function toDtos(db: JubicareDb, rows: ActivityRow[]): Promise<ActivityDto[
       id: toStr(a.id),
       type: a.type as ActivityType,
       topic: a.topic,
+      venue: a.venue ?? null,
       activityDate: a.activityDate,
       villageId: toStr(a.villageId),
       villageName: lk.villageName(a.villageId),
@@ -93,7 +94,8 @@ export async function createActivity(
     createdBy: staff.id,
     type: body.type,
     topic: body.topic,
-    activityDate: auth.today,
+    venue: body.venue?.trim() || null,
+    activityDate: body.activityDate ?? auth.today,
     ...(await villageGeo(db, auth, body.villageId)),
     totalMale: body.totalMale,
     totalFemale: body.totalFemale,
@@ -118,6 +120,8 @@ export async function updateActivity(
   const { photoIds, villageId, ...rest } = body;
   await db.activities.update(id, {
     ...rest,
+    venue: rest.venue === undefined ? row.venue : rest.venue?.trim() || null,
+    activityDate: rest.activityDate ?? row.activityDate,
     ...(villageId ? await villageGeo(db, auth, villageId) : {}),
   });
   if (photoIds) {

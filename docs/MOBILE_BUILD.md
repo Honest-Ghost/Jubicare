@@ -26,3 +26,16 @@ npx cap open android       # build / run from Android Studio
 
 ## API from the app
 Capacitor serves the app from `https://localhost`; add it (and `capacitor://localhost` for iOS) to the API's CORS allow-list. The refresh cookie must be `Secure; SameSite=Strict` on the API domain — or switch the mobile build to a token-in-secure-storage strategy (decision for the PHP phase).
+
+## Camera and location permissions (My Attendance check-in)
+
+The check-in takes a selfie through `<input type="file" accept="image/*" capture="user">`. It also tags the GPS position with the standard Geolocation API (`src/app/core/device/geolocation.ts`). Both work inside the Capacitor Android WebView once the generated `android/app/src/main/AndroidManifest.xml` declares:
+
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+```
+
+Capacitor's bridge shows Android's runtime prompt the first time. If the person denies location, the check-in still saves without a GPS tag, and the screen explains how to turn it on.

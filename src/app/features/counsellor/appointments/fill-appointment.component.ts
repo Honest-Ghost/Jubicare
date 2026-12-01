@@ -37,12 +37,16 @@ import {
   hasContactOrCode,
   prefillPatient,
   toAppointmentRequest,
+  syncPregnancyValidators,
   unlockIdentity,
 } from './appointment.form';
+import { AdvanceDetailsFieldsComponent } from '../ui/advance-details-fields.component';
 
 const FIELD_MAP: Record<string, string> = {
   'patient.contactNo': 'identity.contactNo',
   'patient.name': 'identity.name',
+  'pregnancy.trimester': 'pregnancy.trimester',
+  pregnancy: 'pregnancy.isPregnant',
   paidAmount: 'paidAmount',
   doctorId: 'doctorId',
 };
@@ -58,6 +62,7 @@ const FIELD_MAP: Record<string, string> = {
     FormActionsComponent,
     AppointmentIdentityComponent,
     AppointmentOtherFieldsComponent,
+    AdvanceDetailsFieldsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fill-appointment.component.html',
@@ -92,6 +97,14 @@ export class FillAppointmentComponent implements OnInit {
       );
       paidAmount.updateValueAndValidity();
     });
+    const { isPregnant } = this.form.controls.pregnancy.controls;
+    isPregnant.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => syncPregnancyValidators(this.form));
+    // Only a female patient can be marked pregnant: untick when the gender changes away.
+    this.form.controls.identity.controls.gender.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((g) => g !== 'FEMALE' && isPregnant.value && isPregnant.setValue(false));
     const id = this.patientId();
     if (id)
       this.patients
@@ -131,6 +144,7 @@ export class FillAppointmentComponent implements OnInit {
     this.contactOrCodeMissing.set(missing);
     if (this.form.invalid || missing) {
       if (this.form.controls.vitals.invalid) this.testOpen.set(true);
+      if (this.form.controls.advance.invalid) this.advanceOpen.set(true);
       return revealErrors(this.form, this.host.nativeElement);
     }
     if (!this.isOnline() || this.isBusy()) return;

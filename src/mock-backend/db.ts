@@ -84,10 +84,13 @@ export class JubicareDb extends Dexie {
   accessTokens!: Table<R.AccessTokenRow, string>;
   loginAttempts!: EntityTable<R.LoginAttemptRow, 'id'>;
   meta!: Table<R.MetaRow, string>;
+  staffCheckins!: EntityTable<R.StaffCheckinRow, 'id'>;
 
   constructor(name = MOCK_DB_NAME) {
     super(name);
     this.version(1).stores(SCHEMA_V1);
+    // v2 — old-app parity: self check-ins (runtime data, not part of the seed/handoff export).
+    this.version(2).stores({ staffCheckins: '++id, &[userId+checkDate], userId' });
   }
 }
 

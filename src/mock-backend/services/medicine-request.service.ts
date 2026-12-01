@@ -8,7 +8,7 @@ import type {
   MedicineRequestRow as RequestDto,
 } from '@contracts/schemas/supply';
 import type { JubicareDb } from '../db';
-import type { MedicineRequestRow } from '../db-types';
+import type { MedicineRequestItemRow, MedicineRequestRow } from '../db-types';
 import { must, notFound } from '../lib/errors';
 import { matchesQuery, toId, toStr } from '../lib/text';
 import { requireStaff, type AuthContext } from './auth-context';
@@ -96,9 +96,12 @@ export async function requestDetail(
     dispatchedAt: row.dispatchedAt,
     deliveredAt: row.deliveredAt,
     items: items.map((i) => ({
-      medicineId: toStr(i.medicineId),
-      medicineName: lk.medicineName(i.medicineId),
+      medicineId: i.medicineId === null ? null : toStr(i.medicineId),
+      medicineName:
+        i.medicineId === null ? (i.customMedicineName ?? '') : lk.medicineName(i.medicineId),
       quantity: i.quantity,
+      dosageForm: i.dosageForm ?? null,
+      dosageMg: i.dosageMg ?? null,
     })),
     history: history.map((h) => ({
       fromStatus: h.fromStatus,
@@ -106,6 +109,20 @@ export async function requestDetail(
       changedByName: names.get(h.changedBy) ?? 'Admin',
       changedAt: h.changedAt,
     })),
+  };
+}
+
+function toItemRow(
+  requestId: number,
+  i: MedicineRequestCreate['items'][number],
+): Omit<MedicineRequestItemRow, 'id'> {
+  return {
+    requestId,
+    medicineId: i.medicineId ? toId(i.medicineId) : null,
+    customMedicineName: i.medicineId ? null : (i.medicineName ?? '').trim(),
+    quantity: i.quantity,
+    dosageForm: i.dosageForm,
+    dosageMg: i.dosageMg,
   };
 }
 
@@ -132,13 +149,7 @@ export async function createRequest(
       deliveredAt: null,
     });
     await db.medicineRequests.update(newId, { code: medicineRequestCode(district.name, newId) });
-    await db.medicineRequestItems.bulkAdd(
-      body.items.map((i) => ({
-        requestId: newId,
-        medicineId: toId(i.medicineId),
-        quantity: i.quantity,
-      })),
-    );
+    await db.medicineRequestItems.bulkAdd(body.items.map((i) => toItemRow(newId, i)));
     await db.medicineRequestHistory.add({
       requestId: newId,
       fromStatus: null,

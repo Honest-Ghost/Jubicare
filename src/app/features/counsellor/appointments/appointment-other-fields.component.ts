@@ -88,6 +88,22 @@ import type { AppointmentForm } from './appointment.form';
             f.controls.paidAmount.errors | formError: 'Paid amount'
           }}</mat-error></mat-form-field
         >
+        <div
+          class="mb-4 grid grid-cols-4 gap-2 self-end sm:col-span-1"
+          role="group"
+          aria-label="Quick fee amounts"
+        >
+          @for (amt of quickFees; track amt) {
+            <button
+              type="button"
+              class="fee-chip"
+              [attr.aria-pressed]="f.controls.paidAmount.value === amt"
+              (click)="setFee(amt)"
+            >
+              ₹{{ amt }}
+            </button>
+          }
+        </div>
       }
       <mat-form-field appearance="outline" class="sm:col-span-2"
         ><mat-label>Doctor Assignment</mat-label>
@@ -122,8 +138,37 @@ import type { AppointmentForm } from './appointment.form';
       </mat-form-field>
     </div>
   `,
+  styles: `
+    .fee-chip {
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      background: var(--surface-0);
+      color: var(--text-900);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .fee-chip[aria-pressed='true'] {
+      border-color: var(--brand-600);
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+    .fee-chip:focus-visible {
+      outline: 2px solid var(--brand-600);
+      outline-offset: 2px;
+    }
+  `,
 })
 export class AppointmentOtherFieldsComponent {
   readonly form = input.required<AppointmentForm>();
+  /** Old-app quick picks for the consultation fee. */
+  protected readonly quickFees = [200, 300, 500, 1000] as const;
+  protected setFee(amount: number): void {
+    const c = this.form().controls.paidAmount;
+    c.setValue(amount);
+    c.markAsDirty();
+    c.markAsTouched();
+  }
   readonly doctors = input<readonly DoctorOption[]>([]);
 }

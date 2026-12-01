@@ -97,6 +97,23 @@ export const MASTER_ENTITIES = [
 ] as const;
 export type MasterEntity = (typeof MASTER_ENTITIES)[number];
 
+/** Requisition dosage forms (old-app parity). */
+export const DOSAGE_FORMS = [
+  'TAB',
+  'CAP',
+  'SYRUP',
+  'SUSPENSION',
+  'INJECTION',
+  'DROPS',
+  'OINTMENT',
+  'CREAM',
+  'GEL',
+  'SACHET',
+  'INHALER',
+  'OTHER',
+] as const;
+export type DosageForm = (typeof DOSAGE_FORMS)[number];
+
 export const ATTENDANCE_STATES = ['PENDING', 'DONE'] as const;
 export type AttendanceState = (typeof ATTENDANCE_STATES)[number];
 

@@ -43,6 +43,8 @@ export class PhotoCaptureComponent {
   readonly label = input('Take Photo');
   readonly max = input<number>(LIMITS.MAX_PHOTOS);
   readonly required = input(true);
+  /** Which camera the phone opens: `environment` (back) or `user` (front, for selfies). */
+  readonly capture = input<'environment' | 'user'>('environment');
   protected readonly previews = signal<Preview[]>([]);
   protected readonly isUploading = signal(false);
   protected readonly uploadError = signal<string | null>(null);

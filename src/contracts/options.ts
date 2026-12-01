@@ -12,6 +12,7 @@ import type {
   DeliveryStatus,
   DeviceKey,
   DeviceStatus,
+  DosageForm,
   FeeType,
   Gender,
   MedicineRequestStatus,
@@ -131,10 +132,25 @@ export const DEVICE_STATUS_LABELS: Readonly<Record<DeviceStatus, string>> = {
   PURCHASE_REQUESTED: 'Purchase Requested',
 };
 export const DEVICE_LABELS: Readonly<Record<DeviceKey, string>> = {
-  bpMachine: 'BP Machine',
-  sugarMachine: 'Sugar Machine',
-  hemoglobinMachine: 'Hemoglobin Machine',
-  weightMachine: 'Weight Measurement Machine',
+  bpMachine: 'Sphygmomanometer (BP)',
+  sugarMachine: 'Glucometer (Sugar)',
+  hemoglobinMachine: 'Haemoglobinometer',
+  weightMachine: 'Weighing Machine',
+};
+/** Requisition dosage forms (old-app parity). */
+export const DOSAGE_FORM_LABELS: Readonly<Record<DosageForm, string>> = {
+  TAB: 'Tab',
+  CAP: 'Cap',
+  SYRUP: 'Syrup',
+  SUSPENSION: 'Suspension',
+  INJECTION: 'Injection',
+  DROPS: 'Drops',
+  OINTMENT: 'Ointment',
+  CREAM: 'Cream',
+  GEL: 'Gel',
+  SACHET: 'Sachet',
+  INHALER: 'Inhaler',
+  OTHER: 'Other',
 };
 export const TRIMESTER_LABELS: Readonly<Record<Trimester, string>> = {
   FIRST: 'First',

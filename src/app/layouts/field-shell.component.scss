@@ -92,7 +92,7 @@
 .tab-ico {
   display: grid;
   place-items: center;
-  width: 56px;
+  width: min(56px, 100%);
   height: 30px;
   border-radius: 999px;
   transition: background-color var(--motion-fast) var(--ease);
@@ -113,5 +113,13 @@
   }
   .tab-label {
     font-weight: 700;
+  }
+}
+
+// Sticky form action bars (app-form-actions) sit above the fixed tab bar when it shows.
+.has-tabs {
+  --tabbar-h: calc(62px + env(safe-area-inset-bottom));
+  @media (min-width: 1024px) {
+    --tabbar-h: 0px;
   }
 }

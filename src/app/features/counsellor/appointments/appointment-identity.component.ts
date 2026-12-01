@@ -4,8 +4,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
-import { GENDER_LABELS, toOptions, type PatientCandidate } from '@contracts';
+import { MatSelectModule } from '@angular/material/select';
+import { GENDER_LABELS, TRIMESTER_LABELS, toOptions, type PatientCandidate } from '@contracts';
 import { AgeOrDobComponent } from '@shared/forms/age-or-dob.component';
 import { CascadingLocationSelectComponent } from '@shared/forms/cascading-location-select.component';
 import { FormErrorPipe } from '@shared/forms/form-error.pipe';
@@ -19,6 +21,8 @@ import type { AppointmentForm } from './appointment.form';
     MatFormFieldModule,
     MatInputModule,
     MatRadioModule,
+    MatCheckboxModule,
+    MatSelectModule,
     MatButtonModule,
     FormErrorPipe,
     AgeOrDobComponent,
@@ -55,6 +59,25 @@ import type { AppointmentForm } from './appointment.form';
           <p class="text-xs text-danger" role="alert">Gender is required</p>
         }
       </fieldset>
+      @if (id.getRawValue().gender === 'FEMALE') {
+        @let preg = form().controls.pregnancy;
+        <div class="grid gap-x-3 sm:col-span-2 sm:grid-cols-2" [formGroup]="preg">
+          <mat-checkbox formControlName="isPregnant" class="mb-3 self-center"
+            >Is Patient Pregnant?</mat-checkbox
+          >
+          @if (preg.controls.isPregnant.value) {
+            <mat-form-field appearance="outline">
+              <mat-label>Trimester</mat-label>
+              <mat-select formControlName="trimester" required>
+                @for (t of trimesters; track t.value) {
+                  <mat-option [value]="t.value">{{ t.label }}</mat-option>
+                }
+              </mat-select>
+              <mat-error>{{ preg.controls.trimester.errors | formError: 'Trimester' }}</mat-error>
+            </mat-form-field>
+          }
+        </div>
+      }
       <div class="sm:col-span-2"><app-age-or-dob [group]="id.controls.age" /></div>
       <p class="text-sm text-ink-600 sm:col-span-2">
         Please fill either contact number or unique code.
@@ -122,6 +145,7 @@ import type { AppointmentForm } from './appointment.form';
 })
 export class AppointmentIdentityComponent {
   protected readonly genders = toOptions(GENDER_LABELS);
+  protected readonly trimesters = toOptions(TRIMESTER_LABELS);
   readonly form = input.required<AppointmentForm>();
   readonly lockedName = input<string | null>(null);
   readonly candidates = input<readonly PatientCandidate[]>([]);

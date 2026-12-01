@@ -1,41 +1,50 @@
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-4">
-  <p class="text-center text-sm text-ink-600">All fields are mandatory with star (*)</p>
-  <app-section-panel title="Basic Details">
-    <app-appointment-identity
-      [form]="form"
-      [lockedName]="existing()?.name ?? null"
-      [candidates]="candidates()"
-      [contactOrCodeMissing]="contactOrCodeMissing()"
-      (lookupContact)="lookupByContact()"
-      (lookupCode)="lookupByCode()"
-      (pick)="usePatient($event)"
-      (unlock)="unlock()"
-    />
-  </app-section-panel>
-  <app-section-panel
-    title="Advance Details"
-    [collapsible]="true"
-    [open]="advanceOpen()"
-    (openChange)="advanceOpen.set($event)"
-  >
-    <app-searchable-select
-      [control]="form.controls.symptomIds"
-      label="Symptoms of the Patient"
-      [options]="symptoms()"
-      [multiple]="true"
-    />
-  </app-section-panel>
-  <app-section-panel
-    title="For Test Click Here"
-    [collapsible]="true"
-    [open]="testOpen()"
-    (openChange)="testOpen.set($event)"
-  >
-    <app-vitals-fields [group]="form.controls.vitals" />
-  </app-section-panel>
-  <app-section-panel title="Other">
-    <app-appointment-other-fields [form]="form" [doctors]="doctors()" />
-  </app-section-panel>
+  <p class="text-center text-sm text-ink-600">Fields marked with a star (*) are mandatory</p>
+  <div class="grid gap-4 lg:grid-cols-2 lg:items-start">
+    <div class="grid gap-4">
+      <app-section-panel title="Basic Details">
+        <app-appointment-identity
+          [form]="form"
+          [lockedName]="existing()?.name ?? null"
+          [candidates]="candidates()"
+          [contactOrCodeMissing]="contactOrCodeMissing()"
+          (lookupContact)="lookupByContact()"
+          (lookupCode)="lookupByCode()"
+          (pick)="usePatient($event)"
+          (unlock)="unlock()"
+        />
+      </app-section-panel>
+      <app-section-panel
+        title="Advance Details"
+        [collapsible]="true"
+        [open]="advanceOpen()"
+        (openChange)="advanceOpen.set($event)"
+      >
+        <app-advance-details-fields [group]="form.controls.advance" />
+      </app-section-panel>
+    </div>
+    <div class="grid gap-4">
+      <app-section-panel
+        title="Vitals"
+        [collapsible]="true"
+        [open]="testOpen()"
+        (openChange)="testOpen.set($event)"
+      >
+        <app-vitals-fields [group]="form.controls.vitals" />
+      </app-section-panel>
+      <app-section-panel title="Symptoms of the Patient">
+        <app-searchable-select
+          [control]="form.controls.symptomIds"
+          label="Symptoms"
+          [options]="symptoms()"
+          [multiple]="true"
+        />
+      </app-section-panel>
+      <app-section-panel title="Assignment & Prescription">
+        <app-appointment-other-fields [form]="form" [doctors]="doctors()" />
+      </app-section-panel>
+    </div>
+  </div>
   <app-form-actions>
     <button mat-flat-button type="submit" [disabled]="isBusy()">
       {{ isBusy() ? 'Submitting…' : 'Submit' }}

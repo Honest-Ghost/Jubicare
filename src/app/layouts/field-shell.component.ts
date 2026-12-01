@@ -3,7 +3,15 @@
  * route data, drawer with avatar + role, offline banner, Technology Partner credit.
  */
 import { Location } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -32,6 +40,7 @@ import { FIELD_NAV, FIELD_TABS } from './field-nav';
 import { ShellActions } from './shell-actions.service';
 import { FORM_FIELD_DEFAULTS } from '@shared/forms/form-field-defaults';
 import { BrandLogoComponent } from './brand-logos.component';
+import { TermsDialogComponent } from '../features/auth/terms/terms-dialog.component';
 
 interface ShellData {
   readonly title: string;
@@ -111,7 +120,24 @@ export class FieldShellComponent {
       .slice(0, 2),
   );
 
+  private readonly dialog = inject(MatDialog);
+  private termsRef: MatDialogRef<TermsDialogComponent> | null = null;
+
   constructor() {
+    // Terms and Conditions gate: until the user agrees, the app stays behind a modal.
+    effect(() => {
+      const user = this.auth.user();
+      if (user && user.termsAcceptedAt === null && !this.termsRef) {
+        this.termsRef = this.dialog.open(TermsDialogComponent, {
+          disableClose: true,
+          width: '560px',
+          maxWidth: '94vw',
+          autoFocus: 'dialog',
+          ariaLabel: 'Terms and Conditions',
+        });
+        this.termsRef.afterClosed().subscribe(() => (this.termsRef = null));
+      }
+    });
     this.router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),

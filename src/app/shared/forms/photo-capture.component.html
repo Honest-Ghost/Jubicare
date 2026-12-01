@@ -38,11 +38,11 @@
           #file
           type="file"
           accept="image/*"
-          capture="environment"
+          [attr.capture]="capture()"
           class="sr-only"
           [disabled]="isUploading()"
           (change)="onFiles(file)"
-          multiple
+          [multiple]="max() > 1"
           [attr.aria-label]="label()"
         />
       </label>

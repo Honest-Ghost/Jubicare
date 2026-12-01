@@ -1,0 +1,134 @@
+<div class="mx-auto grid w-full max-w-3xl grid-cols-[minmax(0,1fr)] gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="flex items-center gap-2 text-lg font-semibold text-ink-900">
+      <span class="h-2.5 w-2.5 rounded-full bg-brand-600" aria-hidden="true"></span>
+      My Attendance
+    </h2>
+    @if (isOpen()) {
+      <button mat-stroked-button type="button" class="min-h-11" (click)="close()">
+        <svg [lucideIcon]="i.close" [size]="16" class="mr-1 inline"></svg>Close
+      </button>
+    } @else if (checkedInToday() === false) {
+      <button mat-stroked-button type="button" class="min-h-11" (click)="open()">
+        <svg [lucideIcon]="i.checkIn" [size]="16" class="mr-1 inline"></svg>Mark Check-In
+      </button>
+    } @else if (checkedInToday()) {
+      <span
+        class="rounded-full bg-green-50 px-3 py-1.5 text-sm font-semibold text-green-700"
+        role="status"
+        >Checked in today</span
+      >
+    }
+  </div>
+
+  @if (isOpen()) {
+    <form class="card grid gap-4 p-4" (ngSubmit)="submit()" novalidate>
+      <h3 class="flex items-center gap-2 font-semibold text-ink-900">
+        <span class="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true"></span>Check-in
+      </h3>
+      <dl class="grid gap-3 sm:grid-cols-3">
+        <div class="locked">
+          <dt>Date</dt>
+          <dd><svg [lucideIcon]="i.date" [size]="16"></svg>{{ todayLabel() }}</dd>
+        </div>
+        <div class="locked">
+          <dt>Check-in time</dt>
+          <dd><svg [lucideIcon]="i.time" [size]="16"></svg>{{ timeLabel() }}</dd>
+        </div>
+        <div class="locked">
+          <dt>Location</dt>
+          <dd><svg [lucideIcon]="i.pin" [size]="16"></svg>{{ areaLabel() }}</dd>
+        </div>
+      </dl>
+      <app-photo-capture
+        [control]="photo"
+        kind="ATTENDANCE_PHOTO"
+        label="Selfie"
+        capture="user"
+        [max]="1"
+      />
+      <div class="grid gap-1 text-sm" aria-live="polite">
+        @switch (geoState()) {
+          @case ('locating') {
+            <p class="text-ink-600">Getting your location…</p>
+          }
+          @case ('ok') {
+            <p class="text-green-700">
+              Location tagged ({{ fix()?.latitude }}, {{ fix()?.longitude }}, ±{{
+                fix()?.accuracyM
+              }}
+              m)
+            </p>
+          }
+          @case ('denied') {
+            <p class="text-amber-700">
+              Location permission is off. You can still check in; turn it on in phone settings to
+              tag your location.
+            </p>
+          }
+          @case ('unavailable') {
+            <p class="text-amber-700">Couldn't get a location fix. You can still check in.</p>
+          }
+          @case ('unsupported') {
+            <p class="text-ink-600">This device can't share its location.</p>
+          }
+        }
+        @if (geoState() !== 'locating' && geoState() !== 'ok') {
+          <button mat-button type="button" class="min-h-11 justify-self-start" (click)="locate()">
+            <svg [lucideIcon]="i.pin" [size]="16" class="mr-1 inline"></svg>Try location again
+          </button>
+        }
+      </div>
+      <button mat-flat-button type="submit" class="min-h-11" [disabled]="isSaving()">
+        <svg [lucideIcon]="i.checkIn" [size]="16" class="mr-1 inline"></svg>
+        {{ isSaving() ? 'Checking in…' : 'Check In' }}
+      </button>
+    </form>
+  }
+
+  @if (isCounsellor()) {
+    <a
+      [routerLink]="campLogLink"
+      class="card flex min-h-[64px] items-center gap-3 px-4 py-3 no-underline active:bg-brand-50"
+    >
+      <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-600"
+        ><svg [lucideIcon]="i.log" [size]="20"></svg
+      ></span>
+      <span class="min-w-0 flex-1">
+        <span class="block font-semibold text-ink-900">Daily camp log</span>
+        <span class="block text-sm text-ink-600">MMU km, total collection and staff present</span>
+      </span>
+    </a>
+  }
+
+  <app-search-list
+    [list]="list"
+    label="Check-in history"
+    [trackBy]="trackBy"
+    [searchable]="false"
+    emptyTitle="No attendance marked yet"
+  >
+    <ng-template appCell="row" let-row>
+      <div class="card flex min-h-[64px] items-center gap-3 px-3 py-2">
+        @if (asRow(row).photo; as ph) {
+          <app-secure-image
+            [src]="ph.url"
+            alt="Check-in selfie"
+            [width]="44"
+            [height]="44"
+            imgClass="h-11 w-11 rounded-full object-cover border border-line"
+          />
+        }
+        <span class="min-w-0 flex-1">
+          <span class="block font-semibold text-ink-900">{{ dayLabel(asRow(row)) }}</span>
+          <span class="block text-sm text-ink-600"
+            >Checked in at {{ clock(asRow(row).checkedInAt) }}
+            @if (asRow(row).latitude !== null) {
+              · location tagged
+            }
+          </span>
+        </span>
+      </div>
+    </ng-template>
+  </app-search-list>
+</div>

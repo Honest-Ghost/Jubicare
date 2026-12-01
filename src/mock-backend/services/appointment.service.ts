@@ -10,6 +10,7 @@ import type {
 import type { JubicareDb } from '../db';
 import type { AppointmentRow, PatientRow, StaffProfileRow } from '../db-types';
 import { isWithin } from '../lib/dates';
+import { encryptNationalId } from '../lib/crypto';
 import { conflict, forbidden, must, notFound, validationError } from '../lib/errors';
 import { matchesQuery, toId, toStr, toStrOrNull } from '../lib/text';
 import { inScope, requireStaff, staffVillageIds, type AuthContext } from './auth-context';
@@ -104,8 +105,17 @@ async function resolvePatient(
         .equals([auth.partner.id, code.replace(/-\d+$/, '')])
         .first()
     : undefined;
+  const nationalIdEnc = p.nationalId ? await encryptNationalId(p.nationalId) : null;
   const id = await db.patients.add(
-    newPatientRow(auth.partner.id, p, village, code, family?.id ?? null, requireStaff(auth).id),
+    newPatientRow(
+      auth.partner.id,
+      p,
+      village,
+      code,
+      family?.id ?? null,
+      requireStaff(auth).id,
+      nationalIdEnc,
+    ),
   );
   return must(await db.patients.get(id));
 }
@@ -122,6 +132,23 @@ export async function createAppointment(
   const counsellor = requireStaff(auth);
   const patient = await resolvePatient(db, auth, body.patient);
   if (body.doctorId) await assertAssignableDoctor(db, auth, toId(body.doctorId), patient.villageId);
+  if (body.pregnancy) {
+    if (patient.gender !== 'FEMALE')
+      throw validationError([
+        { field: 'pregnancy', message: 'Only a female patient can be marked pregnant' },
+      ]);
+    const existing = await db.pregnantRecords.where('patientId').equals(patient.id).first();
+    const rec = {
+      partnerId: auth.partner.id,
+      patientId: patient.id,
+      trimester: body.pregnancy.trimester,
+      lmpDate: body.pregnancy.lmpDate ?? null,
+      isActive: true,
+      createdAt: existing?.createdAt ?? new Date().toISOString(),
+    };
+    if (existing) await db.pregnantRecords.update(existing.id, rec);
+    else await db.pregnantRecords.add(rec as never);
+  }
   const symptomIds = [...new Set((body.symptomIds ?? []).map(toId))];
   const id = await db.transaction('rw', db.appointments, db.appointmentSymptoms, async () => {
     const appointmentId = await db.appointments.add(

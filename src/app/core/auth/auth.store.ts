@@ -76,6 +76,16 @@ export class AuthStore {
     return this.refreshing$;
   }
 
+  /** Records Terms and Conditions acceptance and updates the session (gate closes). */
+  acceptTerms(): Observable<void> {
+    return this.api.acceptTerms().pipe(
+      tap(({ termsAcceptedAt }) =>
+        this.session.update((s) => (s ? { ...s, user: { ...s.user, termsAcceptedAt } } : s)),
+      ),
+      map(() => undefined),
+    );
+  }
+
   logout(): void {
     this.api
       .logout()

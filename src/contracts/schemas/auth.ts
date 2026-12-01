@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { ROLES } from '../enums';
 import { SESSION } from '../constants';
-import { IdSchema } from './common';
+import { IdSchema, IsoDateTimeSchema } from './common';
 
 export const CaptchaResponseSchema = z.object({
   captchaId: z.string(),
@@ -28,6 +28,8 @@ export const AuthUserSchema = z.object({
   name: z.string(),
   /** Staff profile id for field roles; null for ADMIN. */
   staffId: IdSchema.nullable(),
+  /** When the user agreed to the Terms and Conditions; null = must agree before using the app. */
+  termsAcceptedAt: IsoDateTimeSchema.nullable(),
 });
 export type AuthUser = z.infer<typeof AuthUserSchema>;
 
@@ -83,3 +85,6 @@ export const MeResponseSchema = z.object({
   scope: ScopeSchema,
 });
 export type MeResponse = z.infer<typeof MeResponseSchema>;
+
+export const TermsAcceptResultSchema = z.object({ termsAcceptedAt: IsoDateTimeSchema });
+export type TermsAcceptResult = z.infer<typeof TermsAcceptResultSchema>;

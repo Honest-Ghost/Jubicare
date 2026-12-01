@@ -11,6 +11,9 @@ import {
   type ActivityUpdate,
   type AttendanceLog,
   type AttendanceUpsert,
+  type CheckIn,
+  type CheckInCreate,
+  type CheckInPageMeta,
   type ChartKey,
   type ChartResponse,
   type DashboardSummary,
@@ -30,6 +33,12 @@ export class FieldOpsApi {
   }
   saveAttendance(body: AttendanceUpsert): Observable<AttendanceLog> {
     return this.api.put(apiPath('attendanceUpsert'), body);
+  }
+  checkIns(q: QueryParams): Observable<Page<CheckIn, CheckInPageMeta>> {
+    return this.api.getPage(apiPath('checkInList'), q);
+  }
+  checkIn(body: CheckInCreate): Observable<CheckIn> {
+    return this.api.post(apiPath('checkInCreate'), body);
   }
   activities(q: QueryParams): Observable<Page<ActivityRow>> {
     return this.api.getPage(apiPath('activityList'), q);

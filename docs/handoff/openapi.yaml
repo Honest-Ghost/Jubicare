@@ -197,11 +197,17 @@ paths:
                               - string
                               - "null"
                             pattern: ^\d+$
+                          termsAcceptedAt:
+                            type:
+                              - string
+                              - "null"
+                            format: date-time
                         required:
                           - id
                           - role
                           - name
                           - staffId
+                          - termsAcceptedAt
                     required:
                       - accessToken
                       - expiresIn
@@ -423,11 +429,17 @@ paths:
                               - string
                               - "null"
                             pattern: ^\d+$
+                          termsAcceptedAt:
+                            type:
+                              - string
+                              - "null"
+                            format: date-time
                         required:
                           - id
                           - role
                           - name
                           - staffId
+                          - termsAcceptedAt
                       profile:
                         type:
                           - object
@@ -531,6 +543,75 @@ paths:
                       - partner
                       - sponsors
                       - scope
+                required:
+                  - data
+        "400":
+          description: CAPTCHA_INVALID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "409":
+          description: CONFLICT or INVALID_STATE
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "422":
+          description: VALIDATION_ERROR with field-level details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: RATE_LIMITED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /auth/terms:
+    post:
+      operationId: authAcceptTerms
+      tags:
+        - Auth
+      summary: Record Terms and Conditions acceptance (first sign-in)
+      description: Any authenticated role.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      termsAcceptedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - termsAcceptedAt
                 required:
                   - data
         "400":
@@ -5043,6 +5124,62 @@ paths:
                         villageId:
                           type: string
                           pattern: ^\d+$
+                        nationalId:
+                          type:
+                            - string
+                            - "null"
+                          pattern: ^\d{12}$
+                        heightCm:
+                          type:
+                            - number
+                            - "null"
+                          minimum: 30
+                          maximum: 250
+                        weightKg:
+                          type:
+                            - number
+                            - "null"
+                          minimum: 1
+                          maximum: 300
+                        bloodGroup:
+                          type:
+                            - string
+                            - "null"
+                          enum:
+                            - A+
+                            - A-
+                            - B+
+                            - B-
+                            - AB+
+                            - AB-
+                            - O+
+                            - O-
+                            - null
+                        category:
+                          type:
+                            - string
+                            - "null"
+                          enum:
+                            - GENERAL
+                            - NA
+                            - OBC
+                            - SC
+                            - ST
+                            - null
+                        isPwd:
+                          type:
+                            - boolean
+                            - "null"
+                        pinCode:
+                          type:
+                            - string
+                            - "null"
+                          pattern: ^\d{6}$
+                        address:
+                          type:
+                            - string
+                            - "null"
+                          maxLength: 500
                       required:
                         - name
                         - gender
@@ -5136,6 +5273,25 @@ paths:
                     - string
                     - "null"
                   maxLength: 1000
+                pregnancy:
+                  type:
+                    - object
+                    - "null"
+                  properties:
+                    trimester:
+                      type: string
+                      enum:
+                        - FIRST
+                        - SECOND
+                        - THIRD
+                    lmpDate:
+                      type:
+                        - string
+                        - "null"
+                      format: date
+                  required:
+                    - trimester
+                  additionalProperties: false
               required:
                 - patient
                 - appointmentDate
@@ -6924,6 +7080,10 @@ paths:
                             - "null"
                         lineCount:
                           type: integer
+                        diagnosis:
+                          type:
+                            - string
+                            - "null"
                         deliveryStatus:
                           type: string
                           enum:
@@ -6946,6 +7106,7 @@ paths:
                         - appointmentDate
                         - doctorName
                         - lineCount
+                        - diagnosis
                         - deliveryStatus
                         - deliveredAt
                   meta:
@@ -7562,17 +7723,46 @@ paths:
                     type: object
                     properties:
                       medicineId:
-                        type: string
+                        type:
+                          - string
+                          - "null"
                         pattern: ^\d+$
+                      medicineName:
+                        type:
+                          - string
+                          - "null"
+                        minLength: 2
+                        maxLength: 100
+                      dosageForm:
+                        type: string
+                        enum:
+                          - TAB
+                          - CAP
+                          - SYRUP
+                          - SUSPENSION
+                          - INJECTION
+                          - DROPS
+                          - OINTMENT
+                          - CREAM
+                          - GEL
+                          - SACHET
+                          - INHALER
+                          - OTHER
+                      dosageMg:
+                        type: number
+                        minimum: 0.01
+                        maximum: 100000
                       quantity:
                         type: integer
                         minimum: 1
                         maximum: 999
                     required:
-                      - medicineId
+                      - dosageForm
+                      - dosageMg
                       - quantity
                     additionalProperties: false
                   minItems: 1
+                  maxItems: 50
               required:
                 - items
               additionalProperties: false
@@ -7625,16 +7815,42 @@ paths:
                           type: object
                           properties:
                             medicineId:
-                              type: string
+                              type:
+                                - string
+                                - "null"
                               pattern: ^\d+$
                             medicineName:
                               type: string
                             quantity:
                               type: integer
+                            dosageForm:
+                              type:
+                                - string
+                                - "null"
+                              enum:
+                                - TAB
+                                - CAP
+                                - SYRUP
+                                - SUSPENSION
+                                - INJECTION
+                                - DROPS
+                                - OINTMENT
+                                - CREAM
+                                - GEL
+                                - SACHET
+                                - INHALER
+                                - OTHER
+                                - null
+                            dosageMg:
+                              type:
+                                - number
+                                - "null"
                           required:
                             - medicineId
                             - medicineName
                             - quantity
+                            - dosageForm
+                            - dosageMg
                       history:
                         type: array
                         items:
@@ -7787,16 +8003,42 @@ paths:
                           type: object
                           properties:
                             medicineId:
-                              type: string
+                              type:
+                                - string
+                                - "null"
                               pattern: ^\d+$
                             medicineName:
                               type: string
                             quantity:
                               type: integer
+                            dosageForm:
+                              type:
+                                - string
+                                - "null"
+                              enum:
+                                - TAB
+                                - CAP
+                                - SYRUP
+                                - SUSPENSION
+                                - INJECTION
+                                - DROPS
+                                - OINTMENT
+                                - CREAM
+                                - GEL
+                                - SACHET
+                                - INHALER
+                                - OTHER
+                                - null
+                            dosageMg:
+                              type:
+                                - number
+                                - "null"
                           required:
                             - medicineId
                             - medicineName
                             - quantity
+                            - dosageForm
+                            - dosageMg
                       history:
                         type: array
                         items:
@@ -7964,16 +8206,42 @@ paths:
                           type: object
                           properties:
                             medicineId:
-                              type: string
+                              type:
+                                - string
+                                - "null"
                               pattern: ^\d+$
                             medicineName:
                               type: string
                             quantity:
                               type: integer
+                            dosageForm:
+                              type:
+                                - string
+                                - "null"
+                              enum:
+                                - TAB
+                                - CAP
+                                - SYRUP
+                                - SUSPENSION
+                                - INJECTION
+                                - DROPS
+                                - OINTMENT
+                                - CREAM
+                                - GEL
+                                - SACHET
+                                - INHALER
+                                - OTHER
+                                - null
+                            dosageMg:
+                              type:
+                                - number
+                                - "null"
                           required:
                             - medicineId
                             - medicineName
                             - quantity
+                            - dosageForm
+                            - dosageMg
                       history:
                         type: array
                         items:
@@ -8126,16 +8394,42 @@ paths:
                           type: object
                           properties:
                             medicineId:
-                              type: string
+                              type:
+                                - string
+                                - "null"
                               pattern: ^\d+$
                             medicineName:
                               type: string
                             quantity:
                               type: integer
+                            dosageForm:
+                              type:
+                                - string
+                                - "null"
+                              enum:
+                                - TAB
+                                - CAP
+                                - SYRUP
+                                - SUSPENSION
+                                - INJECTION
+                                - DROPS
+                                - OINTMENT
+                                - CREAM
+                                - GEL
+                                - SACHET
+                                - INHALER
+                                - OTHER
+                                - null
+                            dosageMg:
+                              type:
+                                - number
+                                - "null"
                           required:
                             - medicineId
                             - medicineName
                             - quantity
+                            - dosageForm
+                            - dosageMg
                       history:
                         type: array
                         items:
@@ -8516,6 +8810,292 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
+  /checkins:
+    get:
+      operationId: checkInList
+      tags:
+        - Field ops
+      summary: Own check-in history (meta.checkedInToday)
+      description: "Roles: COUNSELLOR, DOCTOR, PHARMACIST. Others → 403 FORBIDDEN."
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: integer
+            minimum: 1
+            default: 1
+          required: false
+          name: page
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          required: false
+          name: pageSize
+          in: query
+        - schema:
+            type: string
+            maxLength: 100
+          required: false
+          name: q
+          in: query
+        - schema:
+            type: string
+            maxLength: 50
+          required: false
+          name: sort
+          in: query
+        - schema:
+            type: string
+            enum:
+              - csv
+          required: false
+          name: format
+          in: query
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          pattern: ^\d+$
+                        date:
+                          type: string
+                          format: date
+                        checkedInAt:
+                          type: string
+                          format: date-time
+                        photo:
+                          type:
+                            - object
+                            - "null"
+                          properties:
+                            id:
+                              type: string
+                              pattern: ^\d+$
+                            url:
+                              type: string
+                          required:
+                            - id
+                            - url
+                        latitude:
+                          type:
+                            - number
+                            - "null"
+                        longitude:
+                          type:
+                            - number
+                            - "null"
+                      required:
+                        - id
+                        - date
+                        - checkedInAt
+                        - photo
+                        - latitude
+                        - longitude
+                  meta:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      total:
+                        type: integer
+                      totalPages:
+                        type: integer
+                      today:
+                        type: string
+                        format: date
+                      checkedInToday:
+                        type: boolean
+                    required:
+                      - page
+                      - pageSize
+                      - total
+                      - totalPages
+                      - today
+                      - checkedInToday
+                required:
+                  - data
+                  - meta
+        "400":
+          description: CAPTCHA_INVALID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "409":
+          description: CONFLICT or INVALID_STATE
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "422":
+          description: VALIDATION_ERROR with field-level details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: RATE_LIMITED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    post:
+      operationId: checkInCreate
+      tags:
+        - Field ops
+      summary: Mark today's check-in with a selfie (+ optional GPS)
+      description: "Roles: COUNSELLOR, DOCTOR, PHARMACIST. Others → 403 FORBIDDEN."
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                photoId:
+                  type: string
+                  pattern: ^\d+$
+                latitude:
+                  type:
+                    - number
+                    - "null"
+                  minimum: -90
+                  maximum: 90
+                longitude:
+                  type:
+                    - number
+                    - "null"
+                  minimum: -180
+                  maximum: 180
+              required:
+                - photoId
+              additionalProperties: false
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        pattern: ^\d+$
+                      date:
+                        type: string
+                        format: date
+                      checkedInAt:
+                        type: string
+                        format: date-time
+                      photo:
+                        type:
+                          - object
+                          - "null"
+                        properties:
+                          id:
+                            type: string
+                            pattern: ^\d+$
+                          url:
+                            type: string
+                        required:
+                          - id
+                          - url
+                      latitude:
+                        type:
+                          - number
+                          - "null"
+                      longitude:
+                        type:
+                          - number
+                          - "null"
+                    required:
+                      - id
+                      - date
+                      - checkedInAt
+                      - photo
+                      - latitude
+                      - longitude
+                required:
+                  - data
+        "400":
+          description: CAPTCHA_INVALID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "409":
+          description: CONFLICT or INVALID_STATE
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "422":
+          description: VALIDATION_ERROR with field-level details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: RATE_LIMITED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
   /activities:
     get:
       operationId: activityList
@@ -8607,6 +9187,10 @@ paths:
                             - OTHER
                         topic:
                           type: string
+                        venue:
+                          type:
+                            - string
+                            - "null"
                         activityDate:
                           type: string
                           format: date
@@ -8647,6 +9231,7 @@ paths:
                         - id
                         - type
                         - topic
+                        - venue
                         - activityDate
                         - villageId
                         - villageName
@@ -8751,6 +9336,16 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 300
+                venue:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 200
+                activityDate:
+                  type:
+                    - string
+                    - "null"
+                  format: date
                 totalMale:
                   type: integer
                   minimum: 0
@@ -8804,6 +9399,10 @@ paths:
                           - OTHER
                       topic:
                         type: string
+                      venue:
+                        type:
+                          - string
+                          - "null"
                       activityDate:
                         type: string
                         format: date
@@ -8844,6 +9443,7 @@ paths:
                       - id
                       - type
                       - topic
+                      - venue
                       - activityDate
                       - villageId
                       - villageName
@@ -8938,6 +9538,10 @@ paths:
                           - OTHER
                       topic:
                         type: string
+                      venue:
+                        type:
+                          - string
+                          - "null"
                       activityDate:
                         type: string
                         format: date
@@ -8978,6 +9582,7 @@ paths:
                       - id
                       - type
                       - topic
+                      - venue
                       - activityDate
                       - villageId
                       - villageName
@@ -9068,6 +9673,16 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 300
+                venue:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 200
+                activityDate:
+                  type:
+                    - string
+                    - "null"
+                  format: date
                 totalMale:
                   type: integer
                   minimum: 0
@@ -9113,6 +9728,10 @@ paths:
                           - OTHER
                       topic:
                         type: string
+                      venue:
+                        type:
+                          - string
+                          - "null"
                       activityDate:
                         type: string
                         format: date
@@ -9153,6 +9772,7 @@ paths:
                       - id
                       - type
                       - topic
+                      - venue
                       - activityDate
                       - villageId
                       - villageName
@@ -10160,12 +10780,21 @@ paths:
                             enum:
                               - PENDING
                               - DONE
+                          registeredToday:
+                            type: integer
+                          completedToday:
+                            type: integer
+                          registeredPast7Days:
+                            type: integer
                         required:
                           - role
                           - appointments
                           - doctorToAddress
                           - medicineToBeDelivered
                           - attendance
+                          - registeredToday
+                          - completedToday
+                          - registeredPast7Days
                       - type: object
                         properties:
                           role:
@@ -10176,10 +10805,16 @@ paths:
                             type: integer
                           attendedCases:
                             type: integer
+                          completedToday:
+                            type: integer
+                          completedPast7Days:
+                            type: integer
                         required:
                           - role
                           - pendingPatients
                           - attendedCases
+                          - completedToday
+                          - completedPast7Days
                       - type: object
                         properties:
                           role:
@@ -10190,10 +10825,16 @@ paths:
                             type: integer
                           delivered:
                             type: integer
+                          dispensedToday:
+                            type: integer
+                          dispensedPast7Days:
+                            type: integer
                         required:
                           - role
                           - pendingDelivery
                           - delivered
+                          - dispensedToday
+                          - dispensedPast7Days
                 required:
                   - data
         "400":

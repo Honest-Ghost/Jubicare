@@ -6,13 +6,16 @@ import {
   type FeeType,
   type Gender,
   type PatientCandidate,
+  type NewPatientInput,
   type PatientDetail,
+  type Trimester,
 } from '@contracts';
 import { isoDate } from '@core/util/date';
 import { ageOrDobValue, createAgeOrDobGroup } from '@shared/forms/age-or-dob.component';
 import { createUniqueCodeGroup, uniqueCodeOf } from '@shared/forms/unique-code-input.component';
 import { AppValidators } from '@shared/forms/validators';
 import { createVitalsGroup, vitalsValue } from '@shared/forms/vitals-fields.component';
+import { blankToNull, createAdvanceGroup } from '../families/family.form';
 
 const req = Validators.required;
 
@@ -32,6 +35,12 @@ export function createAppointmentForm() {
       blockId: new FormControl<string | null>(null, req),
       villageId: new FormControl<string | null>(null, req),
     }),
+    /** Old-app "Is Patient Pregnant?" (female only) -> maternal-health record. */
+    pregnancy: new FormGroup({
+      isPregnant: new FormControl(false, { nonNullable: true }),
+      trimester: new FormControl<Trimester | null>(null),
+    }),
+    advance: createAdvanceGroup(),
     symptomIds: new FormControl<string[]>([], { nonNullable: true }),
     vitals: createVitalsGroup(),
     sendPrescription: new FormControl(false, { nonNullable: true }),
@@ -74,12 +83,45 @@ export function prefillPatient(form: AppointmentForm, p: PatientDetail | Patient
   location.patchValue({ villageId: p.villageId });
   identity.disable();
   location.disable();
+  form.controls.advance.disable();
 }
 
 export function unlockIdentity(form: AppointmentForm): void {
   form.controls.identity.enable();
   form.controls.location.enable();
+  form.controls.advance.enable();
   form.controls.identity.controls.age.controls.mode.updateValueAndValidity();
+}
+
+/** New-patient part of the booking request (identity, location and optional advance details). */
+function newPatientValue(form: AppointmentForm): NewPatientInput {
+  const v = form.getRawValue();
+  const id = v.identity;
+  const code = form.controls.identity.controls.code;
+  const a = v.advance;
+  return {
+    name: id.name.trim(),
+    gender: id.gender as Gender,
+    ...ageOrDobValue(form.controls.identity.controls.age),
+    contactNo: id.contactNo || null,
+    ...(uniqueCodeOf(code)
+      ? {
+          codePart1: id.code.codePart1.toUpperCase(),
+          codePart2: id.code.codePart2.toUpperCase(),
+          memberNo: id.code.memberNo,
+        }
+      : {}),
+    blockId: v.location.blockId as string,
+    villageId: v.location.villageId as string,
+    nationalId: blankToNull(a.nationalId),
+    heightCm: blankToNull(a.heightCm),
+    weightKg: blankToNull(a.weightKg),
+    bloodGroup: a.bloodGroup,
+    category: a.category,
+    isPwd: a.isPwd,
+    pinCode: blankToNull(a.pinCode),
+    address: blankToNull(a.address?.trim()),
+  };
 }
 
 export function toAppointmentRequest(
@@ -87,27 +129,9 @@ export function toAppointmentRequest(
   existingPatientId: string | null,
 ): AppointmentCreate {
   const v = form.getRawValue();
-  const id = v.identity;
-  const code = form.controls.identity.controls.code;
-  const patient: AppointmentCreate['patient'] = existingPatientId
-    ? { existingPatientId }
-    : {
-        name: id.name.trim(),
-        gender: id.gender as Gender,
-        ...ageOrDobValue(form.controls.identity.controls.age),
-        contactNo: id.contactNo || null,
-        ...(uniqueCodeOf(code)
-          ? {
-              codePart1: id.code.codePart1.toUpperCase(),
-              codePart2: id.code.codePart2.toUpperCase(),
-              memberNo: id.code.memberNo,
-            }
-          : {}),
-        blockId: v.location.blockId as string,
-        villageId: v.location.villageId as string,
-      };
+  const pregnant = v.pregnancy.isPregnant && v.pregnancy.trimester;
   return {
-    patient,
+    patient: existingPatientId ? { existingPatientId } : newPatientValue(form),
     symptomIds: v.symptomIds,
     vitals: vitalsValue(form.controls.vitals),
     sendPrescription: v.sendPrescription,
@@ -118,5 +142,14 @@ export function toAppointmentRequest(
     doctorId: v.doctorId,
     previousPrescriptionId: v.previousPrescription[0] ?? null,
     patientRemarks: v.patientRemarks?.trim() || null,
+    pregnancy: pregnant ? { trimester: v.pregnancy.trimester as Trimester } : null,
   };
+}
+
+/** Trimester is required only while "Is Patient Pregnant?" is ticked. */
+export function syncPregnancyValidators(form: AppointmentForm): void {
+  const { isPregnant, trimester } = form.controls.pregnancy.controls;
+  trimester.setValidators(isPregnant.value ? Validators.required : null);
+  if (!isPregnant.value) trimester.setValue(null, { emitEvent: false });
+  trimester.updateValueAndValidity({ emitEvent: false });
 }

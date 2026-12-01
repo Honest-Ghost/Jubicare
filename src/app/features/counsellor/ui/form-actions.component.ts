@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styles: `
     .bar {
       position: sticky;
-      bottom: 0;
+      bottom: var(--tabbar-h, 0px);
       z-index: 15;
       display: flex;
       gap: 8px;

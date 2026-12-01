@@ -58,16 +58,26 @@ export const HomeSummarySchema = z.discriminatedUnion('role', [
     doctorToAddress: z.number().int(),
     medicineToBeDelivered: z.number().int(),
     attendance: z.enum(ATTENDANCE_STATES),
+    /** Appointments dated today in scope. */
+    registeredToday: z.number().int(),
+    /** Cases in scope a doctor completed today. */
+    completedToday: z.number().int(),
+    /** Appointments dated in the last 7 days (incl. today). */
+    registeredPast7Days: z.number().int(),
   }),
   z.object({
     role: z.literal('DOCTOR'),
     pendingPatients: z.number().int(),
     attendedCases: z.number().int(),
+    completedToday: z.number().int(),
+    completedPast7Days: z.number().int(),
   }),
   z.object({
     role: z.literal('PHARMACIST'),
     pendingDelivery: z.number().int(),
     delivered: z.number().int(),
+    dispensedToday: z.number().int(),
+    dispensedPast7Days: z.number().int(),
   }),
 ]);
 export type HomeSummary = z.infer<typeof HomeSummarySchema>;

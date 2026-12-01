@@ -11,15 +11,22 @@
         This activity was submitted and can no longer be edited.
       </p>
     }
-    <form [formGroup]="form" novalidate class="card grid gap-1 p-4" (ngSubmit)="save('SUBMITTED')">
+    <form
+      [formGroup]="form"
+      novalidate
+      class="card mx-auto grid w-full max-w-3xl gap-x-3 gap-y-1 p-4 sm:grid-cols-2"
+      (ngSubmit)="save('SUBMITTED')"
+    >
       <mat-form-field appearance="outline"
-        ><mat-label>Type</mat-label>
+        ><mat-label>Camp Type</mat-label>
         <mat-select formControlName="type" required>
           @for (t of types; track t.value) {
             <mat-option [value]="t.value">{{ t.label }}</mat-option>
           }
         </mat-select>
-        <mat-error>{{ form.controls.type.errors | formError: 'Type' }}</mat-error></mat-form-field
+        <mat-error>{{
+          form.controls.type.errors | formError: 'Camp type'
+        }}</mat-error></mat-form-field
       >
       <app-searchable-select
         [control]="form.controls.villageId"
@@ -27,11 +34,34 @@
         [options]="villages()"
         [required]="true"
       />
-      <mat-form-field appearance="outline"
-        ><mat-label>Topic</mat-label><input matInput formControlName="topic" required />
-        <mat-error>{{ form.controls.topic.errors | formError: 'Topic' }}</mat-error></mat-form-field
+      <mat-form-field appearance="outline" class="sm:col-span-2"
+        ><mat-label>Camp Name / Topic</mat-label
+        ><input matInput formControlName="topic" placeholder="Enter camp name" required />
+        <mat-error>{{
+          form.controls.topic.errors | formError: 'Camp name'
+        }}</mat-error></mat-form-field
       >
-      <div class="grid grid-cols-2 gap-3">
+      <mat-form-field appearance="outline"
+        ><mat-label>Venue</mat-label
+        ><input matInput formControlName="venue" placeholder="Enter venue" maxlength="200" />
+        <mat-error>{{ form.controls.venue.errors | formError: 'Venue' }}</mat-error></mat-form-field
+      >
+      <mat-form-field appearance="outline"
+        ><mat-label>Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="campDate"
+          [max]="today"
+          formControlName="activityDate"
+          placeholder="DD-MM-YYYY"
+          required
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="campDate" /><mat-datepicker #campDate />
+        <mat-error>{{
+          form.controls.activityDate.errors | formError: 'Date'
+        }}</mat-error></mat-form-field
+      >
+      <div class="grid grid-cols-2 gap-3 sm:col-span-2">
         <mat-form-field appearance="outline"
           ><mat-label>Number of Male</mat-label
           ><input
@@ -61,13 +91,15 @@
           }}</mat-error></mat-form-field
         >
       </div>
-      <app-photo-capture
-        [control]="form.controls.photoIds"
-        kind="ACTIVITY_PHOTO"
-        label="Take Photo"
-      />
+      <div class="sm:col-span-2">
+        <app-photo-capture
+          [control]="form.controls.photoIds"
+          kind="ACTIVITY_PHOTO"
+          label="Photos"
+        />
+      </div>
       @if (status() !== 'locked') {
-        <app-form-actions>
+        <app-form-actions class="sm:col-span-2">
           <button mat-stroked-button type="button" [disabled]="!!busy()" (click)="save('DRAFT')">
             {{ busy() === 'DRAFT' ? 'Saving…' : 'Save' }}
           </button>

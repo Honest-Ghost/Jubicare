@@ -1,4 +1,4 @@
-/** PH-05 Medicine Requests: create a request and track own requests (A-02, A-18). */
+/** PH-05 Past requisitions: own requests with status; tap one for items, history and receipt. */
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import type { MedicineRequestRow } from '@contracts';
@@ -9,22 +9,19 @@ import { CellDefDirective } from '@shared/ui/cell-def.directive';
 import { SearchListComponent } from '@shared/ui/search-list.component';
 import { StatusBadgeComponent } from '@shared/ui/status-badge.component';
 import { RequestDetailDialogComponent } from './request-detail.dialog';
-import { RequestFormComponent } from './request-form.component';
 
 @Component({
   selector: 'app-medicine-requests',
-  imports: [RequestFormComponent, SearchListComponent, CellDefDirective, StatusBadgeComponent],
+  imports: [SearchListComponent, CellDefDirective, StatusBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-request-form class="mb-4 block" (created)="list.load()" />
-    <h2 class="mb-2 text-[15px] font-semibold text-ink-900">My Requests</h2>
     <app-search-list
       [list]="list"
       label="My medicine requests"
       [trackBy]="trackBy"
       [searchable]="false"
       emptyTitle="No requests yet"
-      emptyHint="Use New Medicine Request above."
+      emptyHint="Submitted requisitions appear here."
     >
       <ng-template appCell="row" let-row>
         <button

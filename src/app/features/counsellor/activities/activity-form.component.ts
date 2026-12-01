@@ -16,6 +16,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ACTIVITY_TYPE_LABELS, toOptions, type ActivityStatus } from '@contracts';
@@ -40,6 +41,7 @@ import { createActivityForm, patchFromActivity, toActivityRequest } from './acti
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatDatepickerModule,
     MatButtonModule,
     FormErrorPipe,
     SearchableSelectComponent,
@@ -63,6 +65,7 @@ export class ActivityFormComponent implements OnInit {
   readonly id = input<string>();
   protected readonly form = createActivityForm();
   protected readonly types = toOptions(ACTIVITY_TYPE_LABELS);
+  protected readonly today = new Date();
   protected readonly villages = toSignal(inject(MasterOptionsApi).options('villages'), {
     initialValue: [],
   });

@@ -26,8 +26,13 @@ import { AssignDoctorDialogComponent } from './assign-doctor.dialog';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 class="mb-2 text-base font-semibold">
-      {{ list.filters()['assignment'] === 'NOT_ASSIGNED' ? 'Not Assigned' : 'Assigned' }}
-      Appointments ( Total : {{ list.total() }} )
+      @if (list.filters()['fromDate'] && list.filters()['fromDate'] === list.filters()['toDate']) {
+        Appointments on {{ date(list.filters()['fromDate'] ?? '') }}
+      } @else {
+        {{ list.filters()['assignment'] === 'NOT_ASSIGNED' ? 'Not Assigned' : 'Assigned' }}
+        Appointments
+      }
+      ( Total : {{ list.total() }} )
     </h2>
     <app-search-list
       [list]="list"
@@ -63,7 +68,7 @@ export class AppointmentListComponent {
   private readonly destroyRef = inject(DestroyRef);
   protected readonly list = injectPagedList<AppointmentRow>({
     fetch: (q) => this.api.list(q),
-    defaults: { assignment: '', q: '' },
+    defaults: { assignment: '', q: '', fromDate: '', toDate: '' },
     append: true,
   });
   protected readonly trackBy = (r: AppointmentRow) => r.id;

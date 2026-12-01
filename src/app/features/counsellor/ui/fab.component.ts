@@ -18,7 +18,7 @@ import { LucideDynamicIcon, LucidePlus } from '@lucide/angular';
     .fab {
       position: fixed;
       right: max(16px, calc(50vw - 384px + 16px));
-      bottom: calc(24px + env(safe-area-inset-bottom));
+      bottom: calc(24px + var(--tabbar-h, env(safe-area-inset-bottom)));
       z-index: 30;
       display: grid;
       place-items: center;

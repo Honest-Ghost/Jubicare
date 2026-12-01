@@ -131,6 +131,7 @@ export async function login(
       role: user.role,
       name: staff?.fullName ?? 'Admin',
       staffId: toStrOrNull(staff?.id),
+      termsAcceptedAt: user.termsAcceptedAt ?? null,
     },
   };
   return { response, refreshToken: await issueRefreshToken(db, user.id) };

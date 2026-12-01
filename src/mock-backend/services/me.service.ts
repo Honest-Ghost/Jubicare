@@ -2,6 +2,7 @@
 import type { MeResponse, MyProfile, Scope } from '@contracts/schemas/auth';
 import type { StaffProfileRow } from '../db-types';
 import type { JubicareDb } from '../db';
+import { must } from '../lib/errors';
 import { toStr, toStrOrNull } from '../lib/text';
 import type { AuthContext } from './auth-context';
 
@@ -40,6 +41,7 @@ export async function meResponse(db: JubicareDb, auth: AuthContext): Promise<MeR
       role: user.role,
       name: staff?.fullName ?? 'Admin',
       staffId: toStrOrNull(staff?.id),
+      termsAcceptedAt: user.termsAcceptedAt ?? null,
     },
     profile: profileOf(staff),
     partner: {
@@ -53,4 +55,15 @@ export async function meResponse(db: JubicareDb, auth: AuthContext): Promise<MeR
     sponsors: sponsors.map((s) => ({ name: s.name, logoUrl: s.logoUrl, tagline: s.tagline })),
     scope: await scopeOf(db, auth),
   };
+}
+
+/** RULE: Terms acceptance is recorded once; later calls keep the first time. */
+export async function acceptTerms(
+  db: JubicareDb,
+  auth: AuthContext,
+): Promise<{ termsAcceptedAt: string }> {
+  const user = must(await db.users.get(auth.user.id), 'User');
+  const termsAcceptedAt = user.termsAcceptedAt ?? new Date().toISOString();
+  if (!user.termsAcceptedAt) await db.users.update(user.id, { termsAcceptedAt });
+  return { termsAcceptedAt };
 }

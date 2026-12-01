@@ -7,6 +7,7 @@ export const PATHS = {
   forbidden: '/403',
   home: '/home', // CO-01 / DR-01 / PH-01
   profile: '/profile', // SH-03
+  attendance: '/attendance', // My Attendance check-in (old-app parity, all field roles)
   masterSync: '/master-sync', // SH-04
   admin: {
     dashboard: '/admin/dashboard', // AD-01

@@ -39,7 +39,7 @@
       </p>
     </div>
   </mat-sidenav>
-  <mat-sidenav-content class="flex min-h-dvh flex-col">
+  <mat-sidenav-content class="flex min-h-dvh flex-col" [class.has-tabs]="showTabs()">
     <header class="appbar no-print">
       @if (data().isHome || showTabs()) {
         <button mat-icon-button type="button" aria-label="Open menu" (click)="drawerOpen.set(true)">
@@ -68,7 +68,11 @@
         data
       </div>
     }
-    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-4" tabindex="-1">
+    <main
+      id="main"
+      class="mx-auto w-full max-w-3xl flex-1 px-4 pb-28 pt-4 lg:max-w-5xl lg:px-6 lg:pb-10"
+      tabindex="-1"
+    >
       <router-outlet />
     </main>
     @if (showTabs()) {

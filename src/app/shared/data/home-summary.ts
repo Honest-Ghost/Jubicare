@@ -1,6 +1,7 @@
-/** Home summary loader that reloads on the app-bar refresh button. */
+/** Home summary + queue loaders that reload on the app-bar refresh button. */
 import { effect, inject } from '@angular/core';
-import { map } from 'rxjs';
+import { map, type Observable } from 'rxjs';
+import type { Page } from '@core/api/api-types';
 import type { HomeSummary } from '@contracts';
 import { HomeApi } from '@core/api/home.api';
 import { ShellActions } from '../../layouts/shell-actions.service';
@@ -23,4 +24,20 @@ export function injectHomeSummary<R extends HomeSummary['role']>(
     summary.load();
   });
   return summary;
+}
+
+/** First page of a home queue (top N rows + total), reloaded with the app-bar refresh. */
+export function injectHomeQueue<T>(
+  fetch: () => Observable<Page<T>>,
+): Loadable<{ rows: T[]; total: number }> {
+  const shell = inject(ShellActions);
+  const queue = injectLoadable(
+    () => fetch().pipe(map((p) => ({ rows: p.items, total: p.meta.total }))),
+    { immediate: false },
+  );
+  effect(() => {
+    shell.refreshTick();
+    queue.load();
+  });
+  return queue;
 }

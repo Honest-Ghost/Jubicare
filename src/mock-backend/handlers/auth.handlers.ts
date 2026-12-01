@@ -1,7 +1,7 @@
 /** Auth handlers (04 §1). The refresh token travels in the mock cookie jar, never in JSON. */
 import { json, type HandlerMap } from './types';
 import * as auth from '../services/auth.service';
-import { meResponse } from '../services/me.service';
+import { acceptTerms, meResponse } from '../services/me.service';
 
 export const authHandlers: HandlerMap = {
   authCaptcha: async ({ db, env }) => {
@@ -30,4 +30,5 @@ export const authHandlers: HandlerMap = {
     return json(null);
   },
   authMe: async ({ db, auth: ctx }) => json(await meResponse(db, ctx)),
+  authAcceptTerms: async ({ db, auth: ctx }) => json(await acceptTerms(db, ctx)),
 };

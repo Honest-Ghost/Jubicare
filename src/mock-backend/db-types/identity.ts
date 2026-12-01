@@ -31,6 +31,8 @@ export interface UserRow {
   failedLoginCount: number;
   lockedUntil: string | null;
   lastLoginAt: string | null;
+  /** Terms and Conditions acceptance (old-app parity); absent/null = not yet agreed. */
+  termsAcceptedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }

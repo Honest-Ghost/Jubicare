@@ -16,7 +16,8 @@ import { AppValidators } from '@shared/forms/validators';
 const req = Validators.required;
 const opt = <T>() => new FormControl<T | null>(null);
 
-function createAdvanceGroup() {
+/** Optional advance details (shared by CO-03 family head and CO-05 new patient). */
+export function createAdvanceGroup() {
   return new FormGroup({
     nationalId: new FormControl<string | null>(null, AppValidators.aadhaar),
     heightCm: new FormControl<number | null>(null, AppValidators.range(LIMITS.HEIGHT_CM, 'Height')),
@@ -57,8 +58,9 @@ export function createFamilyForm() {
   });
 }
 export type FamilyForm = ReturnType<typeof createFamilyForm>;
+export type AdvanceGroup = ReturnType<typeof createAdvanceGroup>;
 
-const blankToNull = <T>(v: T | '' | null | undefined): T | null =>
+export const blankToNull = <T>(v: T | '' | null | undefined): T | null =>
   v === '' || v === undefined ? null : v;
 
 export function toFamilyRequest(form: FamilyForm): FamilyCreate {
